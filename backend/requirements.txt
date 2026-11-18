@@ -1,0 +1,6 @@
+# Núcleo del backend. Las versiones se fijan en el paso 2, al instalar y probar.
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+pyyaml

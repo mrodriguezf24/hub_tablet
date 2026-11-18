@@ -1,0 +1,17 @@
+# Secretos
+.env
+**/.env
+client_secret*.json
+credentials*.json
+token*.json
+
+# Datos reales: se ignora todo en data/ salvo data/sample/
+**/data/*
+!**/data/sample/
+!**/data/sample/**
+
+# Entornos y builds
+.venv/
+__pycache__/
+node_modules/
+frontend/dist/

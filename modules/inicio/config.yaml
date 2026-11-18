@@ -1,0 +1,9 @@
+# Configuración del módulo Inicio
+enabled: true
+widgets:          # orden de arriba a abajo / izquierda a derecha
+  - reloj
+  - clima
+  - resumen_tablero_vida
+ambient_mode:
+  enabled: true
+  idle_minutes: 2

@@ -1,0 +1,8 @@
+{
+  "saludo": "Buenos días",
+  "ciudad": "Barcelona",
+  "frase": "Datos de ejemplo: aquí irá el resumen de tus páginas.",
+  "resumenes": [
+    {"modulo": "tablero_vida", "texto": "3 eventos hoy · 4 tareas pendientes · 2 correos importantes"}
+  ]
+}

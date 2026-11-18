@@ -1,0 +1,5 @@
+[
+  {"cuenta": "personal@ejemplo.com", "remitente": "Banco Ejemplo", "asunto": "Confirma tu transferencia", "no_leido": true, "destacado": false},
+  {"cuenta": "personal@ejemplo.com", "remitente": "Ana García", "asunto": "¿Quedamos el sábado?", "no_leido": true, "destacado": true},
+  {"cuenta": "trabajo@ejemplo.com", "remitente": "Recursos Humanos", "asunto": "Documento para firmar", "no_leido": false, "destacado": true}
+]

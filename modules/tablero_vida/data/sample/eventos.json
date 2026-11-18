@@ -1,0 +1,8 @@
+[
+  {"titulo": "Clase de inglés", "day_offset": 0, "inicio": "09:30:00", "fin": "10:30:00", "calendario": "Personal"},
+  {"titulo": "Reunión de proyecto", "day_offset": 0, "inicio": "12:00:00", "fin": "13:00:00", "calendario": "Trabajo"},
+  {"titulo": "Gimnasio", "day_offset": 0, "inicio": "19:00:00", "fin": "20:00:00", "calendario": "Personal"},
+  {"titulo": "Entrega de informe", "day_offset": 1, "inicio": "10:00:00", "fin": "10:30:00", "calendario": "Trabajo"},
+  {"titulo": "Cena con amigos", "day_offset": 3, "inicio": "21:00:00", "fin": "23:00:00", "calendario": "Personal"},
+  {"titulo": "Revisión semanal", "day_offset": 5, "inicio": "11:00:00", "fin": "11:45:00", "calendario": "Trabajo"}
+]

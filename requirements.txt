@@ -1,0 +1,4 @@
+# Dependencias del hub completo (un solo entorno virtual en la raíz)
+-r backend/requirements.txt
+-r modules/inicio/requirements.txt
+-r modules/tablero_vida/requirements.txt

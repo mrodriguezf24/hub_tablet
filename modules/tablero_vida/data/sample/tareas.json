@@ -1,0 +1,8 @@
+[
+  {"tarea": "Comprar fruta y verdura", "dia": "lunes", "prioridad": "media", "estado": "pendiente"},
+  {"tarea": "Pagar el recibo de internet", "dia": "martes", "prioridad": "alta", "estado": "pendiente"},
+  {"tarea": "Lavar ropa", "dia": "miércoles", "prioridad": "baja", "estado": "pendiente"},
+  {"tarea": "Preparar presentación", "dia": "jueves", "prioridad": "alta", "estado": "pendiente"},
+  {"tarea": "Limpiar la casa", "dia": "sábado", "prioridad": "media", "estado": "pendiente"},
+  {"tarea": "Enviar felicitación de cumpleaños", "dia": "viernes", "prioridad": "media", "estado": "hecha"}
+]

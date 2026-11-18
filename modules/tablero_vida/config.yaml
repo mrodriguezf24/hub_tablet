@@ -1,0 +1,12 @@
+# Configuración del módulo Tablero de vida
+enabled: true
+source: sample            # sample = datos ficticios | google = tus cuentas
+widgets:
+  - agenda_hoy
+  - tareas_hoy
+  - tareas_semanales
+  - vista_semana
+  - correos_importantes
+mail:
+  only_unread_or_starred: true
+  exclude_categories: [promotions, social, spam]
