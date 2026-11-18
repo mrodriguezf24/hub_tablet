@@ -26,12 +26,26 @@ export default function App() {
     return () => clearInterval(id)
   }, [])
 
+  const [completa, setCompleta] = useState(false)
+  useEffect(() => {
+    const alCambiar = () => setCompleta(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', alCambiar)
+    return () => document.removeEventListener('fullscreenchange', alCambiar)
+  }, [])
+  // Chrome solo permite pantalla completa tras un toque del usuario
+  const alternarPantallaCompleta = () => {
+    if (document.fullscreenElement) document.exitFullscreen()
+    else document.documentElement.requestFullscreen?.().catch(() => {})
+  }
+
   const salud = useApi('/api/health')
   const eventos = useApi('/api/tablero_vida/eventos')
   const tareas = useApi('/api/tablero_vida/tareas')
 
   const hoyISO = ahora.toLocaleDateString('sv-SE') // AAAA-MM-DD en hora local
   const diaHoy = DIAS[ahora.getDay()]
+  const fechaTexto = ahora.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
+  const fechaBonita = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1)
   const eventosHoy = (eventos.data || []).filter((e) => e.inicio.startsWith(hoyISO))
   const tareasHoy = (tareas.data || []).filter((t) => t.dia === diaHoy && t.estado !== 'hecha')
 
@@ -61,10 +75,11 @@ export default function App() {
       </section>
 
       <section className="col derecha">
-        <div className="reloj">{ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}</div>
-        <div className="fecha">
-          {ahora.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
+        <div className="reloj" onClick={alternarPantallaCompleta}>
+          {ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
         </div>
+        <div className="fecha">{fechaBonita}</div>
+        {!completa && <p className="pista">Toca el reloj para pantalla completa</p>}
         <p className={salud.error ? 'estado mal' : 'estado ok'}>
           {salud.error
             ? 'Backend sin respuesta'

@@ -11,8 +11,9 @@ strong { color: #38bdf8; margin-right: 8px; }
 .aviso { color: #fbbf24; }
 
 .derecha { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.reloj { font-size: 5rem; font-weight: 700; line-height: 1; }
-.fecha { margin-top: 8px; font-size: 1.3rem; color: #94a3b8; text-transform: capitalize; }
+.reloj { font-size: 5rem; font-weight: 700; line-height: 1; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.fecha { margin-top: 8px; font-size: 1.3rem; color: #94a3b8; }
+.pista { margin-top: 20px; font-size: .85rem; color: #64748b; }
 .estado { margin-top: 28px; font-size: .95rem; }
 .estado.ok { color: #4ade80; }
 .estado.mal { color: #f87171; }
