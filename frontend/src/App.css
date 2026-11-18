@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: #0f172a; color: #e2e8f0; font-family: system-ui, sans-serif; }
+
+.hoy { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; height: 100%; padding: 28px; }
+.col { background: #1e293b; border-radius: 16px; padding: 24px; overflow: hidden; }
+h2 { margin: 0 0 16px; font-size: 1.1rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 1.3rem; }
+strong { color: #38bdf8; margin-right: 8px; }
+.vacio { color: #64748b; font-size: 1.2rem; }
+.aviso { color: #fbbf24; }
+
+.derecha { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.reloj { font-size: 5rem; font-weight: 700; line-height: 1; }
+.fecha { margin-top: 8px; font-size: 1.3rem; color: #94a3b8; text-transform: capitalize; }
+.estado { margin-top: 28px; font-size: .95rem; }
+.estado.ok { color: #4ade80; }
+.estado.mal { color: #f87171; }
+
+.prio { font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: #334155; margin-left: 6px; }
+.prio.alta { background: #7f1d1d; }
+
+@media (max-width: 800px) { .hoy { grid-template-columns: 1fr; overflow: auto; } }
