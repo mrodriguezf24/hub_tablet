@@ -1,0 +1,79 @@
+/*
+ * Tema "e-ink": la misma consola en tinta electrónica. Monocromo, mate, sin brillos ni sombras.
+ * Usa la composición "terminal" en la vista Hoy (ver themes/index.js).
+ */
+[data-theme="e-ink"] {
+  /* --- Superficies y texto --- */
+  --bg: #231f20;
+  --panel: #292526;
+  --edge: #4d4849;
+  --text: #b8b5b0;
+  --muted: #959089;
+
+  /* --- Siete segmentos: segmento apagado grabado en el panel --- */
+  --seg-on: #b8b5b0;
+  --seg-off: #3a3637;
+  --split-a: transparent;
+  --split-b: transparent;
+  --seg-stretch: 0.74;
+  --seg-filter: none;
+
+  /* --- Acentos: todo en el mismo gris plata --- */
+  --accent: #b8b5b0;
+  --accent-solid: #b8b5b0;
+  --on-accent: #231f20;
+  --kanji: #b8b5b0;
+  --ok: #b8b5b0;
+  --glow-a: transparent;
+  --glow-b: transparent;
+
+  /* --- Panel de salidas --- */
+  --led-text: #b8b5b0;
+  --led-row-bg: #2c2829;
+  --led-dim: #959089;
+  --led-dim-bg: #272324;
+  --led-hot-fg: #231f20;
+  --led-hot-bg: #b8b5b0;
+  --led-high: #e6e3dd;
+  --led-glow: transparent;
+  --board-bg: #231f20;
+  --board-edge: #4d4849;
+
+  /* --- Decoración --- */
+  --hazard-a: #b8b5b0;
+  --hazard-b: #231f20;
+  --screw: #3a3637;
+  --screw-edge: #4d4849;
+  --bar-empty: #3a3637;
+  --scanline: transparent;
+  --board-scanline: transparent;
+  --shadow: transparent;
+
+  /* --- Alarma --- */
+  --alarm-core: #b8b5b0;
+  --alarm-off: #3a3637;
+  --alarm-title: #b8b5b0;
+  --alarm-frame-a: #b8b5b0;
+  --alarm-frame-b: #231f20;
+  --alarm-glow: transparent;
+  --level-off-bg: #3a3637;
+  --level-off-text: #b8b5b0;
+  --level-idle-border: #4d4849;
+  --btn-secondary: #b8b5b0;
+  --stamp-bg: #b8b5b0;
+  --stamp-fg: #231f20;
+
+  /* --- Tipografía --- */
+  --font-ui: "Oswald", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-led: "Share Tech Mono", "Noto Sans JP", monospace;
+  --font-stamp: "Dela Gothic One", sans-serif;
+  --font-mincho: "Noto Serif JP", serif;
+  --led-weight: 400;
+
+  /* --- Forma --- */
+  --radius: 0;
+  --radius-sm: 0;
+  --border-w: 1px;
+  --seg-skew: 0deg;
+}

@@ -1,0 +1,79 @@
+/*
+ * Tema "nerv-neon": consola de mando CRT. Ámbar sobre negro, rojo de alarma solo donde algo es crítico.
+ * Usa la composición "terminal" en la vista Hoy (ver themes/index.js).
+ */
+[data-theme="nerv-neon"] {
+  /* --- Superficies y texto --- */
+  --bg: #080808;
+  --panel: #0c0b09;
+  --edge: #5c3b07;
+  --text: #ffb23d;
+  --muted: #b57a14;
+
+  /* --- Siete segmentos: rectos, altos, con el apagado visible como cristal --- */
+  --seg-on: #ff9900;
+  --seg-off: rgba(255, 153, 0, 0.1);
+  --split-a: transparent;
+  --split-b: transparent;
+  --seg-stretch: 0.74;
+  --seg-filter: drop-shadow(0 0 0.5rem rgba(255, 153, 0, 0.7));
+
+  /* --- Acentos --- */
+  --accent: #e8403a;          /* rojo apto para texto (>4,5:1) */
+  --accent-solid: #d92b2b;    /* rojo de alarma para rellenos y franjas */
+  --on-accent: #fff4e6;
+  --kanji: #ff9900;
+  --ok: #ff9900;
+  --glow-a: rgba(217, 43, 43, 0.1);
+  --glow-b: rgba(255, 153, 0, 0.06);
+
+  /* --- Panel de salidas (LED) --- */
+  --led-text: #ff9900;
+  --led-row-bg: #100c06;
+  --led-dim: #b57a14;
+  --led-dim-bg: #0a0805;
+  --led-hot-fg: #080808;
+  --led-hot-bg: #ff9900;
+  --led-high: #ff5a4d;
+  --led-glow: rgba(255, 153, 0, 0.55);
+  --board-bg: #070706;
+  --board-edge: #5c3b07;
+
+  /* --- Decoración --- */
+  --hazard-a: #ff9900;
+  --hazard-b: #080808;
+  --screw: #1c1c1c;
+  --screw-edge: #4a3009;
+  --bar-empty: #1c1c1c;
+  --scanline: rgba(0, 0, 0, 0.3);
+  --board-scanline: rgba(0, 0, 0, 0.3);
+  --shadow: rgba(0, 0, 0, 0.6);
+
+  /* --- Alarma --- */
+  --alarm-core: #ff9900;
+  --alarm-off: rgba(255, 153, 0, 0.09);
+  --alarm-title: #ff9900;
+  --alarm-frame-a: #d92b2b;
+  --alarm-frame-b: #080808;
+  --alarm-glow: rgba(217, 43, 43, 0.18);
+  --level-off-bg: #2a1608;
+  --level-off-text: #dba85c;
+  --level-idle-border: #5c3b07;
+  --btn-secondary: #ff9900;
+  --stamp-bg: #d92b2b;
+  --stamp-fg: #fff4e6;
+
+  /* --- Tipografía --- */
+  --font-ui: "Oswald", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-led: "Share Tech Mono", "Noto Sans JP", monospace;
+  --font-stamp: "Dela Gothic One", sans-serif;
+  --font-mincho: "Noto Serif JP", serif;
+  --led-weight: 400;
+
+  /* --- Forma: esquinas vivas, líneas finas --- */
+  --radius: 0;
+  --radius-sm: 0;
+  --border-w: 1px;
+  --seg-skew: 0deg;
+}

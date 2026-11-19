@@ -1,0 +1,36 @@
+/* Base común a todos los temas: solo usa variables de tema. */
+
+/* 1280x800 → 16 px; escala hasta 1920x1200 → 24 px */
+html { font-size: clamp(12px, min(1.25vw, 2vh), 24px); }
+
+html { background: var(--bg); }
+
+body {
+  background:
+    radial-gradient(50% 60% at 0% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, var(--glow-b), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button { font-family: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Selección de texto con la paleta del tema */
+::selection { background: var(--accent-solid); color: var(--on-accent); }

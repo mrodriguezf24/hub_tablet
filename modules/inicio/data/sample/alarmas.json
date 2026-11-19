@@ -1,0 +1,5 @@
+[
+  {"id": "informe", "titulo": "Entregar el informe de estadística", "day_offset": 0, "hora": "15:45:00"},
+  {"id": "gimnasio", "titulo": "Salir hacia el gimnasio", "day_offset": 0, "hora": "18:30:00"},
+  {"id": "despertador", "titulo": "Despertador", "day_offset": 1, "hora": "07:30:00"}
+]

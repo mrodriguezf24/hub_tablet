@@ -1,0 +1,72 @@
+/* Tema "yoru-lima": noche índigo, lima, violeta y verde bosque. */
+[data-theme="yoru-lima"] {
+  /* --- Color: superficies y texto --- */
+  --bg: #1d1a2f;
+  --panel: #211c36;
+  --edge: #734f9a;
+  --text: #f4f0ff;
+  --muted: #a99bc4;
+
+  /* --- Siete segmentos --- */
+  --seg-on: #f4f0ff;
+  --seg-off: rgba(244, 240, 255, 0.08);
+  --split-a: #965fd4;
+  --split-b: #8bd450;
+
+  /* --- Acentos --- */
+  --accent: #a874e8;
+  --accent-solid: #965fd4;
+  --on-accent: #1d1a2f;
+  --kanji: #8bd450;
+  --ok: #8bd450;
+  --glow-a: rgba(150, 95, 212, 0.24);
+  --glow-b: rgba(139, 212, 80, 0.12);
+
+  /* --- Panel de salidas (LED) --- */
+  --led-text: #8bd450;
+  --led-row-bg: #171425;
+  --led-dim: #6f9f43;
+  --led-dim-bg: #131120;
+  --led-hot-fg: #1d1a2f;
+  --led-hot-bg: #8bd450;
+  --led-high: #c3a0f4;
+  --led-glow: rgba(139, 212, 80, 0.45);
+  --board-bg: #120f20;
+  --board-edge: #734f9a;
+
+  /* --- Decoración --- */
+  --hazard-a: #8bd450;
+  --hazard-b: #1d1a2f;
+  --screw: #2c2748;
+  --screw-edge: #734f9a;
+  --bar-empty: #3f6d4e;
+  --scanline: rgba(0, 0, 0, 0.12);
+  --board-scanline: rgba(0, 0, 0, 0.22);
+  --shadow: rgba(0, 0, 0, 0.5);
+
+  /* --- Alarma --- */
+  --alarm-core: #f4f0ff;
+  --alarm-off: rgba(255, 255, 255, 0.07);
+  --alarm-title: #8bd450;
+  --alarm-frame-a: #965fd4;
+  --alarm-frame-b: #1d1a2f;
+  --alarm-glow: rgba(150, 95, 212, 0.24);
+  --level-off-bg: #3f6d4e;
+  --level-off-text: #e9f7de;
+  --level-idle-border: #3f6d4e;
+  --btn-secondary: #8bd450;
+  --stamp-bg: #965fd4;
+  --stamp-fg: #f4f0ff;
+
+  /* --- Tipografía --- */
+  --font-ui: "Chakra Petch", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-led: "Doto", monospace;
+  --font-stamp: "Dela Gothic One", sans-serif;
+
+  /* --- Forma --- */
+  --radius: 5px;
+  --radius-sm: 3px;
+  --border-w: 2px;
+  --seg-skew: -6deg;
+}

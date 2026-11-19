@@ -1,0 +1,9 @@
+{
+  "ciudad": "Ciudad de ejemplo",
+  "actual": {"temperatura": 18, "descripcion": "Parcialmente nublado", "icono": "⛅"},
+  "dias": [
+    {"fecha": "", "dia": "Hoy", "max": 20, "min": 12, "lluvia": 10, "descripcion": "Parcialmente nublado", "icono": "⛅"},
+    {"fecha": "", "dia": "Mañana", "max": 19, "min": 11, "lluvia": 40, "descripcion": "Lluvia débil", "icono": "🌧️"},
+    {"fecha": "", "dia": "Pasado", "max": 22, "min": 13, "lluvia": 0, "descripcion": "Despejado", "icono": "☀️"}
+  ]
+}

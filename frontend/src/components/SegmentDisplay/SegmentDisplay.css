@@ -1,0 +1,43 @@
+.sd {
+  --sd-on: var(--seg-on);
+  --sd-off: var(--seg-off);
+  position: relative;
+  display: inline-block;
+}
+
+.sd__layer {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--sd-h) * var(--sd-gap));
+  transform: skewX(var(--seg-skew));
+  transform-origin: bottom left;
+}
+
+.sd__ch {
+  display: block;
+  flex: none;
+  overflow: visible;
+  height: var(--sd-h);
+  width: calc(var(--sd-h) * var(--w));
+}
+
+/* Los temas pueden estirar los dígitos (--seg-stretch < 1 = más altos y estrechos) y darles halo (--seg-filter) */
+.sd__ch--digito { width: calc(var(--sd-h) * var(--w) * var(--seg-stretch, 1)); }
+.sd__layer--main { filter: var(--seg-filter, none); }
+
+.sd__seg { fill: var(--sd-off); }
+.sd__seg.is-on { fill: var(--sd-on); }
+
+/* Color partido: dos copias desplazadas que se mezclan con "screen" */
+.sd__layer--a,
+.sd__layer--b {
+  position: absolute;
+  top: 0;
+  mix-blend-mode: screen;
+}
+.sd__layer--a { left: calc(var(--sd-h) * -0.018); }
+.sd__layer--b { left: calc(var(--sd-h) * 0.018); }
+.sd__layer--a .sd__seg.is-on { fill: var(--split-a); }
+.sd__layer--b .sd__seg.is-on { fill: var(--split-b); }
+
+.sd--glow .sd__layer--main { filter: var(--seg-filter, drop-shadow(0 0 0.6rem var(--sd-on))); }

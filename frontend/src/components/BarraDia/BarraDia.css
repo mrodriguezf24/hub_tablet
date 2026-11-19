@@ -1,0 +1,14 @@
+.barradia { display: flex; align-items: center; gap: 0.875rem; }
+.barradia__texto {
+  flex: none;
+  white-space: nowrap;
+  font: 500 0.8125rem/1 var(--font-ui);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.barradia__barra { display: flex; gap: 0.25rem; flex: 1; }
+.barradia__celda {
+  flex: 1;
+  height: 0.75rem;
+  background: linear-gradient(90deg, var(--seg-on) var(--fill), var(--bar-empty) var(--fill));
+}

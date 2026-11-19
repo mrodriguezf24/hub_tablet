@@ -4,3 +4,4 @@ uvicorn[standard]
 pydantic-settings
 python-dotenv
 pyyaml
+tzdata   # zonas horarias en Windows

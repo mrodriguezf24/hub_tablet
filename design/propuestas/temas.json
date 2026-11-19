@@ -1,0 +1,83 @@
+{
+  "_nota": "Tokens de color de cada tema, extraídos de las maquetas. Nombres de variable CSS en 'css'. Un tema nuevo debe definir TODAS las claves.",
+  "temas": {
+    "yoru": {
+      "nombre": "Yoru (sumi, washi, bermellón, ámbar)",
+      "maqueta": ["AC-hoy.dc.html", "AC-alarma.dc.html"],
+      "tokens": {
+        "--bg": "#0c0b0f",
+        "--panel": "#131216",
+        "--edge": "#2d2a31",
+        "--text": "#e8e2d2",
+        "--muted": "#8c8f94",
+        "--seg-on": "#e8e2d2",
+        "--seg-off": "rgba(232,226,210,.09)",
+        "--split-a": "#ff4d6d",
+        "--split-b": "#25e6d5",
+        "--accent": "#ff4a30",
+        "--accent-solid": "#e8452c",
+        "--kanji": "#ff4a30",
+        "--led-text": "#ffa21f",
+        "--led-row-bg": "#0f0b06",
+        "--led-dim": "#b07414",
+        "--led-dim-bg": "#0c0905",
+        "--led-hot-fg": "#0c0b0f",
+        "--led-hot-bg": "#ffa21f",
+        "--led-high": "#ff6a55",
+        "--hazard-a": "#f2c200",
+        "--hazard-b": "#0a0a0b",
+        "--alarm-core": "#ff5a3f",
+        "--alarm-off": "rgba(255,74,48,.10)",
+        "--alarm-title": "#e8e2d2",
+        "--level-off-bg": "#2c1612",
+        "--level-off-text": "#d9a597",
+        "--btn-secondary": "#e8e2d2",
+        "--glow-a": "rgba(255,77,109,.16)",
+        "--glow-b": "rgba(37,230,213,.12)",
+        "--ok": "#25e6d5"
+      }
+    },
+    "yoru-neon": {
+      "nombre": "Yoru neón (asfalto, magenta, cian, amarillo ácido)",
+      "maqueta": ["ACC-hoy.dc.html", "ACC-alarma.dc.html"],
+      "tokens": {
+        "--bg": "#0b0a10",
+        "--panel": "#14111b",
+        "--edge": "#2d2838",
+        "--text": "#fff4fa",
+        "--muted": "#8c8f94",
+        "--seg-on": "#fff4fa",
+        "--seg-off": "rgba(255,244,250,.08)",
+        "--split-a": "#ff2e88",
+        "--split-b": "#19e3ff",
+        "--accent": "#ff2e88",
+        "--accent-solid": "#ff2e88",
+        "--kanji": "#f7e92a",
+        "--led-text": "#f7e92a",
+        "--led-row-bg": "#14111b",
+        "--led-dim": "#a39a22",
+        "--led-dim-bg": "#100d16",
+        "--led-hot-fg": "#0b0a10",
+        "--led-hot-bg": "#ff2e88",
+        "--led-high": "#ff6fb0",
+        "--hazard-a": "#f7e92a",
+        "--hazard-b": "#0b0a10",
+        "--alarm-core": "#fff4fa",
+        "--alarm-off": "rgba(255,255,255,.07)",
+        "--alarm-title": "#f7e92a",
+        "--level-off-bg": "#2a1730",
+        "--level-off-text": "#d6b4e6",
+        "--btn-secondary": "#19e3ff",
+        "--glow-a": "rgba(255,46,136,.16)",
+        "--glow-b": "rgba(25,227,255,.14)",
+        "--ok": "#19e3ff"
+      }
+    }
+  },
+  "tipografia": {
+    "latina": "Chakra Petch (500, 600, 700)",
+    "japonesa": "Noto Sans JP (500, 700)",
+    "led": "Doto (600), solo texto latino",
+    "sello": "Dela Gothic One, solo el sello hanko de la alarma"
+  }
+}

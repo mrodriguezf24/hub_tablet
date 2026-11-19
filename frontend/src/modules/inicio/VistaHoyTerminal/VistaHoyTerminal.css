@@ -1,0 +1,167 @@
+/* Composición "terminal": la pantalla de cifras manda; todo lo demás son módulos apagados que se encienden al tocar. */
+.tn {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 1rem;
+}
+.tn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 3px);
+}
+
+/* --- Pantalla principal --- */
+.tn__pantalla {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--panel);
+  border: var(--border-w) solid var(--edge);
+}
+/* Esquinas de registro, como en un panel de instrumentos */
+.tn__pantalla::before,
+.tn__pantalla::after {
+  content: '';
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+}
+.tn__pantalla::before { top: -1px; left: -1px; border-top: 3px solid var(--seg-on); border-left: 3px solid var(--seg-on); }
+.tn__pantalla::after { right: -1px; bottom: -1px; border-right: 3px solid var(--seg-on); border-bottom: 3px solid var(--seg-on); }
+
+.tn__cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.tn__titulo { margin: 0; display: flex; align-items: baseline; gap: 0.875rem; }
+.tn__kanji { font: 900 1.875rem/1 var(--font-mincho, var(--font-jp)); letter-spacing: 0.04em; color: var(--kanji); }
+.tn__latin { font: 500 1.125rem/1 var(--font-ui); letter-spacing: 0.1em; color: var(--text); }
+.tn__sub { margin-top: 0.375rem; font: 400 1rem/1 var(--font-ui); letter-spacing: 0.06em; color: var(--muted); }
+
+.tn__modos { display: flex; flex: none; }
+.tn__modo {
+  min-height: 44px;
+  padding: 0 1rem;
+  background: transparent;
+  color: var(--muted);
+  border: var(--border-w) solid var(--edge);
+  font: 500 0.875rem/1 var(--font-ui);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.tn__modo + .tn__modo { margin-left: -1px; }
+.tn__modo:active { transform: scale(0.97); }
+.tn__modo.is-on { background: var(--led-hot-bg); color: var(--led-hot-fg); border-color: var(--led-hot-bg); }
+
+.tn__display {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tn__cifras { display: flex; align-items: flex-end; gap: 1.5rem; }
+
+.tn__proximo { margin: 0; font: 400 1.125rem/1.3 var(--font-ui); letter-spacing: 0.04em; color: var(--text); }
+.tn__hora { font-family: var(--font-led); letter-spacing: 0.04em; color: var(--seg-on); }
+
+/* --- Cuatro niveles de urgencia --- */
+.tn__niveles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tn__nivel {
+  position: relative;
+  height: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: var(--border-w) solid var(--edge);
+  color: var(--muted);
+  transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+}
+.tn__nivel-txt { font: 700 1.25rem/1 var(--font-ui); letter-spacing: 0.14em; }
+.tn__nivel-jp { font: 500 0.75rem/1 var(--font-jp); }
+.tn__nivel::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0.25rem;
+  background: var(--seg-on);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease-out);
+}
+.tn__nivel.is-on { color: var(--seg-on); border-color: var(--seg-on); background: var(--seg-off); }
+.tn__nivel.is-on::after { transform: scaleX(1); }
+.tn__nivel.is-critico { color: var(--accent); border-color: var(--accent-solid); }
+.tn__nivel.is-critico::after { background: var(--accent-solid); }
+
+/* --- Módulos laterales --- */
+.tn__der { min-height: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.tn__mod {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  padding: 0;
+  text-align: left;
+  background: var(--panel);
+  color: var(--muted);
+  border: var(--border-w) solid var(--edge);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.tn__mod:active { transform: scale(0.985); }
+.tn__mod.is-on { color: var(--text); border-color: var(--seg-on); }
+
+.tn__mod-cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 1.25rem; }
+.tn__mod-cab { display: flex; flex-direction: column; gap: 0.5rem; }
+.tn__mod-kanji { font: 900 2.75rem/1 var(--font-mincho, var(--font-jp)); color: var(--muted); transition: color 0.16s var(--ease-out); }
+.tn__mod.is-on .tn__mod-kanji { color: var(--kanji); }
+.tn__mod-nombre { font: 500 0.9375rem/1 var(--font-ui); letter-spacing: 0.2em; text-transform: uppercase; }
+
+.tn__mod-datos { display: flex; flex-direction: column; gap: 0.375rem; font: 400 1.0625rem/1.25 var(--font-ui); letter-spacing: 0.03em; }
+.tn__fila { display: block; overflow-wrap: anywhere; }
+.tn__fila--aparte { margin-top: 0.25rem; color: var(--muted); }
+.tn__temp { display: flex; align-items: flex-end; gap: 0.5rem; }
+
+.tn__franjas {
+  flex: none;
+  width: 3.5rem;
+  border-left: var(--border-w) solid var(--edge);
+  background: repeating-linear-gradient(-45deg, var(--franja, var(--edge)) 0 0.5rem, transparent 0.5rem 1rem);
+}
+.tn__mod.is-on .tn__franjas { --franja: var(--accent-solid); }
+
+.tn__sis {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--panel);
+  border: var(--border-w) solid var(--edge);
+}
+.tn__sis-jp { font: 700 1.0625rem/1 var(--font-mincho, var(--font-jp)); letter-spacing: 0.08em; color: var(--kanji); }
+.tn__sis-txt { font: 500 0.8125rem/1.2 var(--font-ui); letter-spacing: 0.14em; color: var(--muted); }
+
+.tn__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tn__modo:not(.is-on):hover,
+  .tn__mod:not(.is-on):hover { color: var(--text); }
+}

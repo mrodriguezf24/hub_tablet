@@ -1,0 +1,77 @@
+.tmenu { position: relative; }
+
+.tmenu__btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.tmenu__btn svg { fill: currentColor; }
+.tmenu__btn:hover,
+.tmenu__btn.is-open { color: var(--text); border-color: var(--edge); }
+
+.tmenu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 5;
+  min-width: 14rem;
+  padding: 0.375rem;
+  background: var(--panel);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 1.5rem var(--shadow);
+  transform-origin: top right;
+  animation: tmenu-entrar 0.14s ease-out;
+}
+@keyframes tmenu-entrar {
+  from { opacity: 0; transform: scale(0.96) translateY(-0.25rem); }
+}
+
+.tmenu__titulo {
+  padding: 0.5rem 0.75rem 0.375rem;
+  font: 500 0.75rem/1 var(--font-ui);
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.tmenu__item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: 500 0.9375rem/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tmenu__item:hover { background: var(--edge); }
+.tmenu__item:focus-visible { outline-offset: -3px; }
+
+.tmenu__nombre { flex: 1; }
+.tmenu__check { flex: none; color: var(--accent); }
+
+/* La muestra lleva data-theme del tema que representa: sus variables se resuelven ahí */
+.tmenu__muestra {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 50%, var(--split-b) 50%);
+  box-shadow: 0 0 0 1px var(--edge);
+}

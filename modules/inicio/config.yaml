@@ -1,5 +1,6 @@
 # Configuración del módulo Inicio
 enabled: true
+theme: yoru       # tema por defecto: yoru | yoru-neon (ver frontend/src/themes/README.md)
 widgets:          # orden de arriba a abajo / izquierda a derecha
   - reloj
   - clima
@@ -7,3 +8,11 @@ widgets:          # orden de arriba a abajo / izquierda a derecha
 ambient_mode:
   enabled: true
   idle_minutes: 2
+alarm:
+  show_before_minutes: 30   # la pantalla de alarma aparece este rato antes de la hora (y escala la barra)
+  snooze_minutes: 5         # lo que añade "Posponer"
+  auto_off_minutes: 10      # si nadie la apaga, se retira sola pasado este tiempo
+  thresholds_minutes:       # niveles: más de "aviso" = REPOSO; aviso..urgente = AVISO; urgente..critico = URGENTE; menos de "critico" = CRÍTICO
+    aviso: 15
+    urgente: 5
+    critico: 1

@@ -1,0 +1,17 @@
+// Fuentes autoalojadas: el hub funciona sin internet.
+import '@fontsource/chakra-petch/500.css'
+import '@fontsource/chakra-petch/600.css'
+import '@fontsource/chakra-petch/700.css'
+import '@fontsource/noto-sans-jp/500.css'
+import '@fontsource/noto-sans-jp/700.css'
+import '@fontsource/doto/600.css'
+import '@fontsource/doto/800.css'
+import '@fontsource/dela-gothic-one/400.css'
+// Temas "terminal" (ámbar CRT y e-ink): etiquetas condensadas, cifras técnicas y kanji de remate
+import '@fontsource/oswald/400.css'
+import '@fontsource/oswald/500.css'
+import '@fontsource/oswald/600.css'
+import '@fontsource/oswald/700.css'
+import '@fontsource/share-tech-mono/400.css'
+import '@fontsource/noto-serif-jp/700.css'
+import '@fontsource/noto-serif-jp/900.css'

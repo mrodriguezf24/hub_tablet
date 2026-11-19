@@ -1,0 +1,72 @@
+/* Tema "yoru-neon": asfalto, magenta, cian y amarillo ácido. */
+[data-theme="yoru-neon"] {
+  /* --- Color: superficies y texto --- */
+  --bg: #0b0a10;
+  --panel: #14111b;
+  --edge: #2d2838;
+  --text: #fff4fa;
+  --muted: #8c8f94;
+
+  /* --- Siete segmentos --- */
+  --seg-on: #fff4fa;
+  --seg-off: rgba(255, 244, 250, 0.08);
+  --split-a: #ff2e88;
+  --split-b: #19e3ff;
+
+  /* --- Acentos --- */
+  --accent: #ff2e88;
+  --accent-solid: #ff2e88;
+  --on-accent: #0b0a10;
+  --kanji: #f7e92a;
+  --ok: #19e3ff;
+  --glow-a: rgba(255, 46, 136, 0.16);
+  --glow-b: rgba(25, 227, 255, 0.14);
+
+  /* --- Panel de salidas (LED) --- */
+  --led-text: #f7e92a;
+  --led-row-bg: #14111b;
+  --led-dim: #a39a22;
+  --led-dim-bg: #100d16;
+  --led-hot-fg: #0b0a10;
+  --led-hot-bg: #ff2e88;
+  --led-high: #ff6fb0;
+  --led-glow: rgba(247, 233, 42, 0.4);
+  --board-bg: #050505;
+  --board-edge: #2c2d30;
+
+  /* --- Decoración --- */
+  --hazard-a: #f7e92a;
+  --hazard-b: #0b0a10;
+  --screw: #26282b;
+  --screw-edge: #3a3d41;
+  --bar-empty: #2a272c;
+  --scanline: rgba(0, 0, 0, 0.12);
+  --board-scanline: rgba(0, 0, 0, 0.22);
+  --shadow: rgba(0, 0, 0, 0.5);
+
+  /* --- Alarma --- */
+  --alarm-core: #fff4fa;
+  --alarm-off: rgba(255, 255, 255, 0.07);
+  --alarm-title: #f7e92a;
+  --alarm-frame-a: #ff2e88;
+  --alarm-frame-b: #0b0a10;
+  --alarm-glow: rgba(255, 46, 136, 0.16);
+  --level-off-bg: #2a1730;
+  --level-off-text: #d6b4e6;
+  --level-idle-border: #4d2a5a;
+  --btn-secondary: #19e3ff;
+  --stamp-bg: #ff2e88;
+  --stamp-fg: #fff4fa;
+
+  /* --- Tipografía --- */
+  --font-ui: "Chakra Petch", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-led: "Doto", monospace;
+  --font-stamp: "Dela Gothic One", sans-serif;
+
+  /* --- Forma --- */
+  --radius: 5px;
+  --radius-sm: 3px;
+  --border-w: 2px;
+  --seg-skew: -6deg;
+}

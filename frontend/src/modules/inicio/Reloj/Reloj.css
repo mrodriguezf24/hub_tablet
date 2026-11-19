@@ -1,0 +1,37 @@
+.reloj--tactil {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reloj__cuerpo { padding: 1.125rem 1.625rem; }
+
+.reloj__cabecera {
+  display: flex;
+  justify-content: space-between;
+  font: 500 0.875rem/1 var(--font-ui);
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+.reloj__kanji { letter-spacing: 0.1em; color: var(--kanji); }
+.reloj__fecha { letter-spacing: 0.08em; color: var(--text); margin-right: 2.875rem; }
+
+.reloj__digitos {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.875rem;
+  margin-top: 0.75rem;
+}
+
+.reloj__dia { margin-top: 0.875rem; margin-right: 2.875rem; }
+
+.reloj__kanji-fecha {
+  position: absolute;
+  right: 1.25rem;
+  top: 2.75rem;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font: 700 1.25rem/1 var(--font-jp);
+  letter-spacing: 0.1em;
+  color: var(--kanji);
+}
