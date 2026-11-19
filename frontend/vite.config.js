@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react'
 // En producción FastAPI sirve frontend/dist, así que todo es un solo origen.
 export default defineConfig({
   plugins: [react()],
-  server: { host: true, port: 5173, proxy: { '/api': 'http://localhost:8000' } },
+  server: { host: true, port: 5173, allowedHosts: ['.ts.net'], proxy: { '/api': 'http://localhost:8000' } },
 })
