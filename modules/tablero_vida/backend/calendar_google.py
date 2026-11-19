@@ -63,6 +63,72 @@ def fetch_events(dias: int = 7) -> list[dict]:
                     "fin": fi,
                     "calendario": nombre,
                     "todo_el_dia": todo_el_dia,
+                    # Para poder editarlo o eliminarlo desde el hub
+                    "id": e["id"],
+                    "calendario_id": cal_id,
                 }
             )
     return sorted(salida, key=lambda x: x["inicio"])
+
+
+def create_event(
+    titulo: str,
+    fecha: str,
+    hora_inicio: str | None = None,
+    hora_fin: str | None = None,
+    todo_el_dia: bool = False,
+) -> dict:
+    """Crea un evento (requiere el permiso de `login --escritura`).
+
+    `fecha` = AAAA-MM-DD; `hora_inicio`/`hora_fin` = HH:MM en la zona del hub.
+    El calendario es EVENTS_CALENDAR_ID del .env (por defecto, el principal).
+    """
+    if todo_el_dia:
+        siguiente = (datetime.fromisoformat(fecha) + timedelta(days=1)).date().isoformat()
+        cuerpo = {"summary": titulo.strip(), "start": {"date": fecha}, "end": {"date": siguiente}}
+    else:
+        cuerpo = {
+            "summary": titulo.strip(),
+            "start": {"dateTime": f"{fecha}T{hora_inicio}:00", "timeZone": settings.timezone},
+            "end": {"dateTime": f"{fecha}T{hora_fin}:00", "timeZone": settings.timezone},
+        }
+    calendario = module_env("tablero_vida").get("EVENTS_CALENDAR_ID", "primary") or "primary"
+    servicio = build("calendar", "v3", credentials=get_credentials(escritura=True), cache_discovery=False)
+    e = servicio.events().insert(calendarId=calendario, body=cuerpo).execute()
+    return {"id": e["id"]}
+
+
+def _servicio_escritura():
+    return build("calendar", "v3", credentials=get_credentials(escritura=True), cache_discovery=False)
+
+
+def update_event(
+    calendario_id: str,
+    evento_id: str,
+    titulo: str,
+    fecha: str | None = None,
+    hora_inicio: str | None = None,
+    hora_fin: str | None = None,
+    todo_el_dia: bool = False,
+) -> None:
+    """Cambia el título de un evento y, si se da `fecha`, también el día y la hora.
+
+    Sin `fecha` solo cambia el título (así no se estropean eventos de varios días).
+    En eventos repetidos solo se modifica esa ocurrencia.
+    """
+    cuerpo: dict = {"summary": titulo.strip()}
+    if fecha:
+        if todo_el_dia:
+            siguiente = (datetime.fromisoformat(fecha) + timedelta(days=1)).date().isoformat()
+            # None borra el otro formato (dateTime) para que el evento pase a ser de todo el día
+            cuerpo["start"] = {"date": fecha, "dateTime": None, "timeZone": None}
+            cuerpo["end"] = {"date": siguiente, "dateTime": None, "timeZone": None}
+        else:
+            cuerpo["start"] = {"dateTime": f"{fecha}T{hora_inicio}:00", "timeZone": settings.timezone, "date": None}
+            cuerpo["end"] = {"dateTime": f"{fecha}T{hora_fin}:00", "timeZone": settings.timezone, "date": None}
+    _servicio_escritura().events().patch(calendarId=calendario_id, eventId=evento_id, body=cuerpo).execute()
+
+
+def delete_event(calendario_id: str, evento_id: str) -> None:
+    """Elimina un evento (en eventos repetidos, solo esa ocurrencia)."""
+    _servicio_escritura().events().delete(calendarId=calendario_id, eventId=evento_id).execute()

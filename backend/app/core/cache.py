@@ -17,3 +17,8 @@ def cached(key: str, ttl: int, loader: Callable[[], Any]) -> Any:
     valor = loader()
     _store[key] = (ahora, valor)
     return valor
+
+
+def invalidar(key: str) -> None:
+    """Olvida un dato cacheado (p. ej. tras crear una tarea) para que la siguiente lectura sea fresca."""
+    _store.pop(key, None)

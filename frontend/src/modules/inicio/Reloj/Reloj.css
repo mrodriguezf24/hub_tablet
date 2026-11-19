@@ -1,9 +1,3 @@
-.reloj--tactil {
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .reloj__cuerpo { padding: 1.125rem 1.625rem; }
 
 .reloj__cabecera {

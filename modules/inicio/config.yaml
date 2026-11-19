@@ -1,6 +1,6 @@
 # Configuración del módulo Inicio
 enabled: true
-theme: yoru       # tema por defecto: yoru | yoru-neon (ver frontend/src/themes/README.md)
+theme: yoru       # tema por defecto: yoru | yoru-neon | yoru-lima | nerv-neon | e-ink (ver frontend/src/themes/README.md)
 widgets:          # orden de arriba a abajo / izquierda a derecha
   - reloj
   - clima
@@ -16,3 +16,6 @@ alarm:
     aviso: 15
     urgente: 5
     critico: 1
+tablet:
+  fullscreen_on_start: true   # el primer toque tras abrir la página activa la pantalla completa
+  swipe_navigation: true      # deslizar el dedo en horizontal cambia entre Hoy y Semana

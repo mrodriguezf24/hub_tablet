@@ -6,7 +6,7 @@ import { isoLocal, tareasDelDia } from '../tareas.js'
 import './VistaSemana.css'
 
 /** Hoy + los 6 días siguientes, con eventos y tareas de cada día. */
-export default function VistaSemana({ ahora, eventos, tareas, error }) {
+export default function VistaSemana({ ahora, eventos, tareas, error, onCompletar, onEvento }) {
   const hoyISO = isoLocal(ahora)
   const dias = Array.from({ length: 7 }, (_, i) => {
     const f = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + i)
@@ -54,15 +54,39 @@ export default function VistaSemana({ ahora, eventos, tareas, error }) {
                 const estado = d.esHoy ? estadoEvento(e, ahora).state : undefined
                 return (
                   <li key={e.inicio + e.titulo + i} className={'sem__ev' + (estado ? ` sem__ev--${estado}` : '')}>
-                    <span className="sem__hora">{e.todo_el_dia ? 'DÍA' : e.inicio.slice(11, 16)}</span>
-                    <span className="sem__texto">{e.titulo}</span>
+                    {(() => {
+                      const contenido = (
+                        <>
+                          <span className="sem__hora">{e.todo_el_dia ? 'DÍA' : e.inicio.slice(11, 16)}</span>
+                          <span className="sem__texto">{e.titulo}</span>
+                        </>
+                      )
+                      // Con id (Google Calendar o ejemplo) el evento se puede tocar para editarlo o eliminarlo
+                      return onEvento && e.id ? (
+                        <button type="button" className="sem__ev-btn" onClick={() => onEvento(e)} aria-label={`Evento: ${e.titulo}`}>
+                          {contenido}
+                        </button>
+                      ) : contenido
+                    })()}
                   </li>
                 )
               })}
               {d.tareas.map((t, i) => (
                 <li key={t.tarea + (t.fecha || '') + i} className="sem__tarea">
-                  <span className={'sem__marca' + (t.prioridad === 'alta' ? ' is-alta' : '')} aria-hidden="true" />
-                  <span className="sem__texto">{t.tarea}{t.prioridad === 'alta' && <span className="sem__sr"> (prioridad alta)</span>}</span>
+                  {(() => {
+                    const contenido = (
+                      <>
+                        <span className={'sem__marca' + (t.prioridad === 'alta' ? ' is-alta' : '')} aria-hidden="true" />
+                        <span className="sem__texto">{t.tarea}{t.prioridad === 'alta' && <span className="sem__sr"> (prioridad alta)</span>}</span>
+                      </>
+                    )
+                    // Con id (Google Tasks o ejemplo) la tarea se puede tocar para marcarla como hecha
+                    return onCompletar && t.id ? (
+                      <button type="button" className="sem__tarea-btn" onClick={() => onCompletar(t)} aria-label={`Marcar como hecha: ${t.tarea}`}>
+                        {contenido}
+                      </button>
+                    ) : contenido
+                  })()}
                 </li>
               ))}
             </ul>

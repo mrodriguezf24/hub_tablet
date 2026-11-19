@@ -23,10 +23,10 @@ export function estadoEvento(e, ahora) {
 }
 
 /** Agenda de hoy como panel de salidas. `eventos` ya vienen filtrados por día y ordenados. */
-export default function Agenda({ eventos, ahora, error, visibleRows, className }) {
+export default function Agenda({ eventos, ahora, error, visibleRows, className, onSelect }) {
   const rows = eventos.map((e, i) => {
     const { hora, estado, state } = estadoEvento(e, ahora)
-    return { id: e.inicio + e.titulo + i, state, cells: { hora, evento: e.titulo, calendario: e.calendario ?? '', estado } }
+    return { id: e.inicio + e.titulo + i, state, onSelect: onSelect && e.id ? () => onSelect(e) : undefined, cells: { hora, evento: e.titulo, calendario: e.calendario ?? '', estado } }
   })
   return (
     <DeparturesBoard

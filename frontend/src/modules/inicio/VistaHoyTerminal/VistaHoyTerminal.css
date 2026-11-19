@@ -68,9 +68,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 .tn__cifras { display: flex; align-items: flex-end; gap: 1.5rem; }
 
@@ -164,4 +161,8 @@
 @media (hover: hover) and (pointer: fine) {
   .tn__modo:not(.is-on):hover,
   .tn__mod:not(.is-on):hover { color: var(--text); }
+}
+
+@media (pointer: coarse) {
+  .tn__modo { min-height: 52px; }
 }

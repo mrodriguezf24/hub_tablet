@@ -6,28 +6,13 @@ import './Reloj.css'
 
 const dos = (n) => String(n).padStart(2, '0')
 
-/**
- * Panel del reloj. Si recibe `onToggle` (pantalla completa) todo el panel es un botón táctil.
- */
-export default function Reloj({ ahora, onToggle }) {
+/** Panel del reloj: hora, segundos, fecha y barra del día transcurrido. */
+export default function Reloj({ ahora }) {
   const hhmm = `${dos(ahora.getHours())}:${dos(ahora.getMinutes())}`
   const pct = fraccionDia(ahora)
-  const accion = onToggle
-    ? {
-        role: 'button',
-        tabIndex: 0,
-        onClick: onToggle,
-        onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle() } },
-      }
-    : {}
 
   return (
-    <Panel
-      hazard
-      className={'reloj' + (onToggle ? ' reloj--tactil' : '')}
-      aria-label={`Reloj: ${hhmm}, ${fechaLarga(ahora)}${onToggle ? '. Toca para alternar pantalla completa' : ''}`}
-      {...accion}
-    >
+    <Panel hazard className="reloj" aria-label={`Reloj: ${hhmm}, ${fechaLarga(ahora)}`}>
       <div className="reloj__cuerpo">
         <div className="reloj__cabecera">
           <span>HORA LOCAL <span className="reloj__kanji">現在時刻</span></span>

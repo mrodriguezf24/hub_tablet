@@ -86,7 +86,7 @@ function Modulo({ activo, onElegir, kanji, nombre, children }) {
  * pantalla grande con reloj o cuenta atrás al próximo evento, cuatro niveles de urgencia
  * y, a la derecha, tres módulos (agenda, estado del hub y clima).
  */
-export default function VistaHoyTerminal({ ahora, eventos, tareas, clima, estado, umbrales, onToggleFullscreen }) {
+export default function VistaHoyTerminal({ ahora, eventos, tareas, clima, estado, umbrales }) {
   const reducido = useMovimientoReducido()
   const [modo, setModo] = useGuardado('hub.terminal.modo', 'reloj', ['reloj', 'cuenta'])
   const [fuente, setFuente] = useGuardado('hub.terminal.fuente', 'interno', ['interno', 'externo'])
@@ -126,14 +126,7 @@ export default function VistaHoyTerminal({ ahora, eventos, tareas, clima, estado
           </div>
         </header>
 
-        <div
-          className="tn__display"
-          role="button"
-          tabIndex={0}
-          aria-label={`${cuenta ? 'Cuenta atrás' : 'Reloj'}. Toca para alternar pantalla completa`}
-          onClick={onToggleFullscreen}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggleFullscreen() } }}
-        >
+        <div className="tn__display">
           <Cifras modo={modo} ahora={ahora} proximo={proximo} reducido={reducido} />
         </div>
 

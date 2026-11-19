@@ -82,3 +82,8 @@
   pointer-events: none;
   background: repeating-linear-gradient(0deg, var(--board-scanline) 0 1px, transparent 1px 3px);
 }
+
+/* Filas que se pueden tocar (p. ej. marcar una tarea como hecha) */
+.board__fila--tocable { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.board__fila--tocable:active .board__celda { filter: brightness(1.35); }
+.board__fila--tocable:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }

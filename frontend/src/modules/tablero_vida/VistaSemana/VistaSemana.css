@@ -66,3 +66,35 @@
 .sem__marca.is-alta { border-color: var(--led-high); background: var(--led-high); }
 
 .sem__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sem__tarea { padding: 0; }
+.sem__tarea > .sem__marca { margin-left: 0.5rem; }
+.sem__tarea-btn {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sem__tarea-btn:active { background: var(--edge); }
+
+.sem__ev:has(> .sem__ev-btn) { padding: 0; }
+.sem__ev-btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.375rem 0.5rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

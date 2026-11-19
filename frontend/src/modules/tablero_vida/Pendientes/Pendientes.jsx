@@ -35,7 +35,7 @@ function venceTexto(t, dias, ahora) {
 }
 
 /** Tareas pendientes como panel de salidas: primero lo que vence antes, y a igual día, lo más prioritario. */
-export default function Pendientes({ tareas, ahora, error, visibleRows, className }) {
+export default function Pendientes({ tareas, ahora, error, visibleRows, className, onSelect }) {
   const lista = tareas
     .filter((t) => t.estado !== 'hecha')
     .map((t) => ({ t, dias: diasHastaVencer(t, ahora) }))
@@ -47,6 +47,7 @@ export default function Pendientes({ tareas, ahora, error, visibleRows, classNam
     return {
       id: t.tarea + (t.fecha || t.dia || '') + i,
       state: prio === 'baja' ? 'dim' : undefined,
+      onSelect: onSelect && t.id ? () => onSelect(t) : undefined, // tocar = marcar como hecha
       cells: {
         prio: prio === 'alta' ? { text: 'ALTA', tone: 'high' } : prio.toUpperCase(),
         tarea: t.tarea,

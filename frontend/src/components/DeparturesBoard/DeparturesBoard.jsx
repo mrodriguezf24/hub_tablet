@@ -5,7 +5,8 @@ import './DeparturesBoard.css'
  * No sabe nada de agenda ni tareas: recibe columnas y filas.
  *
  * columns: [{ key, label, width? }]     width = longitud CSS; sin width, la columna ocupa el resto
- * rows:    [{ id, state?, cells }]      state: 'hot' (resaltada, p. ej. "AHORA") | 'dim' (apagada)
+ * rows:    [{ id, state?, cells, onSelect? }]  state: 'hot' (resaltada, p. ej. "AHORA") | 'dim' (apagada)
+ *          onSelect: si existe, la fila se puede tocar (o activar con Enter)
  *          cells = { [key]: 'texto' | { text, tone: 'high' } }
  * visibleRows: filas del panel; si sobran filas se muestran las vigentes (y una anterior de contexto),
  *              si faltan se rellenan con filas vacías.
@@ -58,7 +59,18 @@ export default function DeparturesBoard({ title, subtitle, columns, rows, visibl
           )}
 
           {!hayAviso && mostradas.map((r) => (
-            <div key={r.id} role="row" className={'board__fila' + (r.state ? ` board__fila--${r.state}` : '')}>
+            <div
+              key={r.id}
+              role="row"
+              className={'board__fila' + (r.state ? ` board__fila--${r.state}` : '') + (r.onSelect ? ' board__fila--tocable' : '')}
+              {...(r.onSelect
+                ? {
+                    tabIndex: 0,
+                    onClick: r.onSelect,
+                    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); r.onSelect() } },
+                  }
+                : {})}
+            >
               {columns.map((c) => {
                 const v = r.cells[c.key]
                 const texto = typeof v === 'object' && v !== null ? v.text : v
