@@ -1,0 +1,83 @@
+/*
+ * Tema "yoru-ambar": la composición y la forma de Yoru con la paleta del Ámbar CRT.
+ * Ámbar sobre negro; el rojo queda para la alarma y lo crítico. Dígitos inclinados con el
+ * color partido de Yoru, aquí en naranja rojizo y ámbar claro, y con el halo de fósforo del CRT.
+ */
+[data-theme="yoru-ambar"] {
+  /* --- Color: superficies y texto --- */
+  --bg: #080808;
+  --panel: #0c0b09;
+  --edge: #5c3b07;
+  --text: #ffb23d;
+  --muted: #b57a14;
+
+  /* --- Siete segmentos --- */
+  --seg-on: #ffb02e;
+  --seg-off: rgba(255, 153, 0, 0.1);
+  --split-a: #ff5a2e;
+  --split-b: #ffd27a;
+  --seg-filter: drop-shadow(0 0 0.5rem rgba(255, 153, 0, 0.55));
+
+  /* --- Acentos --- */
+  --accent: #e8403a;          /* rojo apto para texto (>4,5:1) */
+  --accent-solid: #d92b2b;    /* rojo de alarma para rellenos y franjas */
+  --on-accent: #fff4e6;
+  --kanji: #ff9900;
+  --ok: #ff9900;
+  --glow-a: rgba(217, 43, 43, 0.12);
+  --glow-b: rgba(255, 153, 0, 0.08);
+
+  /* --- Panel de salidas (LED) --- */
+  --led-text: #ff9900;
+  --led-row-bg: #100c06;
+  --led-dim: #b57a14;
+  --led-dim-bg: #0a0805;
+  --led-hot-fg: #080808;
+  --led-hot-bg: #ff9900;
+  --led-high: #ff5a4d;
+  --led-glow: rgba(255, 153, 0, 0.55);
+  --board-bg: #070706;
+  --board-edge: #5c3b07;
+
+  /* --- Decoración --- */
+  --hazard-a: #ff9900;
+  --hazard-b: #080808;
+  --screw: #1c1c1c;
+  --screw-edge: #4a3009;
+  --bar-empty: #2a1d0a;
+  --scanline: rgba(0, 0, 0, 0.18);
+  --board-scanline: rgba(0, 0, 0, 0.28);
+  --shadow: rgba(0, 0, 0, 0.6);
+
+  /* --- Alarma --- */
+  --alarm-core: #ff9900;
+  --alarm-off: rgba(255, 153, 0, 0.09);
+  --alarm-title: #ff9900;
+  --alarm-frame-a: #d92b2b;
+  --alarm-frame-b: #080808;
+  --alarm-glow: rgba(217, 43, 43, 0.18);
+  --level-off-bg: #2a1608;
+  --level-off-text: #dba85c;
+  --level-idle-border: #5c3b07;
+  --btn-secondary: #ff9900;
+  --stamp-bg: #d92b2b;
+  --stamp-fg: #fff4e6;
+
+  /* --- Tipografía (la de Yoru) --- */
+  --font-ui: "Chakra Petch", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-led: "Doto", monospace;
+  --font-stamp: "Dela Gothic One", sans-serif;
+
+  /* --- Forma (la de Yoru) --- */
+  --radius: 5px;
+  --radius-sm: 3px;
+  --border-w: 2px;
+  --seg-skew: -6deg;
+
+  /* --- Rutinas: color de cada nivel de urgencia (reposo, aviso, urgente, crítico) --- */
+  --nivel-0: #c98a1a;
+  --nivel-1: #ffb02e;
+  --nivel-2: #ff8a3d;
+  --nivel-3: #ff4438;
+}

@@ -10,6 +10,7 @@ export const THEMES = [
   { id: 'yoru', name: 'Yoru' },
   { id: 'yoru-neon', name: 'Yoru neón' },
   { id: 'yoru-lima', name: 'Yoru lima' },
+  { id: 'yoru-ambar', name: 'Yoru ámbar' },
   { id: 'nerv-neon', name: 'Ámbar CRT', layout: 'terminal' },
   { id: 'e-ink', name: 'E-Ink mono', layout: 'terminal' },
 ]

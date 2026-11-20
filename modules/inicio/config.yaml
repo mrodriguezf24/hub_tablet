@@ -1,6 +1,6 @@
 # Configuración del módulo Inicio
 enabled: true
-theme: yoru       # tema por defecto: yoru | yoru-neon | yoru-lima | nerv-neon | e-ink (ver frontend/src/themes/README.md)
+theme: yoru       # tema por defecto: yoru | yoru-neon | yoru-lima | yoru-ambar | nerv-neon | e-ink (ver frontend/src/themes/README.md)
 widgets:          # orden de arriba a abajo / izquierda a derecha
   - reloj
   - clima
