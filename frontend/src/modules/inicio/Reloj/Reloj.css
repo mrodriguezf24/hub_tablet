@@ -1,4 +1,6 @@
-.reloj__cuerpo { padding: 1.125rem 1.625rem; }
+.reloj { display: flex; flex-direction: column; }
+
+.reloj__cuerpo { padding: 1.125rem 1.625rem 0.5rem; }
 
 .reloj__cabecera {
   display: flex;
@@ -22,7 +24,7 @@
 .reloj__kanji-fecha {
   position: absolute;
   right: 1.25rem;
-  top: 2.75rem;
+  top: 1.875rem;
   writing-mode: vertical-rl;
   white-space: nowrap;
   font: 700 1.25rem/1 var(--font-jp);

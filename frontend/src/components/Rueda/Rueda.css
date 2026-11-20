@@ -1,0 +1,47 @@
+.rueda { --rueda-alto: 2.75rem; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+
+.rueda__caja {
+  position: relative;
+  width: 5rem;
+  height: calc(var(--rueda-alto) * 3);
+  overflow: hidden;
+  touch-action: none; /* el arrastre vertical es de la rueda, no de la página */
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--radius-sm);
+  /* Los números se desvanecen hacia los bordes */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.rueda__caja:active { cursor: grabbing; }
+.rueda__caja:focus-visible { outline-offset: 2px; }
+
+/* Franja central: el número que vale */
+.rueda__banda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--rueda-alto);
+  height: var(--rueda-alto);
+  background: var(--seg-off);
+  border-block: 1px solid var(--edge);
+  pointer-events: none;
+}
+
+.rueda__num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--rueda-alto);
+  height: var(--rueda-alto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--led-weight, 400) 2.125rem/1 var(--font-led);
+  font-variant-numeric: tabular-nums;
+  color: var(--seg-on);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.rueda__unidad { font: 500 0.8125rem/1 var(--font-ui); letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }

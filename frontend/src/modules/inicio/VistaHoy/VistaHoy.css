@@ -6,7 +6,7 @@
   gap: 1rem;
 }
 
-.hoy__sup { display: flex; gap: 1.25rem; height: 18rem; flex: none; }
+.hoy__sup { display: flex; gap: 1.25rem; height: 19.5rem; flex: none; }
 .hoy__sup .reloj { flex: 1; }
 
 .hoy__inf { display: flex; gap: 1.25rem; flex: 1; min-height: 0; }

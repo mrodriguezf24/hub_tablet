@@ -5,11 +5,11 @@ import Pendientes from '../../tablero_vida/Pendientes/Pendientes.jsx'
 import './VistaHoy.css'
 
 /** Vista Hoy: reloj y clima arriba; Agenda y Pendientes abajo. */
-export default function VistaHoy({ ahora, eventosHoy, eventosError, tareas, tareasError, clima, climaError, onCompletar, onEvento }) {
+export default function VistaHoy({ ahora, relojes, eventosHoy, eventosError, tareas, tareasError, clima, climaError, onCompletar, onEvento }) {
   return (
     <main className="hoy">
       <div className="hoy__sup">
-        <Reloj ahora={ahora} />
+        <Reloj ahora={ahora} relojes={relojes} />
         <Clima clima={clima} error={climaError} />
       </div>
       <div className="hoy__inf">

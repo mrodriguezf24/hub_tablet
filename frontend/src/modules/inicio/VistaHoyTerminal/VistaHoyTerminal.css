@@ -22,11 +22,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem 1.5rem 1.5rem;
+  overflow: hidden; /* las caras del carrusel se deslizan hasta el borde del marco */
   background: var(--panel);
   border: var(--border-w) solid var(--edge);
 }
+/* Cara "Reloj": el relleno vive aquí, no en la pantalla, para que las demás caras lleguen al borde */
+.tn__cara { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem 1.5rem 0.5rem; }
 /* Esquinas de registro, como en un panel de instrumentos */
 .tn__pantalla::before,
 .tn__pantalla::after {

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
 import SegmentDisplay from '../../../components/SegmentDisplay/SegmentDisplay.jsx'
 import { NIVELES, nivelDe } from '../../../components/AlarmScreen/urgencia.js'
 import { useGuardado } from '../../../core/useGuardado.js'
+import { useAhoraMs } from '../../../core/useAhoraMs.js'
+import RelojModos from '../relojes/RelojModos.jsx'
 import { useMovimientoReducido } from '../../../core/useMovimientoReducido.js'
 import { diaCorto, fechaLarga } from '../../../core/fechas.js'
 import { isoLocal, tareasDelDia } from '../../tablero_vida/tareas.js'
@@ -13,19 +14,6 @@ const MODOS = [{ id: 'reloj', label: 'RELOJ' }, { id: 'cuenta', label: 'CUENTA A
 /** "12:30" si es hoy; "MAR 12:30" si es otro día */
 const cuando = (e, ahora) =>
   (e.inicio.slice(0, 10) === isoLocal(ahora) ? '' : diaCorto(new Date(e.inicio.slice(0, 10) + 'T12:00:00').getDay()) + ' ') + e.inicio.slice(11, 16)
-
-/** Milisegundos actuales al ritmo de la pantalla, solo mientras `activo`. */
-function useAhoraMs(activo) {
-  const [ms, setMs] = useState(() => Date.now())
-  useEffect(() => {
-    if (!activo) return
-    let raf
-    const tick = () => { setMs(Date.now()); raf = requestAnimationFrame(tick) }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [activo])
-  return ms
-}
 
 /**
  * Cifras 00:00 grandes + :00 pequeñas.
@@ -86,7 +74,7 @@ function Modulo({ activo, onElegir, kanji, nombre, children }) {
  * pantalla grande con reloj o cuenta atrás al próximo evento, cuatro niveles de urgencia
  * y, a la derecha, tres módulos (agenda, estado del hub y clima).
  */
-export default function VistaHoyTerminal({ ahora, eventos, tareas, clima, estado, umbrales }) {
+export default function VistaHoyTerminal({ ahora, relojes, eventos, tareas, clima, estado, umbrales }) {
   const reducido = useMovimientoReducido()
   const [modo, setModo] = useGuardado('hub.terminal.modo', 'reloj', ['reloj', 'cuenta'])
   const [fuente, setFuente] = useGuardado('hub.terminal.fuente', 'interno', ['interno', 'externo'])
@@ -100,51 +88,60 @@ export default function VistaHoyTerminal({ ahora, eventos, tareas, clima, estado
 
   return (
     <main className="tn">
-      <section className="tn__pantalla" aria-label={cuenta ? 'Cuenta atrás al próximo evento' : 'Reloj'}>
-        <header className="tn__cab">
-          <div>
-            <h1 className="tn__titulo">
-              <span className="tn__kanji">{cuenta ? '次の予定まで' : '現在時刻'}</span>
-              <span className="tn__latin">{cuenta ? 'Falta para el próximo evento' : 'Hora local'}</span>
-            </h1>
-            <div className="tn__sub">{cuenta ? 'あと' : fechaLarga(ahora)}</div>
-          </div>
+      <section className="tn__pantalla" aria-label="Relojes">
+        <RelojModos
+          escala="amplia"
+          relojes={relojes}
+          ahora={ahora}
+          reloj={(
+            <div className="tn__cara" aria-label={cuenta ? 'Cuenta atrás al próximo evento' : 'Reloj'}>
+              <header className="tn__cab">
+                <div>
+                  <h1 className="tn__titulo">
+                    <span className="tn__kanji">{cuenta ? '次の予定まで' : '現在時刻'}</span>
+                    <span className="tn__latin">{cuenta ? 'Falta para el próximo evento' : 'Hora local'}</span>
+                  </h1>
+                  <div className="tn__sub">{cuenta ? 'あと' : fechaLarga(ahora)}</div>
+                </div>
 
-          <div className="tn__modos" role="radiogroup" aria-label="Qué muestra la pantalla">
-            {MODOS.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                role="radio"
-                aria-checked={modo === m.id}
-                className={'tn__modo' + (modo === m.id ? ' is-on' : '')}
-                onClick={() => setModo(m.id)}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-        </header>
+                <div className="tn__modos" role="radiogroup" aria-label="Qué muestra la pantalla">
+                  {MODOS.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={modo === m.id}
+                      className={'tn__modo' + (modo === m.id ? ' is-on' : '')}
+                      onClick={() => setModo(m.id)}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              </header>
 
-        <div className="tn__display">
-          <Cifras modo={modo} ahora={ahora} proximo={proximo} reducido={reducido} />
-        </div>
+              <div className="tn__display">
+                <Cifras modo={modo} ahora={ahora} proximo={proximo} reducido={reducido} />
+            </div>
 
-        <p className="tn__proximo">
-          {proximo
-            ? <>Próximo <span className="tn__hora">{cuando(proximo, ahora)}</span> {proximo.titulo}</>
-            : 'Sin eventos próximos'}
-          <span className="tn__sr"> Hora actual {hhmm}.</span>
-        </p>
+            <p className="tn__proximo">
+              {proximo
+                ? <>Próximo <span className="tn__hora">{cuando(proximo, ahora)}</span> {proximo.titulo}</>
+                : 'Sin eventos próximos'}
+              <span className="tn__sr"> Hora actual {hhmm}.</span>
+            </p>
 
-        <ol className="tn__niveles" aria-label="Nivel de urgencia">
-          {NIVELES.map((n, i) => (
-            <li key={n.id} className={'tn__nivel' + (i === nivel ? ' is-on' : '') + (i === nivel && i === 3 ? ' is-critico' : '')} aria-current={i === nivel ? 'true' : undefined}>
-              <span className="tn__nivel-txt">{n.label}</span>
-              <span className="tn__nivel-jp" aria-hidden="true">{n.jp}</span>
-            </li>
-          ))}
-        </ol>
+            <ol className="tn__niveles" aria-label="Nivel de urgencia">
+              {NIVELES.map((n, i) => (
+                <li key={n.id} className={'tn__nivel' + (i === nivel ? ' is-on' : '') + (i === nivel && i === 3 ? ' is-critico' : '')} aria-current={i === nivel ? 'true' : undefined}>
+                  <span className="tn__nivel-txt">{n.label}</span>
+                  <span className="tn__nivel-jp" aria-hidden="true">{n.jp}</span>
+                </li>
+              ))}
+            </ol>
+            </div>
+          )}
+        />
       </section>
 
       <aside className="tn__der" aria-label="Módulos">

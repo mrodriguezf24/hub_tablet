@@ -12,6 +12,7 @@ import VistaAmbiente from './modules/inicio/VistaAmbiente/VistaAmbiente.jsx'
 import AlarmScreen from './components/AlarmScreen/AlarmScreen.jsx'
 import PantallaInicio from './components/PantallaInicio/PantallaInicio.jsx'
 import { useAlarmas } from './modules/inicio/alarmas/useAlarmas.js'
+import { useRelojes } from './modules/inicio/relojes/useRelojes.js'
 import VistaSemana from './modules/tablero_vida/VistaSemana/VistaSemana.jsx'
 import NuevoDialogo from './modules/tablero_vida/Nuevo/NuevoDialogo.jsx'
 import { AccionesEvento, AccionesTarea } from './modules/tablero_vida/Nuevo/Acciones.jsx'
@@ -46,6 +47,7 @@ export default function App() {
   // Modo ambiente: tras N minutos sin tocar la pantalla se muestra una vista limpia y tenue
   const [ambiente, setAmbiente] = useState(false)
   const ultimaActividad = useRef(Date.now())
+  const relojesOcupados = useRef(false) // un temporizador o pomodoro en marcha mantiene la pantalla a la vista
   const config = useApi('/api/inicio/config', 3600000)
   const [tema, cambiarTema] = useTheme(config.data?.theme)
   const cfgAmb = config.data?.ambient_mode
@@ -57,7 +59,7 @@ export default function App() {
     const eventos = ['pointerdown', 'pointermove', 'keydown', 'touchstart']
     eventos.forEach((n) => window.addEventListener(n, tocar, { passive: true }))
     const id = setInterval(() => {
-      if (Date.now() - ultimaActividad.current > minutosInactivo * 60000) setAmbiente(true)
+      if (!relojesOcupados.current && Date.now() - ultimaActividad.current > minutosInactivo * 60000) setAmbiente(true)
     }, 5000)
     return () => { eventos.forEach((n) => window.removeEventListener(n, tocar)); clearInterval(id) }
   }, [ambienteActivo, minutosInactivo])
@@ -70,6 +72,8 @@ export default function App() {
 
   // Funciones de tablet: pantalla completa, pantalla encendida, vibración y deslizar entre vistas
   const tablet = useTablet(config.data?.tablet)
+  const relojes = useRelojes({ vibracion: tablet.vibracion })
+  relojesOcupados.current = relojes.ocupado
   const deslizar = useDeslizar({
     activo: config.data?.tablet?.swipe_navigation !== false,
     onIzquierda: () => mover(1),
@@ -121,6 +125,12 @@ export default function App() {
     if (alarmas.activa && tablet.vibracion) vibrar([300, 150, 300, 150, 600])
   }, [alarmas.activa?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Cuando suena una alarma, un temporizador o un pomodoro, se sale del modo ambiente y se vuelve a Hoy,
+  // que es donde está el aviso con "Detener"
+  useEffect(() => {
+    if (relojes.sonando.length > 0) despertar()
+  }, [relojes.sonando.length]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // La alarma va por encima de todo, también del modo ambiente
   if (alarmas.activa) {
     return (
@@ -149,6 +159,7 @@ export default function App() {
       {vista === 'hoy' && layoutDe(tema) === 'terminal' ? (
         <VistaHoyTerminal
           ahora={ahora}
+          relojes={relojes}
           eventos={listaEventos}
           tareas={listaTareas}
           clima={clima.data}
@@ -158,6 +169,7 @@ export default function App() {
       ) : vista === 'hoy' ? (
         <VistaHoy
           ahora={ahora}
+          relojes={relojes}
           eventosHoy={eventosHoy}
           eventosError={eventos.error}
           tareas={listaTareas}
