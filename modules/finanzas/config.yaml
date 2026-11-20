@@ -1,0 +1,16 @@
+# Configuración del módulo Finanzas (todo en pesos mexicanos)
+enabled: true
+# La página se bloquea y pide el PIN otra vez tras estos minutos sin tocar la pantalla.
+# El backend cierra la sesión por su cuenta si pasa el doble (por si la pantalla no llegó a avisar).
+lock_minutes: 2
+# Categorías con las que empieza (se pueden cambiar desde la pantalla; "otros" no se puede borrar)
+default_categories:
+  - { id: comida, nombre: Comida }
+  - { id: transporte, nombre: Transporte }
+  - { id: hogar, nombre: Hogar }
+  - { id: salud, nombre: Salud }
+  - { id: ocio, nombre: Ocio }
+  - { id: suscripciones, nombre: Suscripciones }
+  - { id: compras, nombre: Compras }
+  - { id: educacion, nombre: Educación }
+  - { id: otros, nombre: Otros }
