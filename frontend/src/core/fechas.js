@@ -6,7 +6,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 /** "Jueves 19 de noviembre" */
 export const fechaLarga = (d) => `${cap(DIAS[d.getDay()])} ${d.getDate()} de ${MESES[d.getMonth()]}`
 
-const MES_CORTO = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
+export const MES_CORTO = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
 /** "LUN", "MAR", "MIÉ"… */
 export const diaCorto = (indice) => DIAS[indice].slice(0, 3).toUpperCase()
 /** "JUE 19 NOV" */

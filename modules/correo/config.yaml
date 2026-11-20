@@ -1,0 +1,38 @@
+# Configuración del módulo Correo
+enabled: true
+# Cuentas a mostrar. `id` (minúsculas, números, - o _) da nombre a la sesión guardada en data/cuentas/<id>.json.
+# type: gmail = Gmail (API de Google, solo lectura)
+#       outlook = Microsoft: Hotmail / Outlook.com y cuentas de trabajo o escuela de Microsoft 365 (Microsoft Graph, solo lectura)
+# enabled: false = cuenta apagada (no se lee ni se muestra) hasta que la conectes; ponlo en true o bórralo para activarla.
+# Las direcciones de correo NO van aquí: se leen de cada cuenta al iniciar sesión.
+accounts:
+  - { id: personal, type: gmail, name: Personal }
+  - { id: util, type: gmail, name: Util }
+  - { id: empleo, type: outlook, name: Empleo, enabled: false }   # Hotmail / Outlook.com
+  - { id: ipn, type: outlook, name: IPN, enabled: false }         # Microsoft 365 de la escuela
+  - { id: salle, type: outlook, name: SALLE, enabled: false }     # Microsoft 365 de la escuela
+mail:
+  only_unread_or_starred: true   # por defecto solo "importantes"; la pantalla tiene un interruptor para ver todo
+  # Qué es "importante" en Gmail:
+  #   gmail  = lo que Gmail marca como importante y sin leer, o lo que destacaste (recomendado: es muy selectivo)
+  #   unread = cualquier correo sin leer o destacado (deja pasar mucho ruido)
+  # En Outlook siempre se usa "sin leer o con bandera".
+  importance: gmail
+  exclude_categories: [promotions, social, spam]
+  # Remitentes que nunca aparecen en el hub: un dominio (cubre sus subdominios) o una dirección. No borra nada de tu correo.
+  hide_senders:
+    - aliexpress.com
+    # Códigos de verificación y confirmaciones de cuenta
+    - twitch.tv
+    - spotify.com
+    - burgerking.es
+    - accountprotection.microsoft.com
+    # Cuentas y ocio
+    - supercell.com
+    - uber.com
+    - filmin.es
+    - mapgenie.io
+    - vix.com
+    - keystoneacademic.com
+    - airbnb.com
+  max_messages: 30               # por cuenta

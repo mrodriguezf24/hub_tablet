@@ -1,0 +1,37 @@
+[
+  {
+    "id": "demo-1", "cuenta": "personal", "remitente": "Ana García", "remitente_email": "ana.garcia@ejemplo.com",
+    "asunto": "¿Quedamos el sábado?", "minutos_atras": 18, "no_leido": true, "destacado": true,
+    "cuerpo": "Hola:\n\n¿Quedamos el sábado para comer? Había pensado en el sitio nuevo que abrieron cerca del parque, dicen que el arroz está muy bien.\n\nSi te va mejor por la noche también me adapto. Dime algo cuando puedas y reservo mesa.\n\nUn abrazo,\nAna"
+  },
+  {
+    "id": "demo-2", "cuenta": "personal", "remitente": "Banco Ejemplo", "remitente_email": "avisos@bancoejemplo.com",
+    "asunto": "Confirma tu transferencia", "minutos_atras": 95, "no_leido": true, "destacado": false,
+    "cuerpo": "Hemos recibido una orden de transferencia desde tu cuenta.\n\nImporte: 120,00 €\nDestinatario: Alquiler noviembre\n\nSi la reconoces, no tienes que hacer nada. Si no la reconoces, contacta con nosotros desde la aplicación del banco lo antes posible.\n\nNunca te pediremos tus claves por correo."
+  },
+  {
+    "id": "demo-3", "cuenta": "trabajo", "remitente": "Recursos Humanos", "remitente_email": "rrhh@empresaejemplo.com",
+    "asunto": "Documento para firmar antes del viernes", "minutos_atras": 260, "no_leido": false, "destacado": true,
+    "cuerpo": "Buenos días:\n\nTe adjuntamos el documento de actualización de datos para que lo revises y lo firmes antes del viernes.\n\nPuntos a revisar:\n- Dirección de contacto\n- Cuenta bancaria para la nómina\n- Persona de contacto en caso de emergencia\n\nCualquier duda, escríbenos.\n\nSaludos,\nEquipo de Recursos Humanos"
+  },
+  {
+    "id": "demo-4", "cuenta": "hotmail", "remitente": "Universidad de Ejemplo", "remitente_email": "secretaria@uejemplo.edu",
+    "asunto": "Entrega de la memoria: plazo hasta el 28 de noviembre", "minutos_atras": 410, "no_leido": true, "destacado": false,
+    "cuerpo": "Estimado estudiante:\n\nTe recordamos que el plazo para entregar la memoria del trabajo termina el 28 de noviembre a las 14:00. Pasada esa hora el sistema no admitirá entregas.\n\nRecuerda subir el documento en PDF y una copia del resumen en el formulario.\n\nAtentamente,\nSecretaría Académica"
+  },
+  {
+    "id": "demo-5", "cuenta": "trabajo", "remitente": "Luis Prieto", "remitente_email": "luis.prieto@empresaejemplo.com",
+    "asunto": "Reunión del lunes: cambio de sala", "minutos_atras": 1500, "no_leido": true, "destacado": false,
+    "cuerpo": "Hola:\n\nLa reunión del lunes pasa a la sala 3, la de la planta baja. Empezamos a la misma hora.\n\nTraed el informe de resultados impreso, por favor.\n\nGracias,\nLuis"
+  },
+  {
+    "id": "demo-6", "cuenta": "hotmail", "remitente": "Clara Vidal", "remitente_email": "clara.vidal@ejemplo.com",
+    "asunto": "Apuntes de estadística", "minutos_atras": 3100, "no_leido": false, "destacado": true,
+    "cuerpo": "Te paso los apuntes de la última semana, he subrayado lo que creo que cae en el examen.\n\nLos ejercicios del tema 4 son los más importantes: el contraste de hipótesis y los intervalos de confianza.\n\n¡Mucho ánimo!\nClara"
+  },
+  {
+    "id": "demo-7", "cuenta": "personal", "remitente": "Correos", "remitente_email": "notificaciones@correosejemplo.com",
+    "asunto": "Tu paquete llegará mañana", "minutos_atras": 6200, "no_leido": false, "destacado": false,
+    "cuerpo": "Tu envío está en reparto y llegará mañana entre las 9:00 y las 14:00.\n\nSi no hay nadie en casa, lo dejaremos en la oficina más cercana durante siete días."
+  }
+]

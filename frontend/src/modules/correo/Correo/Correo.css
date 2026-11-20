@@ -1,0 +1,222 @@
+/* Página Correo: lista a la izquierda (lenguaje LED de la Agenda), lector a la derecha. Solo variables de tema. */
+.cr {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* --- Barra: cuentas y qué correos --- */
+.cr__barra { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cr__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cr__chip {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 1.125rem;
+  background: transparent;
+  color: var(--text);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius-sm);
+  font: 500 1.0625rem/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.cr__chip[aria-checked='true'] { background: var(--led-hot-bg); color: var(--led-hot-fg); border-color: var(--led-hot-bg); }
+.cr__n {
+  min-width: 1.5rem;
+  padding: 0.25rem 0.4375rem;
+  text-align: center;
+  background: var(--led-hot-bg);
+  color: var(--led-hot-fg);
+  border-radius: var(--radius-sm);
+  font: 700 0.8125rem/1 var(--font-ui);
+}
+.cr__chip[aria-checked='true'] .cr__n { background: var(--led-hot-fg); color: var(--led-hot-bg); }
+
+.cr__derecha { display: flex; align-items: center; gap: 1.25rem; }
+.cr__demo { font: 500 0.8125rem/1 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.cr__modos { display: flex; }
+.cr__modo {
+  min-height: 48px;
+  padding: 0 1rem;
+  background: transparent;
+  color: var(--muted);
+  border: var(--border-w) solid var(--edge);
+  font: 500 0.875rem/1 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.cr__modo + .cr__modo { margin-left: -1px; }
+.cr__modo.is-on { background: var(--led-hot-bg); color: var(--led-hot-fg); border-color: var(--led-hot-bg); }
+
+/* --- Cuerpo: lista y lector --- */
+.cr__cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(22rem, 27rem) minmax(0, 1fr); gap: 1rem; }
+
+.cr__lista {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  overflow-y: auto;
+  background: var(--board-bg);
+  border: var(--border-w) solid var(--board-edge);
+  border-radius: var(--radius);
+  box-shadow: 0 0.375rem 1.25rem var(--shadow);
+  scrollbar-width: thin;
+  scrollbar-color: var(--board-edge) transparent;
+}
+.cr__items { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+
+.cr__aviso {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  background: var(--led-dim-bg);
+  color: var(--led-high);
+  border: var(--border-w) solid var(--led-high);
+  border-radius: var(--radius-sm);
+  font: 400 0.9375rem/1.4 var(--font-ui);
+  letter-spacing: 0.02em;
+}
+.cr__aviso strong { font-weight: 700; }
+.cr__vacio { margin: 0; padding: 1.5rem 0.75rem; text-align: center; font: 400 1.0625rem/1.4 var(--font-ui); letter-spacing: 0.04em; color: var(--led-dim); }
+.cr__vacio--error { color: var(--led-high); }
+
+/* Una fila: apagada si ya está leída, encendida si no, "ahora" (resaltada) si es la abierta */
+.cr__item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  background: var(--led-dim-bg);
+  color: var(--led-dim);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.cr__item:active { transform: scale(0.99); }
+.cr__item.is-sin-leer { background: var(--led-row-bg); color: var(--led-text); }
+.cr__item.is-abierto { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+
+.cr__marca { flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; }
+.cr__item.is-sin-leer .cr__marca { background: currentColor; box-shadow: 0 0 0.375rem var(--led-glow); }
+.cr__item.is-abierto .cr__marca { box-shadow: none; }
+
+.cr__item-cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.cr__fila1 { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+/* La tipografía de puntos es fina: incluso las filas leídas necesitan cuerpo para poder leerse a un metro */
+.cr__de { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 1.125rem/1.3 var(--font-led); letter-spacing: 0.03em; }
+.cr__item.is-sin-leer .cr__de { font-weight: var(--led-weight, 800); }
+.cr__meta { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; font: 700 0.875rem/1 var(--font-led); }
+.cr__cuenta { font: 500 0.6875rem/1 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.cr__estrella { flex: none; }
+.cr__asunto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 1rem/1.3 var(--font-ui); }
+.cr__item.is-sin-leer .cr__asunto { font-weight: 600; }
+.cr__frag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 0.875rem/1.3 var(--font-ui); }
+
+/* --- Lector --- */
+.cr__lector {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.cr__lector--vacio { align-items: center; justify-content: center; gap: 1rem; padding: 2rem; color: var(--muted); text-align: center; }
+.cr__lector--vacio p { margin: 0; font: 400 1.125rem/1.4 var(--font-ui); letter-spacing: 0.04em; }
+
+.cr__cab { flex: none; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem 1.5rem 1rem; border-bottom: var(--border-w) solid var(--edge); }
+.cr__titulo { margin: 0; font: 700 1.5rem/1.25 var(--font-ui); letter-spacing: 0.02em; color: var(--text); text-wrap: balance; overflow-wrap: anywhere; }
+.cr__remite { margin: 0; font: 400 1rem/1.5 var(--font-ui); letter-spacing: 0.03em; color: var(--muted); overflow-wrap: anywhere; }
+.cr__remite-nombre { font-weight: 600; color: var(--text); }
+.cr__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.625rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: var(--seg-on);
+  font: 500 0.75rem/1.4 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cr__abrir {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.25rem;
+  padding: 0 1.125rem;
+  color: var(--btn-secondary);
+  border: var(--border-w) solid var(--btn-secondary);
+  border-radius: var(--radius-sm);
+  font: 700 0.9375rem/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.cr__volver {
+  display: none;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 1rem;
+  background: transparent;
+  color: var(--text);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius-sm);
+  font: 700 0.9375rem/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cr__scroll { flex: 1; min-height: 0; padding: 1.25rem 1.5rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+.cr__texto {
+  max-width: 70ch;
+  font: 400 1.125rem/1.65 var(--font-ui);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text; /* el texto de un correo sí se puede seleccionar (códigos, direcciones) */
+  animation: cr-entra 0.16s var(--ease-out);
+}
+@keyframes cr-entra { from { opacity: 0; } }
+.cr__estado { margin: 0; font: 400 1rem/1.5 var(--font-ui); color: var(--muted); }
+.cr__estado--error { color: var(--led-high); }
+.cr__nota { flex: none; margin: 0; padding: 0.625rem 1.5rem; border-top: 1px solid var(--edge); font: 400 0.8125rem/1.3 var(--font-ui); letter-spacing: 0.04em; color: var(--muted); }
+
+.cr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cr__chip[aria-checked='false']:hover,
+  .cr__modo:not(.is-on):hover { border-color: var(--seg-on); color: var(--text); }
+  .cr__item:not(.is-abierto):hover { box-shadow: inset 0 0 0 1px var(--board-edge); }
+}
+
+/* Tablet en vertical: una sola columna; al abrir un correo, el lector ocupa el sitio de la lista */
+@media (max-aspect-ratio: 1/1) {
+  .cr__cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .cr:not(.cr--leyendo) .cr__lector { display: none; }
+  .cr--leyendo .cr__lista { display: none; }
+  .cr--leyendo .cr__volver { display: inline-flex; }
+}

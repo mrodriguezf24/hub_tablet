@@ -1,0 +1,5 @@
+# Dependencias propias del módulo Correo
+google-api-python-client
+google-auth-oauthlib
+msal          # inicio de sesión de Hotmail / Outlook.com
+requests

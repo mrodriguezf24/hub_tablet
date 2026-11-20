@@ -14,11 +14,12 @@ import PantallaInicio from './components/PantallaInicio/PantallaInicio.jsx'
 import { useAlarmas } from './modules/inicio/alarmas/useAlarmas.js'
 import { useRelojes } from './modules/inicio/relojes/useRelojes.js'
 import VistaSemana from './modules/tablero_vida/VistaSemana/VistaSemana.jsx'
+import Correo from './modules/correo/Correo/Correo.jsx'
 import NuevoDialogo from './modules/tablero_vida/Nuevo/NuevoDialogo.jsx'
 import { AccionesEvento, AccionesTarea } from './modules/tablero_vida/Nuevo/Acciones.jsx'
 import { isoLocal } from './modules/tablero_vida/tareas.js'
 
-const VISTAS = [{ id: 'hoy', label: 'Hoy' }, { id: 'semana', label: 'Semana' }]
+const VISTAS = [{ id: 'hoy', label: 'Hoy' }, { id: 'semana', label: 'Semana' }, { id: 'correo', label: 'Correo' }]
 
 export default function App() {
   const [ahora, setAhora] = useState(new Date())
@@ -152,7 +153,7 @@ export default function App() {
 
   return (
     <div className="app" {...deslizar}>
-      <TopBar marca="HUB PERSONAL" marcaJp="個人ハブ" vistas={VISTAS} vista={vista} onVista={irA} estado={estado} accion={{ label: 'Nuevo', onClick: () => setDialogo({ tipo: 'nuevo' }) }}>
+      <TopBar marca="HUB PERSONAL" marcaJp="個人ハブ" vistas={VISTAS} vista={vista} onVista={irA} estado={estado} accion={vista === 'correo' ? undefined : { label: 'Nuevo', onClick: () => setDialogo({ tipo: 'nuevo' }) }}>
         <ThemeMenu activo={tema} onCambiar={cambiarTema} acciones={acciones} />
       </TopBar>
       <div className={'vista' + (dir ? ` vista--${dir}` : '')} key={vista}>
@@ -179,7 +180,7 @@ export default function App() {
           onCompletar={(tarea) => setDialogo({ tipo: 'tarea', tarea })}
           onEvento={(evento) => setDialogo({ tipo: 'evento', evento })}
         />
-      ) : (
+      ) : vista === 'semana' ? (
         <VistaSemana
           ahora={ahora}
           eventos={listaEventos}
@@ -188,6 +189,8 @@ export default function App() {
           onCompletar={(tarea) => setDialogo({ tipo: 'tarea', tarea })}
           onEvento={(evento) => setDialogo({ tipo: 'evento', evento })}
         />
+      ) : (
+        <Correo ahora={ahora} />
       )}
       </div>
 

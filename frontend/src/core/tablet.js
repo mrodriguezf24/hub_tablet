@@ -151,8 +151,9 @@ export function useTablet(cfg) {
 export function useDeslizar({ onIzquierda, onDerecha, activo = true }) {
   const inicio = useRef(null)
   const onPointerDown = (e) => {
-    // Zonas con su propio gesto horizontal (el carrusel de relojes) no cambian de vista
-    if (e.target.closest?.('.rm__viewport')) { inicio.current = null; return }
+    // Zonas con su propio gesto horizontal (el carrusel de relojes) o de lectura (un correo abierto)
+    // no cambian de vista
+    if (e.target.closest?.('.rm__viewport, [data-sin-deslizar]')) { inicio.current = null; return }
     inicio.current = activo && e.pointerType !== 'mouse' ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null
   }
   const onPointerUp = (e) => {
