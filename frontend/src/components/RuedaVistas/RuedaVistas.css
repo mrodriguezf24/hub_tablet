@@ -1,0 +1,93 @@
+/* Rueda de navegación: solo variables de tema, así cada tema la viste sin tocar nada. */
+.rueda-v {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  animation: rueda-v-fondo 0.16s ease-out;
+}
+@keyframes rueda-v-fondo { from { opacity: 0; } }
+
+/* El aro mide lo que mide el círculo; los elementos se colocan desde su centro */
+.rueda-v__aro {
+  position: relative;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  animation: rueda-v-entra 0.2s var(--ease-out);
+}
+@keyframes rueda-v-entra { from { opacity: 0; transform: scale(0.94); } }
+
+.rueda-v__anillo {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.rueda-v__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6.5rem;
+  height: 5.25rem;
+  margin: -2.625rem 0 0 -3.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+  background: var(--panel);
+  color: var(--muted);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 1.25rem var(--shadow);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Salen del centro en abanico: el que está más cerca del inicio llega antes */
+  transform: translate(calc(var(--r) * var(--x)), calc(var(--r) * var(--y)));
+  animation: rueda-v-sale 0.24s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 28ms);
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+@keyframes rueda-v-sale { from { opacity: 0; transform: translate(0, 0) scale(0.9); } }
+.rueda-v__item:active { transform: translate(calc(var(--r) * var(--x)), calc(var(--r) * var(--y))) scale(0.96); }
+
+.rueda-v__jp { font: 900 1.75rem/1 var(--font-mincho, var(--font-jp)); color: var(--kanji); transition: color 0.16s var(--ease-out); }
+.rueda-v__nombre { font: 600 0.8125rem/1 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+
+.rueda-v__item:focus-visible { outline-offset: 3px; }
+.rueda-v__item.is-actual { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-accent); }
+.rueda-v__item.is-actual .rueda-v__jp { color: var(--on-accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  .rueda-v__item:not(.is-actual):hover { color: var(--text); border-color: var(--seg-on); }
+}
+
+/* Centro: dice a qué página vas; tocarlo cierra la rueda */
+.rueda-v__centro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9rem;
+  height: 9rem;
+  margin: -4.5rem 0 0 -4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  border: var(--border-w) solid var(--edge);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rueda-v__centro-jp { font: 900 2.5rem/1 var(--font-mincho, var(--font-jp)); color: var(--kanji); }
+.rueda-v__centro-txt { font: 600 0.875rem/1 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; }

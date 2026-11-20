@@ -1,0 +1,11 @@
+# Configuración del módulo Habilidades: tu árbol de habilidades (cursos, libros, prácticas).
+enabled: true
+
+# Las ramas son los sectores del dial. Cada una tiene su propia forma de nodo y de línea:
+#   hexagono (tuercas, pistas de circuito), visor (lente y rayos), barra (se llena de abajo arriba), pastilla (curvas suaves).
+# Reinicia el backend tras cambiarlas. Si quitas una rama, sus habilidades dejan de verse (no se borran).
+ramas:
+  - { id: automatizacion, label: Automatización, jp: 自動, forma: hexagono }
+  - { id: vision, label: Visión artificial, jp: 視覚, forma: visor }
+  - { id: datos, label: Datos, jp: 情報, forma: barra }
+  - { id: idiomas, label: Idiomas y soft skills, jp: 言語, forma: pastilla }

@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "nodos": [
+    {
+      "id": "plc-basico",
+      "nombre": "PLC básico",
+      "rama": "automatizacion",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "neumatica",
+      "nombre": "Neumática e hidráulica",
+      "rama": "automatizacion",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "sensores",
+      "nombre": "Sensores y actuadores",
+      "rama": "automatizacion",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "plc-avanzado",
+      "nombre": "PLC avanzado",
+      "rama": "automatizacion",
+      "requiere": [
+        "plc-basico"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "hmi-scada",
+      "nombre": "HMI y SCADA",
+      "rama": "automatizacion",
+      "requiere": [
+        "plc-basico"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "redes-ind",
+      "nombre": "Redes industriales",
+      "rama": "automatizacion",
+      "requiere": [
+        "plc-basico",
+        "sensores"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "servos",
+      "nombre": "Servos y variadores",
+      "rama": "automatizacion",
+      "requiere": [
+        "sensores",
+        "neumatica"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "camaras-luz",
+      "nombre": "Cámaras e iluminación",
+      "rama": "vision",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "opencv",
+      "nombre": "OpenCV",
+      "rama": "vision",
+      "requiere": [
+        "python-basico"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "inspeccion",
+      "nombre": "Inspección automatizada",
+      "rama": "vision",
+      "requiere": [
+        "opencv",
+        "camaras-luz"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "vision-ml",
+      "nombre": "Visión con ML",
+      "rama": "vision",
+      "requiere": [
+        "opencv",
+        "ml-intro"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "python-basico",
+      "nombre": "Python básico",
+      "rama": "datos",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "sql",
+      "nombre": "SQL",
+      "rama": "datos",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "estadistica",
+      "nombre": "Estadística",
+      "rama": "datos",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "pandas",
+      "nombre": "Pandas y análisis",
+      "rama": "datos",
+      "requiere": [
+        "python-basico"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "bi",
+      "nombre": "BI y reportes",
+      "rama": "datos",
+      "requiere": [
+        "sql"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "ml-intro",
+      "nombre": "Machine learning",
+      "rama": "datos",
+      "requiere": [
+        "pandas",
+        "estadistica"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "ingles-tecnico",
+      "nombre": "Inglés técnico",
+      "rama": "idiomas",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "comunicacion",
+      "nombre": "Comunicación",
+      "rama": "idiomas",
+      "requiere": [],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "presentaciones",
+      "nombre": "Presentaciones",
+      "rama": "idiomas",
+      "requiere": [
+        "comunicacion"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    },
+    {
+      "id": "ingles-entrevista",
+      "nombre": "Inglés de entrevista",
+      "rama": "idiomas",
+      "requiere": [
+        "ingles-tecnico"
+      ],
+      "recursos": [],
+      "nota": "",
+      "dominada": false
+    }
+  ]
+}

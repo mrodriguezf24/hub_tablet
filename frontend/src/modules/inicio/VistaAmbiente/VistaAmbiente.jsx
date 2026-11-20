@@ -2,6 +2,8 @@ import BarraDia from '../../../components/BarraDia/BarraDia.jsx'
 import Panel from '../../../components/Panel/Panel.jsx'
 import SegmentDisplay from '../../../components/SegmentDisplay/SegmentDisplay.jsx'
 import { fechaKanji, fechaLarga, fraccionDia } from '../../../core/fechas.js'
+import Sonando, { hayMusica } from '../../musica/Sonando.jsx'
+import { useMusica } from '../../musica/useMusica.js'
 import Pendientes from '../../tablero_vida/Pendientes/Pendientes.jsx'
 import Proximos from './Proximos.jsx'
 import './VistaAmbiente.css'
@@ -13,6 +15,8 @@ const dos = (n) => String(n).padStart(2, '0')
  * (paneles, siete segmentos, filas LED), pero tenue y sin elementos que parpadeen.
  */
 export default function VistaAmbiente({ ahora, eventos, tareas, clima, onDespertar }) {
+  const musica = useMusica(10000)
+  const suena = hayMusica(musica.d)
   const hhmm = `${dos(ahora.getHours())}:${dos(ahora.getMinutes())}`
   // Desplazamiento mínimo cada minuto para no dejar siempre el mismo píxel encendido
   const desplazo = { transform: `translate(${(ahora.getMinutes() % 5) * 4 - 8}px, ${(ahora.getMinutes() % 3) * 4 - 4}px)` }
@@ -55,8 +59,9 @@ export default function VistaAmbiente({ ahora, eventos, tareas, clima, onDespert
           </Panel>
 
           <div className="amb__listas">
-            <Proximos eventos={eventos} ahora={ahora} visibleRows={5} />
-            <Pendientes tareas={tareas} ahora={ahora} visibleRows={4} />
+            <Sonando d={musica.d} progreso={musica.progreso} />
+            <Proximos eventos={eventos} ahora={ahora} visibleRows={suena ? 4 : 5} />
+            <Pendientes tareas={tareas} ahora={ahora} visibleRows={suena ? 3 : 4} />
           </div>
         </div>
       </div>

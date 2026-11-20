@@ -1,4 +1,5 @@
 .topbar {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9,74 +10,88 @@
   color: var(--muted);
 }
 
-.topbar__marca { display: flex; align-items: center; gap: 0.625rem; white-space: nowrap; }
-.topbar__jp { letter-spacing: 0.1em; color: var(--accent); }
-.topbar__franja {
-  width: 2.125rem;
-  height: 0.625rem;
-  background: repeating-linear-gradient(-45deg, var(--hazard-a) 0 0.75rem, var(--hazard-b) 0.75rem 1.5rem);
-}
+.topbar__izq { display: flex; align-items: center; gap: 1.125rem; min-width: 0; }
 
-.topbar__nav { display: flex; gap: 0.25rem; }
-.topbar__tab {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 1.25rem;
-  background: transparent;
-  color: var(--muted);
-  border: var(--border-w) solid var(--edge);
-  border-radius: var(--radius-sm);
-  font: 600 0.875rem/1 var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.topbar__tab.is-active {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: var(--on-accent);
-}
-
-.topbar__derecha { display: flex; align-items: center; gap: 1rem; }
-.topbar__estado { display: flex; align-items: center; gap: 0.625rem; white-space: nowrap; }
+/* El estado de conexión es solo un LED */
 .topbar__punto {
-  width: 0.5rem;
-  height: 0.5rem;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
   border-radius: 50%;
   background: var(--ok);
   box-shadow: 0 0 0.5rem var(--ok);
 }
 .topbar__punto.is-error { background: var(--accent); box-shadow: 0 0 0.5rem var(--accent); }
 
-/* Tablet: objetivos táctiles de al menos 52 px */
-@media (pointer: coarse) {
-  .topbar { min-height: 52px; }
-  .topbar__tab { min-height: 52px; padding: 0 1.5rem; }
+.topbar__nav { display: flex; align-items: center; gap: 0.25rem; }
+
+.topbar__flecha,
+.topbar__selector,
+.topbar__accion {
+  min-height: 44px;
+  background: transparent;
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
 }
+
+.topbar__flecha {
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--muted);
+}
+
+/* El selector es el único elemento "de marca" de la barra: kanji + nombre de la página actual */
+.topbar__selector {
+  min-width: 11rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  color: var(--on-accent);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  font: 600 0.9375rem/1 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.topbar__jp { font: 900 1.25rem/1 var(--font-mincho, var(--font-jp)); letter-spacing: 0.04em; }
+.topbar__nombre { white-space: nowrap; }
+.topbar__rueda { flex: none; fill: currentColor; transition: transform 0.2s var(--ease-out); }
+.topbar__selector.is-open .topbar__rueda { transform: rotate(36deg); }
+
+.topbar__flecha:active,
+.topbar__selector:active,
+.topbar__accion:active { transform: scale(0.97); }
+
+.topbar__derecha { display: flex; align-items: center; gap: 0.75rem; }
 
 /* Acción principal (p. ej. "Nuevo") */
 .topbar__accion {
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0 1.125rem;
-  background: transparent;
   color: var(--text);
-  border: var(--border-w) solid var(--edge);
-  border-radius: var(--radius-sm);
   font: 600 0.875rem/1 var(--font-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.16s cubic-bezier(0.23, 1, 0.32, 1), color 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .topbar__accion svg { color: var(--accent); }
+
 @media (hover: hover) and (pointer: fine) {
+  .topbar__flecha:hover { color: var(--text); border-color: var(--seg-on); }
   .topbar__accion:hover { border-color: var(--seg-on); }
 }
+
+/* Tablet: objetivos táctiles de al menos 52 px */
 @media (pointer: coarse) {
-  .topbar__accion { min-height: 52px; }
+  .topbar { min-height: 52px; }
+  .topbar__flecha, .topbar__selector, .topbar__accion { min-height: 52px; }
+  .topbar__flecha { width: 52px; }
 }

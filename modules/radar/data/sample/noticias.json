@@ -1,0 +1,15 @@
+{
+  "temas": [
+    { "id": "industria", "label": "Industria y robótica" },
+    { "id": "tecnologia", "label": "Tecnología" },
+    { "id": "datos", "label": "Ciencia de datos" },
+    { "id": "ciencia", "label": "Ciencia" }
+  ],
+  "fuentes": [],
+  "items": [
+    { "titulo": "Un brazo robótico aprende a ensamblar sin programación previa", "enlace": "https://example.com/robot", "resumen": "Ejemplo de noticia de industria y robótica para ver la pantalla sin conexión.", "fuente": "Ejemplo", "idioma": "es", "tema": "industria", "horas_atras": 2 },
+    { "titulo": "Nuevos chips de bajo consumo para IA en el borde", "enlace": "https://example.com/chips", "resumen": "Ejemplo de noticia de tecnología.", "fuente": "Ejemplo", "idioma": "es", "tema": "tecnologia", "horas_atras": 5 },
+    { "titulo": "Cómo validar un modelo con pocos datos", "enlace": "https://example.com/datos", "resumen": "Ejemplo de noticia de ciencia de datos.", "fuente": "Ejemplo", "idioma": "es", "tema": "datos", "horas_atras": 9 },
+    { "titulo": "Un material nuevo conduce calor en una sola dirección", "enlace": "https://example.com/ciencia", "resumen": "Ejemplo de noticia de ciencia.", "fuente": "Ejemplo", "idioma": "es", "tema": "ciencia", "horas_atras": 20 }
+  ]
+}

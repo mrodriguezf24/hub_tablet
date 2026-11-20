@@ -1,0 +1,68 @@
+# Configuración del módulo Radar: portales de empleo, ofertas remotas y noticias de tu sector.
+# Todo se puede editar aquí; no hace falta tocar código. Reinicia el backend tras cambiarlo.
+enabled: true
+
+# --- Búsquedas en portales de empleo ------------------------------------------------------
+# LinkedIn, Indeed, OCC y Computrabajo no ofrecen datos abiertos, así que el hub no lee sus ofertas:
+# genera, para cada búsqueda de abajo, un enlace por portal ya filtrado (México y la antigüedad que
+# elijas en la página). Cada grupo es un perfil; cada línea, una búsqueda. Edítalas a tu gusto.
+search:
+  location: México
+  groups:
+    - id: servicio
+      label: Servicio técnico e instalación
+      queries: [técnico de servicio, ingeniero de servicio, servicio técnico industrial, técnico de servicio en campo, puesta en marcha, commissioning Jr, técnico instalador, instalación de equipos industriales, field service engineer, ingeniero de campo, ingeniero de soporte en campo, técnico mecatrónico, mantenimiento mecatrónico, técnico electromecánico]
+    - id: vision
+      label: Visión artificial e Industria 4.0
+      queries: [técnico visión artificial, sistemas de visión, inspección automatizada, integración de sistemas de visión, ingeniero de aplicaciones de visión, técnico en automatización, técnico de controles, automatización, Industria 4.0, IoT industrial, MES Jr, soporte técnico industrial, application support, ingeniero de soporte]
+    - id: datos
+      label: Datos
+      queries: [analista de datos manufactura, analista de calidad, analista de datos de planta, analista de datos jr, data analyst junior, analista BI, analista de reportes, business intelligence Jr, analista de procesos, analista de operaciones, junior ML engineer, científico de datos jr, data scientist junior]
+    - id: entrada
+      label: Programas de entrada
+      queries: [trainee, jóvenes profesionales, recién egresado, programa de desarrollo de talento]
+
+# --- Ofertas remotas (fuentes abiertas) ---------------------------------------------------
+# Remotive y RemoteOK piden no consultar más de unas pocas veces al día: cache_hours lo respeta.
+jobs:
+  cache_hours: 6
+  max_items: 80
+  sources: [remotive, remoteok, weworkremotely]
+  # Cada oferta se clasifica por el primer tema cuyas palabras aparezcan en su título.
+  # Las que no encajan en ninguno se descartan (los portales remotos traen mucho de ventas y soporte).
+  topics:
+    - { id: mecatronica, label: Mecatrónica, keywords: [mechatronic, robot, automation, plc, scada, embedded, firmware, controls, control systems, hardware, electrical, manufacturing, industrial, cad, mechanical] }
+    - { id: datos, label: Datos, keywords: [data, machine learning, ml engineer, analytics, analyst, scientist, ai engineer, bi developer, sql, mlops, nlp, computer vision] }
+    - { id: tecnologia, label: Tecnología, keywords: [software, developer, programmer, python, devops, cloud, backend, full stack, fullstack, frontend, sre, site reliability, platform engineer, security engineer, qa engineer] }
+  # Ofertas cuyo título contenga alguna de estas palabras se descartan, aunque encajen en un tema.
+  exclude: [sales, support, customer, account executive, account manager, assistant, marketing, recruiter, recruiting, solutions engineer, sales engineer, success, success manager]
+  # Una oferta "abierta a México" menciona alguna de estas zonas (o no pone restricción).
+  open_regions: [worldwide, anywhere, latam, latin america, americas, mexico, méxico, north america, global, remote]
+
+# --- Noticias (RSS, gratis y sin cuenta) --------------------------------------------------
+news:
+  cache_minutes: 30
+  per_feed: 8
+  max_items: 70
+  topics:
+    - id: industria
+      label: Industria y robótica
+      feeds:
+        - { name: IEEE Spectrum, lang: en, url: "https://spectrum.ieee.org/feeds/topic/robotics.rss" }
+        - { name: The Robot Report, lang: en, url: "https://www.therobotreport.com/feed/" }
+        - { name: Interesting Engineering, lang: en, url: "https://interestingengineering.com/feed" }
+    - id: tecnologia
+      label: Tecnología
+      feeds:
+        - { name: Xataka, lang: es, url: "https://www.xataka.com/feedburner.xml" }
+        - { name: MIT Technology Review, lang: en, url: "https://www.technologyreview.com/feed/" }
+    - id: datos
+      label: Ciencia de datos
+      feeds:
+        - { name: KDnuggets, lang: en, url: "https://www.kdnuggets.com/feed" }
+        - { name: Towards Data Science, lang: en, url: "https://towardsdatascience.com/feed" }
+    - id: ciencia
+      label: Ciencia
+      feeds:
+        - { name: Xataka Ciencia, lang: es, url: "https://www.xatakaciencia.com/index.xml" }
+        - { name: Quanta Magazine, lang: en, url: "https://www.quantamagazine.org/feed/" }

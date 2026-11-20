@@ -15,13 +15,26 @@ import { useAlarmas } from './modules/inicio/alarmas/useAlarmas.js'
 import { useRelojes } from './modules/inicio/relojes/useRelojes.js'
 import VistaSemana from './modules/tablero_vida/VistaSemana/VistaSemana.jsx'
 import Correo from './modules/correo/Correo/Correo.jsx'
+import Radar from './modules/radar/Radar/Radar.jsx'
+import Habilidades from './modules/habilidades/Habilidades/Habilidades.jsx'
+import Musica from './modules/musica/Musica/Musica.jsx'
 import Rutinas from './modules/rutinas/Rutinas/Rutinas.jsx'
 import Finanzas from './modules/finanzas/Finanzas/Finanzas.jsx'
 import NuevoDialogo from './modules/tablero_vida/Nuevo/NuevoDialogo.jsx'
 import { AccionesEvento, AccionesTarea } from './modules/tablero_vida/Nuevo/Acciones.jsx'
 import { isoLocal } from './modules/tablero_vida/tareas.js'
 
-const VISTAS = [{ id: 'hoy', label: 'Hoy' }, { id: 'semana', label: 'Semana' }, { id: 'correo', label: 'Correo' }, { id: 'rutinas', label: 'Rutinas' }, { id: 'finanzas', label: 'Finanzas' }]
+// Para añadir una página: una entrada aquí (jp es opcional) y su rama en el render. La rueda se reparte sola.
+const VISTAS = [
+  { id: 'hoy', label: 'Hoy', jp: '今日' },
+  { id: 'semana', label: 'Semana', jp: '週間' },
+  { id: 'correo', label: 'Correo', jp: '郵便' },
+  { id: 'radar', label: 'Radar', jp: '探索' },
+  { id: 'habilidades', label: 'Habilidades', jp: '技能' },
+  { id: 'musica', label: 'Música', jp: '音楽' },
+  { id: 'rutinas', label: 'Rutinas', jp: '日課' },
+  { id: 'finanzas', label: 'Finanzas', jp: '財務' },
+]
 
 export default function App() {
   const [ahora, setAhora] = useState(new Date())
@@ -37,14 +50,16 @@ export default function App() {
   // Tras guardar, eliminar o completar: pedir los datos otra vez y cerrar
   const alTerminar = () => { eventos.recargar(); tareas.recargar(); setDialogo(null) }
   const [dir, setDir] = useState(null) // de qué lado entra la vista nueva: 'izq' | 'der'
-  const irA = (id) => {
+  const irA = (id, paso) => {
     if (id === vista) return
-    setDir(VISTAS.findIndex((v) => v.id === id) > VISTAS.findIndex((v) => v.id === vista) ? 'der' : 'izq')
+    // El lado de entrada sigue el gesto (también al dar la vuelta); desde la rueda, el orden de la lista
+    setDir(paso ? (paso > 0 ? 'der' : 'izq') : VISTAS.findIndex((v) => v.id === id) > VISTAS.findIndex((v) => v.id === vista) ? 'der' : 'izq')
     setVista(id)
   }
+  // Ciclo: después de la última vuelve la primera, y al revés
   const mover = (paso) => {
     const i = VISTAS.findIndex((v) => v.id === vista) + paso
-    if (VISTAS[i]) irA(VISTAS[i].id)
+    irA(VISTAS[(i + VISTAS.length) % VISTAS.length].id, paso)
   }
 
   // Modo ambiente: tras N minutos sin tocar la pantalla se muestra una vista limpia y tenue
@@ -155,7 +170,7 @@ export default function App() {
 
   return (
     <div className="app" {...deslizar}>
-      <TopBar marca="HUB PERSONAL" marcaJp="個人ハブ" vistas={VISTAS} vista={vista} onVista={irA} estado={estado} accion={['correo', 'rutinas', 'finanzas'].includes(vista) ? undefined : { label: 'Nuevo', onClick: () => setDialogo({ tipo: 'nuevo' }) }}>
+      <TopBar vistas={VISTAS} vista={vista} onVista={(id) => irA(id)} estado={estado} accion={['correo', 'radar', 'habilidades', 'musica', 'rutinas', 'finanzas'].includes(vista) ? undefined : { label: 'Nuevo', onClick: () => setDialogo({ tipo: 'nuevo' }) }}>
         <ThemeMenu activo={tema} onCambiar={cambiarTema} acciones={acciones} />
       </TopBar>
       <div className={'vista' + (dir ? ` vista--${dir}` : '')} key={vista}>
@@ -193,6 +208,12 @@ export default function App() {
         />
       ) : vista === 'correo' ? (
         <Correo ahora={ahora} />
+      ) : vista === 'radar' ? (
+        <Radar ahora={ahora} />
+      ) : vista === 'habilidades' ? (
+        <Habilidades />
+      ) : vista === 'musica' ? (
+        <Musica />
       ) : vista === 'rutinas' ? (
         <Rutinas ahora={ahora} />
       ) : (

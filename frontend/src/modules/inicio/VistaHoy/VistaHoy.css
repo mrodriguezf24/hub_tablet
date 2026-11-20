@@ -10,5 +10,5 @@
 .hoy__sup .reloj { flex: 1; }
 
 .hoy__inf { display: flex; gap: 1.25rem; flex: 1; min-height: 0; }
-.hoy__agenda { width: 43.75rem; flex: none; }
-.hoy__pendientes { flex: 1; }
+.hoy__agenda { width: 43.75rem; max-width: 60%; flex: none; min-width: 0; }
+.hoy__pendientes { flex: 1; min-width: 0; }

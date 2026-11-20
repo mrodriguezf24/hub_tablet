@@ -46,6 +46,7 @@
   --screw-edge: #4d4849;
   --bar-empty: #3a3637;
   --scanline: transparent;
+  --portada-filtro: grayscale(1) contrast(1.15); /* las portadas de Música, en grises */
   --board-scanline: transparent;
   --shadow: transparent;
 

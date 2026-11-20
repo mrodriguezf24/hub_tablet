@@ -1,0 +1,6 @@
+# Configuración del módulo Música: lo que suena en tu Spotify.
+enabled: true
+
+# Cada cuántos segundos el backend consulta a Spotify (la tablet pide al backend, no a Spotify).
+# Más bajo = el cambio de canción se ve antes, pero se gasta más cuota. 3 va bien.
+cache_seconds: 3

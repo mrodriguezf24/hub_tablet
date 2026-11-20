@@ -1,0 +1,13 @@
+{
+  "temas": [
+    { "id": "mecatronica", "label": "Mecatrónica" },
+    { "id": "datos", "label": "Datos" },
+    { "id": "tecnologia", "label": "Tecnología" }
+  ],
+  "fuentes": [],
+  "items": [
+    { "titulo": "Ingeniero de automatización (PLC)", "empresa": "Empresa de ejemplo", "ubicacion": "Worldwide", "enlace": "https://example.com/1", "fuente": "Ejemplo", "tema": "mecatronica", "abierta": true, "horas_atras": 3 },
+    { "titulo": "Data Scientist", "empresa": "Empresa de ejemplo", "ubicacion": "USA only", "enlace": "https://example.com/2", "fuente": "Ejemplo", "tema": "datos", "abierta": false, "horas_atras": 7 },
+    { "titulo": "Backend Developer (Python)", "empresa": "Empresa de ejemplo", "ubicacion": "LATAM", "enlace": "https://example.com/3", "fuente": "Ejemplo", "tema": "tecnologia", "abierta": true, "horas_atras": 26 }
+  ]
+}
