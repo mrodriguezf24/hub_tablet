@@ -1,0 +1,4 @@
+# Configuración del módulo Rutinas
+enabled: true
+# Hora a la que vence una rutina "cada N días" o "cada año" (se puede cambiar en cada una)
+default_time: "09:00"

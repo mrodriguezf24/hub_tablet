@@ -1,0 +1,233 @@
+/* Página Rutinas: widgets de barra de celdas. Solo variables de tema; los colores de nivel son --nivel-0..3. */
+.ru {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* --- Barra superior: resumen y botón --- */
+.ru__barra { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; }
+.ru__resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font: 500 1.0625rem/1 var(--font-ui); letter-spacing: 0.06em; color: var(--text); }
+.ru__resumen li { display: inline-flex; align-items: center; gap: 0.625rem; }
+.ru__sq { width: 0.75rem; height: 0.75rem; background: var(--nv); }
+.nv-0 { --nv: var(--nivel-0, var(--ok)); }
+.nv-1 { --nv: var(--nivel-1, var(--led-text)); }
+.nv-2 { --nv: var(--nivel-2, var(--led-high)); }
+.nv-3 { --nv: var(--nivel-3, var(--accent)); }
+
+.ru__nueva {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  border: var(--border-w) solid var(--accent-solid);
+  border-radius: var(--radius-sm);
+  font: 700 1rem/1 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s var(--ease-out);
+}
+
+.ru__fallo { flex: none; margin: 0; padding: 0.75rem 1rem; background: var(--led-dim-bg); color: var(--led-high); border: var(--border-w) solid var(--led-high); border-radius: var(--radius-sm); font: 500 1rem/1.4 var(--font-ui); }
+.ru__enlace { margin-left: 0.5rem; padding: 0.25rem 0.5rem; min-height: 36px; background: none; border: 0; color: inherit; font: 700 0.9375rem/1 var(--font-ui); letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 0.25em; text-transform: uppercase; cursor: pointer; }
+.ru__estado { margin: 0; padding: 2rem 0; text-align: center; font: 400 1.0625rem/1.4 var(--font-ui); color: var(--muted); }
+.ru__estado--error { color: var(--led-high); }
+
+/* --- Lista de widgets --- */
+.ru__lista {
+  position: relative; /* los widgets miden su posición desde aquí para deslizarse al cambiar de orden */
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0.25rem 1.5rem 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
+  align-content: start;
+  gap: 1rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+
+/* --- Un widget --- */
+.ru__w {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--panel);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius);
+  touch-action: pan-y; /* el scroll vertical sigue funcionando mientras se mantiene el dedo */
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.4s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.ru__w.nv-2, .ru__w.nv-3 { border-color: var(--nv); }
+.ru__w.is-reteniendo { transform: scale(0.985); }
+
+/* Vencida: todo el widget cambia al color de contraste del tema (en el ámbar, un tono rojizo), no solo el borde.
+   Cada tema puede ajustarlo: --vencida-mezcla (cuánto se tiñe el fondo), --vencida-texto, --vencida-texto-suave y --vencida-cifra. */
+.ru__w.is-vencida { background: color-mix(in srgb, var(--nv) var(--vencida-mezcla, 18%), var(--panel)); }
+.is-vencida .ru__nombre, .is-vencida .ru__vence { color: var(--vencida-texto, var(--text)); }
+.is-vencida .ru__regla, .is-vencida .ru__ritmo, .is-vencida .ru__unidad, .is-vencida .ru__nivel-jp { color: var(--vencida-texto-suave, var(--muted)); }
+.is-vencida .ru__editar { color: var(--vencida-texto-suave, var(--muted)); }
+.is-vencida .ru__nivel { color: var(--vencida-cifra, var(--nv)); }
+.is-vencida .ru__btn--menos { color: var(--vencida-texto, var(--text)); border-color: var(--vencida-texto-suave, var(--edge)); }
+.is-vencida .ru__nivel::before, .is-vencida .ru__celdas i.is-on { background: var(--vencida-cifra, var(--nv)); }
+
+/* Franja de peligro: solo cuando está vencida */
+.ru__hazard { flex: none; height: 0.5rem; background: repeating-linear-gradient(-45deg, var(--hazard-a) 0 0.5rem, var(--hazard-b) 0.5rem 1rem); }
+
+/* Relleno de "mantén para marcar": lento al avanzar (el usuario está decidiendo), rápido al soltar */
+.ru__relleno {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--nv) 24%, transparent);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: clip-path 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
+}
+.ru__w.is-reteniendo .ru__relleno { clip-path: inset(0 0 0 0); opacity: 1; transition: clip-path 1s linear, opacity 0s; }
+.ru__w.is-hecha .ru__relleno { clip-path: inset(0 0 0 0); opacity: 0; transition: opacity 0.65s ease-out; }
+
+.ru__cuerpo { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0.625rem; padding: 1rem 1.125rem 1.125rem; }
+.ru__cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+.ru__nombre { margin: 0; font: 700 1.1875rem/1.25 var(--font-ui); letter-spacing: 0.02em; color: var(--text); overflow-wrap: anywhere; text-wrap: balance; }
+.ru__editar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -0.625rem -0.75rem -0.5rem 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ru__regla { margin: 0; font: 400 0.9375rem/1.3 var(--font-ui); letter-spacing: 0.02em; color: var(--muted); }
+
+/* La barra y las cifras */
+.ru__medio { display: flex; align-items: center; gap: 1rem; margin-top: 0.25rem; }
+.ru__celdas { position: relative; flex: 1; min-width: 0; height: 1.5rem; display: flex; gap: 0.1875rem; }
+.ru__celdas i {
+  flex: 1;
+  background: var(--bar-empty);
+  transition: background-color 0.18s var(--ease-out) var(--d, 0ms);
+}
+.ru__celdas i.is-on { background: var(--nv); }
+/* La última celda encendida late como el cursor de un CRT, más rápido cuanto más urgente */
+.nv-1 .ru__celdas i.is-cabeza { animation: ru-cursor 1.4s ease-in-out infinite; }
+.nv-2 .ru__celdas i.is-cabeza { animation: ru-cursor 0.8s ease-in-out infinite; }
+.is-vencida .ru__celdas { animation: ru-vencida 1.6s ease-in-out infinite; }
+@keyframes ru-cursor { 50% { opacity: 0.3; } }
+@keyframes ru-vencida { 50% { opacity: 0.55; } }
+/* Al aparecer, las celdas se encienden en cascada una vez */
+.ru__celdas.monta i.is-on { animation: ru-entra 0.3s var(--ease-out) both; animation-delay: calc(var(--i) * 16ms); }
+@keyframes ru-entra { from { opacity: 0; transform: scaleY(0.3); } }
+
+/* "Aquí es donde sueles hacerla" (ritmo real) */
+.ru__marca { position: absolute; top: -0.375rem; bottom: -0.375rem; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--panel); }
+
+.ru__num { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0.375rem; }
+.ru__unidad { font: 500 0.75rem/1 var(--font-ui); letter-spacing: 0.18em; color: var(--muted); }
+
+.ru__pie { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.ru__nivel { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; font: 700 0.8125rem/1 var(--font-ui); letter-spacing: 0.14em; color: var(--nv); }
+.ru__nivel::before { content: ''; width: 0.5rem; height: 0.5rem; background: var(--nv); }
+.ru__nivel-jp { font: 500 0.6875rem/1 var(--font-jp); letter-spacing: 0.05em; color: var(--muted); }
+.ru__vence { min-width: 0; text-align: right; font: 400 0.9375rem/1.3 var(--font-ui); color: var(--text); }
+.ru__ritmo { margin: 0; font: 400 0.875rem/1.35 var(--font-ui); letter-spacing: 0.02em; color: var(--muted); }
+
+/* Botones de usos */
+.ru__usos { display: flex; gap: 0.5rem; }
+.ru__btn {
+  min-height: 48px;
+  padding: 0 1.125rem;
+  background: transparent;
+  color: var(--text);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius-sm);
+  font: 700 1rem/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.ru__btn--mas { flex: 1; background: var(--nv); color: var(--bg); border-color: var(--nv); }
+.ru__btn--menos { width: 48px; padding: 0; font-size: 1.375rem; }
+.ru__btn:disabled { opacity: 0.4; cursor: default; }
+
+/* --- Sin rutinas --- */
+.ru__vacio { max-width: 52rem; margin: 2rem auto; display: flex; flex-direction: column; gap: 1rem; }
+.ru__vacio-titulo { margin: 0; font: 700 1.75rem/1.2 var(--font-ui); letter-spacing: 0.02em; color: var(--text); }
+.ru__vacio-txt { margin: 0; max-width: 60ch; font: 400 1.125rem/1.55 var(--font-ui); color: var(--muted); }
+.ru__plantillas { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.ru__plantilla {
+  min-height: 52px;
+  padding: 0 1.25rem;
+  background: transparent;
+  color: var(--text);
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius-sm);
+  font: 500 1.0625rem/1 var(--font-ui);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+/* --- Aviso (hecha + deshacer, pistas) --- */
+.ru__aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 0.875rem 0.75rem 1.25rem;
+  transform: translateX(-50%);
+  background: var(--panel);
+  color: var(--text);
+  border: var(--border-w) solid var(--seg-on);
+  border-radius: var(--radius);
+  box-shadow: 0 0.75rem 2rem var(--shadow);
+  font: 500 1.0625rem/1.3 var(--font-ui);
+  letter-spacing: 0.02em;
+  animation: ru-aviso-entra 0.22s var(--ease-out);
+}
+.ru__aviso-btn { min-height: 44px; padding: 0 1rem; background: transparent; color: var(--btn-secondary); border: var(--border-w) solid var(--btn-secondary); border-radius: var(--radius-sm); font: 700 0.9375rem/1 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@keyframes ru-aviso-entra { from { opacity: 0; transform: translate(-50%, 1rem); } }
+
+/* --- Piezas del editor (viven en un diálogo, fuera de .ru) --- */
+.ru__ahora { display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 1rem; border-bottom: var(--border-w) solid var(--edge); }
+.ru__ahora-txt { margin: 0; font: 400 1.0625rem/1.5 var(--font-ui); color: var(--muted); }
+.ru__ahora-txt strong { color: var(--text); }
+.ru__ahora-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ru__ahora-acciones .sheet__boton { flex: 1 1 auto; padding: 0 1.125rem; font-size: 1rem; }
+.ru__sugerencia { margin: 0; font: 400 1rem/1.5 var(--font-ui); color: var(--muted); }
+.ru__numero { max-width: 10rem; }
+.ru__plantillas-editor { gap: 0.375rem; }
+.ru__plantillas-editor .sheet__chip { min-height: 44px; padding: 0 0.875rem; font-size: 0.9375rem; }
+.sheet__chip[aria-pressed='true'] { background: var(--led-hot-bg); color: var(--led-hot-fg); border-color: var(--led-hot-bg); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ru__btn:not(:disabled):hover, .ru__plantilla:hover { border-color: var(--seg-on); }
+  .ru__editar:hover { color: var(--text); }
+}

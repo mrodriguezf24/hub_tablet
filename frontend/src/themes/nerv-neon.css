@@ -76,4 +76,10 @@
   --radius-sm: 0;
   --border-w: 1px;
   --seg-skew: 0deg;
+
+  /* --- Rutinas: color de cada nivel de urgencia (reposo, aviso, urgente, crítico) --- */
+  --nivel-0: #c98a1a;
+  --nivel-1: #ffb02e;
+  --nivel-2: #ff8a3d;
+  --nivel-3: #ff4438;
 }

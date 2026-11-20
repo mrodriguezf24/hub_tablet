@@ -76,4 +76,16 @@
   --radius-sm: 0;
   --border-w: 1px;
   --seg-skew: 0deg;
+
+  /* --- Rutinas: color de cada nivel de urgencia (reposo, aviso, urgente, crítico) --- */
+  --nivel-0: #8a857d;
+  --nivel-1: #a8a49d;
+  --nivel-2: #cbc8c2;
+  --nivel-3: #ece9e3;
+  /* Una rutina vencida se invierte: fondo claro y texto oscuro */
+  --vencida-mezcla: 88%;
+  --vencida-texto: #231f20;
+  --vencida-texto-suave: #4d4849;
+  --vencida-cifra: #231f20;
+  --vencida-apagado: rgba(35, 31, 32, 0.14);
 }

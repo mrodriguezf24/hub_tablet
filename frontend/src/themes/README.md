@@ -83,5 +83,7 @@ Notas:
 | `--seg-filter` | Halo (`drop-shadow(...)`) de las cifras; `none` lo quita | `drop-shadow(0 0 .5rem rgba(255,153,0,.7))` |
 | `--font-mincho` | Serif japonesa para los kanji grandes de la composición terminal | `"Noto Serif JP", serif` |
 | `--led-weight` | Peso de la fuente de las filas LED | `400` |
+| `--vencida-mezcla`, `--vencida-texto`, `--vencida-texto-suave`, `--vencida-cifra`, `--vencida-apagado` | Cómo se ve una rutina vencida: cuánto se tiñe el fondo con `--nivel-3` (por defecto 18 %) y los colores de texto, cifras y segmentos apagados sobre él. Un tema monocromo puede invertirla (fondo claro, texto oscuro) | `88%` |
+| `--nivel-0` … `--nivel-3` | Color de los cuatro niveles de urgencia de la página Rutinas (reposo, aviso, urgente, crítico). Sin definirlos se usan `--ok`, `--led-text`, `--led-high` y `--accent` | `#25e6d5` |
 
 - Las fuentes nuevas (Oswald, Share Tech Mono, Noto Serif JP) se cargan en `src/fonts.js`.
