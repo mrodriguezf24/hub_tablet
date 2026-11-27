@@ -15,3 +15,7 @@ token*.json
 __pycache__/
 node_modules/
 frontend/dist/
+
+# Documentos personales y copia local del proyecto en Claude (no se suben)
+CV_*.docx
+docs/proyecto-claude/
