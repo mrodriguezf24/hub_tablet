@@ -40,6 +40,12 @@ foreach ($p in $puertos) {
     if ($uso) {
         Write-Host "El puerto $($p.Numero) ($($p.Nombre)) ya está en uso: ¿el hub ya está encendido?" -ForegroundColor Yellow
         Write-Host 'Cierra las ventanas anteriores del hub y vuelve a intentarlo.'
+        if ($p.Numero -eq 8000) {
+            Write-Host 'Si es el servicio de arranque automático, páralo con:'
+            Write-Host "  Stop-ScheduledTask -TaskName 'Hub personal (backend)'"
+            Write-Host 'y cuando termines de programar, vuelve a encenderlo con:'
+            Write-Host "  Start-ScheduledTask -TaskName 'Hub personal (backend)'"
+        }
         exit 1
     }
 }
