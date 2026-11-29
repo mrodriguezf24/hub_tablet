@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "habitos": [
+    { "id": "ej000001", "nombre": "Despertar", "hora": "06:00", "dias": [], "avisoMin": 10, "hecho": null },
+    { "id": "ej000002", "nombre": "Desayunar", "hora": "07:30", "dias": [], "avisoMin": 0, "hecho": null },
+    { "id": "ej000003", "nombre": "Salir a correr", "hora": "18:30", "dias": [1, 3, 5], "avisoMin": 15, "hecho": null },
+    { "id": "ej000004", "nombre": "Leer 20 minutos", "hora": "22:00", "dias": [], "avisoMin": 5, "hecho": null }
+  ]
+}
