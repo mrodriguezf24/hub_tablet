@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { sonar } from './sonidos.js'
 
 export function useApi(path, refreshMs = 60000) {
   const [data, setData] = useState(null)
@@ -32,10 +33,12 @@ export async function enviar(path, cuerpo) {
   try {
     r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
   } catch {
+    sonar('ui-error')
     throw new Error('No hay conexión con el hub. Comprueba que el PC esté encendido y vuelve a intentarlo.')
   }
   if (r.ok) return r.json()
   let detalle = null
   try { detalle = (await r.json()).detail } catch {}
+  sonar('ui-error')
   throw new Error(typeof detalle === 'string' ? detalle : 'No se pudo guardar. Revisa los datos e inténtalo de nuevo.')
 }

@@ -1,5 +1,8 @@
+import { sonar as sonarPapel } from '../../../core/sonidos.js'
+
 /*
- * Avisos sonoros con Web Audio: sin archivos, solo osciladores con envolvente suave (sin clics).
+ * Avisos de los relojes. Suenan con el lote de sonidos elegido (core/sonidos.js); si no se pudo cargar ningún archivo,
+ * se usan los avisos de abajo: Web Audio sin archivos, solo osciladores con envolvente suave (sin clics).
  * El navegador solo deja sonar tras un gesto del usuario, así que el primer toque en la app
  * desbloquea el audio; una alarma que suene sin que nadie haya tocado la pantalla desde que se abrió
  * puede quedar muda (la vibración y el aviso en pantalla siguen funcionando).
@@ -43,8 +46,16 @@ const PATRONES = {
 }
 const MAXIMO_S = 60
 
+const PAPEL = { alarma: 'alarma-urgente', temporizador: 'alarma-aviso', pomodoro: 'alarma-reposo' }
+
 /** Empieza a sonar en bucle. Devuelve la función que lo detiene (también se detiene sola tras un minuto). */
 export function sonar(tipo) {
+  let respaldo = null
+  const parar = sonarPapel(PAPEL[tipo] ?? PAPEL.alarma, { repetir: true, maximo: MAXIMO_S, alFallar: () => { respaldo = sonarOsciladores(tipo) } })
+  return () => { parar(); respaldo?.() }
+}
+
+function sonarOsciladores(tipo) {
   desbloquear()
   const p = PATRONES[tipo] ?? PATRONES.alarma
   let activo = true

@@ -9,6 +9,8 @@ html, body { width: 100%; overflow: hidden; }
 
 /* Deslizar en horizontal cambia de vista; el desplazamiento vertical sigue funcionando */
 .app { touch-action: pan-y; }
+/* El zoom con dos dedos queda desactivado en toda la app (incluidos los diálogos); solo el teléfono con el tema Periódico lo reactiva (ver periodico-movil.css) */
+body { touch-action: pan-y; }
 
 .vista { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
 .vista--izq, .vista--der { animation: vista-entra 0.2s cubic-bezier(0.23, 1, 0.32, 1) both; }

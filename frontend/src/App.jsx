@@ -3,22 +3,30 @@ import { useEffect, useRef, useState } from 'react'
 import { useApi } from './core/useApi.js'
 import { useDeslizar, useTablet, vibrar } from './core/tablet.js'
 import { useTheme } from './themes/useTheme.js'
-import ThemeMenu from './themes/ThemeMenu/ThemeMenu.jsx'
+import { useAjustes } from './core/useAjustes.js'
+import { ponerTema, sonar } from './core/sonidos.js'
+import Ajustes from './components/Ajustes/Ajustes.jsx'
 import TopBar from './components/TopBar/TopBar.jsx'
 import { layoutDe } from './themes/index.js'
 import VistaHoy from './modules/inicio/VistaHoy/VistaHoy.jsx'
 import VistaHoyTerminal from './modules/inicio/VistaHoyTerminal/VistaHoyTerminal.jsx'
+import VistaHoyFlip from './modules/inicio/VistaHoyFlip/VistaHoyFlip.jsx'
+import VistaAmbienteFlip from './modules/inicio/VistaAmbienteFlip/VistaAmbienteFlip.jsx'
+import VistaHoyPeriodico from './modules/inicio/VistaHoyPeriodico/VistaHoyPeriodico.jsx'
+import PaginaPeriodico from './components/PaginaPeriodico/PaginaPeriodico.jsx'
 import VistaAmbiente from './modules/inicio/VistaAmbiente/VistaAmbiente.jsx'
 import AlarmScreen from './components/AlarmScreen/AlarmScreen.jsx'
 import PantallaInicio from './components/PantallaInicio/PantallaInicio.jsx'
 import { useAlarmas } from './modules/inicio/alarmas/useAlarmas.js'
 import { useRelojes } from './modules/inicio/relojes/useRelojes.js'
 import VistaSemana from './modules/tablero_vida/VistaSemana/VistaSemana.jsx'
+import VistaSemanaPeriodico from './modules/tablero_vida/VistaSemanaPeriodico/VistaSemanaPeriodico.jsx'
 import Correo from './modules/correo/Correo/Correo.jsx'
 import Radar from './modules/radar/Radar/Radar.jsx'
 import Habilidades from './modules/habilidades/Habilidades/Habilidades.jsx'
 import Musica from './modules/musica/Musica/Musica.jsx'
 import Rutinas from './modules/rutinas/Rutinas/Rutinas.jsx'
+import Habitos from './modules/habitos/Habitos/Habitos.jsx'
 import Finanzas from './modules/finanzas/Finanzas/Finanzas.jsx'
 import NuevoDialogo from './modules/tablero_vida/Nuevo/NuevoDialogo.jsx'
 import { AccionesEvento, AccionesTarea } from './modules/tablero_vida/Nuevo/Acciones.jsx'
@@ -33,6 +41,7 @@ const VISTAS = [
   { id: 'habilidades', label: 'Habilidades', jp: '技能' },
   { id: 'musica', label: 'Música', jp: '音楽' },
   { id: 'rutinas', label: 'Rutinas', jp: '日課' },
+  { id: 'habitos', label: 'Hábitos', jp: '習慣' },
   { id: 'finanzas', label: 'Finanzas', jp: '財務' },
 ]
 
@@ -52,6 +61,7 @@ export default function App() {
   const [dir, setDir] = useState(null) // de qué lado entra la vista nueva: 'izq' | 'der'
   const irA = (id, paso) => {
     if (id === vista) return
+    sonar('ui-deslizar')
     // El lado de entrada sigue el gesto (también al dar la vuelta); desde la rueda, el orden de la lista
     setDir(paso ? (paso > 0 ? 'der' : 'izq') : VISTAS.findIndex((v) => v.id === id) > VISTAS.findIndex((v) => v.id === vista) ? 'der' : 'izq')
     setVista(id)
@@ -68,20 +78,49 @@ export default function App() {
   const relojesOcupados = useRef(false) // un temporizador o pomodoro en marcha mantiene la pantalla a la vista
   const config = useApi('/api/inicio/config', 3600000)
   const [tema, cambiarTema] = useTheme(config.data?.theme)
-  const cfgAmb = config.data?.ambient_mode
-  const minutosInactivo = cfgAmb?.idle_minutes ?? 2
-  const ambienteActivo = cfgAmb ? cfgAmb.enabled : true
+  const periodico = layoutDe(tema) === 'periodico'
+  // El lote de sonidos puede seguir al tema
+  useEffect(() => { ponerTema(tema) }, [tema])
+  // Sonidos de interfaz (solo suenan si están activados en Ajustes): clic, y casilla o interruptor al activarse o desactivarse
+  useEffect(() => {
+    const alClic = (e) => {
+      const b = e.target.closest?.('button, [role="button"], [role="checkbox"], [role="switch"], [role="radio"], [role="tab"]')
+      if (!b || b.disabled) return
+      const rol = b.getAttribute('role')
+      if (rol === 'checkbox' || rol === 'switch') setTimeout(() => sonar(b.getAttribute('aria-checked') === 'true' ? 'ui-toggle-on' : 'ui-toggle-off'), 0)
+      else sonar('ui-clic')
+    }
+    document.addEventListener('click', alClic, true)
+    return () => document.removeEventListener('click', alClic, true)
+  }, [])
+  // Lo elegido en Ajustes (se recuerda en este dispositivo) manda sobre ambient_mode del YAML
+  const ajustes = useAjustes(config.data?.ambient_mode)
+  const { ambienteActivo, minutosInactivo } = ajustes
+  // Páginas donde no se suspende la pantalla (p. ej. Música, para controlar la reproducción)
+  const sinAmbiente = useRef([])
+  sinAmbiente.current = ajustes.paginasSinAmbiente
+  const vistaActual = useRef(vista)
+  vistaActual.current = vista
   useEffect(() => {
     if (!ambienteActivo) { setAmbiente(false); return }
     const tocar = () => { ultimaActividad.current = Date.now() }
     const eventos = ['pointerdown', 'pointermove', 'keydown', 'touchstart']
     eventos.forEach((n) => window.addEventListener(n, tocar, { passive: true }))
     const id = setInterval(() => {
-      if (!relojesOcupados.current && Date.now() - ultimaActividad.current > minutosInactivo * 60000) setAmbiente(true)
+      if (relojesOcupados.current || sinAmbiente.current.includes(vistaActual.current)) return
+      if (Date.now() - ultimaActividad.current > minutosInactivo * 60000) setAmbiente(true)
     }, 5000)
     return () => { eventos.forEach((n) => window.removeEventListener(n, tocar)); clearInterval(id) }
   }, [ambienteActivo, minutosInactivo])
+  // Al tocar la pantalla suspendida se vuelve a la página donde se estaba (o a Hoy, según Ajustes)
   const despertar = () => {
+    ultimaActividad.current = Date.now()
+    setAmbiente(false)
+    setDir(null)
+    if (ajustes.despertarA === 'hoy') setVista('hoy')
+  }
+  // Una alarma, un temporizador o un pomodoro sí llevan a Hoy: ahí está el aviso con "Detener"
+  const irAHoyPorAviso = () => {
     ultimaActividad.current = Date.now()
     setAmbiente(false)
     setDir(null)
@@ -122,7 +161,13 @@ export default function App() {
   const eventos = useApi('/api/tablero_vida/eventos', 30000)
   const tareas = useApi('/api/tablero_vida/tareas', 30000)
   const clima = useApi('/api/inicio/clima', 600000)
-  const alarmas = useAlarmas(ahora, config.data)
+  // Los hábitos con aviso previo salen como alarma; uno ya hecho hoy no avisa
+  const habitos = useApi('/api/habitos/habitos', 60000)
+  const hoyHabitos = isoLocal(ahora)
+  const fuenteHabitos = (habitos.data?.habitos ?? []).map((h) => ({ id: h.id, hora: h.hora, dias: h.dias, activa: h.hecho !== hoyHabitos, etiqueta: h.nombre, avisoMin: h.avisoMin, ultima: null }))
+  const alarmas = useAlarmas(ahora, config.data, relojes.alarmas.lista, fuenteHabitos)
+  // Una alarma del reloj que suena a su hora debe callar también al apagarla o posponerla desde la pantalla de alarma
+  const callarReloj = (a) => { if (a.origen === 'reloj') relojes.detener('alarma-' + a.origenId) }
 
   const listaEventos = eventos.data || []
   const listaTareas = tareas.data || []
@@ -146,7 +191,7 @@ export default function App() {
   // Cuando suena una alarma, un temporizador o un pomodoro, se sale del modo ambiente y se vuelve a Hoy,
   // que es donde está el aviso con "Detener"
   useEffect(() => {
-    if (relojes.sonando.length > 0) despertar()
+    if (relojes.sonando.length > 0) irAHoyPorAviso()
   }, [relojes.sonando.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // La alarma va por encima de todo, también del modo ambiente
@@ -158,23 +203,55 @@ export default function App() {
         umbrales={alarmas.umbrales}
         ventanaMin={alarmas.ventanaMin}
         posponerMin={alarmas.posponerMin}
-        onPosponer={() => alarmas.posponer(alarmas.activa.id)}
-        onApagar={() => alarmas.apagar(alarmas.activa.id)}
+        onPosponer={() => { callarReloj(alarmas.activa); alarmas.posponer(alarmas.activa.id) }}
+        onApagar={() => { callarReloj(alarmas.activa); alarmas.apagar(alarmas.activa.id) }}
       />
     )
   }
 
   if (ambiente) {
+    if (layoutDe(tema) === 'flip') return <VistaAmbienteFlip ahora={ahora} eventos={listaEventos} clima={clima.data} onDespertar={despertar} />
     return <VistaAmbiente ahora={ahora} eventos={listaEventos} tareas={listaTareas} clima={clima.data} onDespertar={despertar} />
   }
 
   return (
     <div className="app" {...deslizar}>
-      <TopBar vistas={VISTAS} vista={vista} onVista={(id) => irA(id)} estado={estado} accion={['correo', 'radar', 'habilidades', 'musica', 'rutinas', 'finanzas'].includes(vista) ? undefined : { label: 'Nuevo', onClick: () => setDialogo({ tipo: 'nuevo' }) }}>
-        <ThemeMenu activo={tema} onCambiar={cambiarTema} acciones={acciones} />
+      <TopBar vistas={VISTAS} vista={vista} onVista={(id) => irA(id)} estado={estado} accion={['correo', 'radar', 'habilidades', 'musica', 'rutinas', 'habitos', 'finanzas'].includes(vista) ? undefined : { label: 'Nuevo', onClick: () => setDialogo({ tipo: 'nuevo' }) }}>
+        <Ajustes tema={tema} onCambiarTema={cambiarTema} acciones={acciones} ajustes={ajustes} vistas={VISTAS} />
       </TopBar>
-      <div className={'vista' + (dir ? ` vista--${dir}` : '')} key={vista}>
-      {vista === 'hoy' && layoutDe(tema) === 'terminal' ? (
+      <div className={`vista vista--${vista}` + (dir ? ` vista--${dir}` : '')} key={vista}>
+      <PaginaPeriodico activo={periodico && vista !== 'hoy'} vistas={VISTAS} vista={vista} onIr={irA}>
+      {vista === 'hoy' && layoutDe(tema) === 'flip' ? (
+        <VistaHoyFlip
+          ahora={ahora}
+          relojes={relojes}
+          eventosHoy={eventosHoy}
+          eventosError={eventos.error}
+          tareas={listaTareas}
+          tareasError={tareas.error}
+          clima={clima.data}
+          umbrales={alarmas.umbrales}
+          onCompletar={(tarea) => setDialogo({ tipo: 'tarea', tarea })}
+          onEvento={(evento) => setDialogo({ tipo: 'evento', evento })}
+        />
+      ) : vista === 'hoy' && periodico ? (
+        <VistaHoyPeriodico
+          ahora={ahora}
+          relojes={relojes}
+          eventosHoy={eventosHoy}
+          eventosError={eventos.error}
+          tareas={listaTareas}
+          tareasError={tareas.error}
+          clima={clima.data}
+          estado={estado}
+          umbrales={alarmas.umbrales}
+          vistas={VISTAS}
+          vista={vista}
+          onIr={irA}
+          onCompletar={(tarea) => setDialogo({ tipo: 'tarea', tarea })}
+          onEvento={(evento) => setDialogo({ tipo: 'evento', evento })}
+        />
+      ) : vista === 'hoy' && layoutDe(tema) === 'terminal' ? (
         <VistaHoyTerminal
           ahora={ahora}
           relojes={relojes}
@@ -197,6 +274,15 @@ export default function App() {
           onCompletar={(tarea) => setDialogo({ tipo: 'tarea', tarea })}
           onEvento={(evento) => setDialogo({ tipo: 'evento', evento })}
         />
+      ) : vista === 'semana' && periodico ? (
+        <VistaSemanaPeriodico
+          ahora={ahora}
+          eventos={listaEventos}
+          tareas={listaTareas}
+          error={eventos.error || tareas.error}
+          onCompletar={(tarea) => setDialogo({ tipo: 'tarea', tarea })}
+          onEvento={(evento) => setDialogo({ tipo: 'evento', evento })}
+        />
       ) : vista === 'semana' ? (
         <VistaSemana
           ahora={ahora}
@@ -216,9 +302,12 @@ export default function App() {
         <Musica />
       ) : vista === 'rutinas' ? (
         <Rutinas ahora={ahora} />
+      ) : vista === 'habitos' ? (
+        <Habitos ahora={ahora} onCambio={habitos.recargar} />
       ) : (
         <Finanzas />
       )}
+      </PaginaPeriodico>
       </div>
 
       {tablet.inicioPendiente && <PantallaInicio />}

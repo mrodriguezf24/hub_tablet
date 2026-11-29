@@ -5,6 +5,7 @@ import { ordenar, resumen } from '../progreso.js'
 import { PLANTILLAS } from '../plantillas.js'
 import Widget from './Widget.jsx'
 import Editor from './Editor.jsx'
+import { sonar } from '../../../core/sonidos.js'
 import './Rutinas.css'
 
 const RUTA = '/api/rutinas/rutinas'
@@ -90,6 +91,7 @@ export default function Rutinas({ ahora }) {
     clearTimeout(congelar.current)
     congelar.current = setTimeout(() => setCongelado(false), 1500)
     await llamar('/hecha', { id: r.id })
+    sonar('ui-hecho')
     mostrar({ texto: `«${r.nombre}» marcada como hecha`, deshacer: r.id }, 8000)
   })
   const deshacer = protegida(async (id) => { await llamar('/deshacer', { id }); setAviso(null) })

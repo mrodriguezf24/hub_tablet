@@ -1,10 +1,12 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import SegmentDisplay from '../SegmentDisplay/SegmentDisplay.jsx'
 import { useMovimientoReducido } from '../../core/useMovimientoReducido.js'
+import { sonar } from '../../core/sonidos.js'
 import { NIVELES, nivelDe } from './urgencia.js'
 import './AlarmScreen.css'
 
 const CELDAS = 30
+const PAPEL_NIVEL = ['alarma-reposo', 'alarma-aviso', 'alarma-urgente', 'alarma-critico']
 const dos = (n) => String(n).padStart(2, '0')
 
 
@@ -48,6 +50,19 @@ export default function AlarmScreen({ alarma, umbrales, ventanaMin = 30, pospone
   const nivel = nivelDe(restanteMs / 1000, umbrales)
   const llenas = Math.ceil(Math.min(1, restanteMs / (ventanaMin * 60000)) * CELDAS)
   const programada = alarma.inicio.slice(11, 16)
+
+  // Sonido: el papel del nivel actual (urgente y crítico en bucle). Una alarma con aviso previo (reloj u hábito) empieza
+  // con el aviso previo, y solo suena en bucle desde urgente; el resto suena desde el primer nivel.
+  const primera = useRef(true)
+  useEffect(() => {
+    const primero = primera.current
+    primera.current = false
+    if (primero && alarma.origen) {
+      sonar('aviso-previo')
+      if (nivel < 2) return undefined
+    }
+    return sonar(PAPEL_NIVEL[nivel])
+  }, [nivel]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const botonApagar = useRef(null)
   useEffect(() => { botonApagar.current?.focus() }, [])

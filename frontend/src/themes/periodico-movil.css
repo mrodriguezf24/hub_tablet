@@ -1,0 +1,91 @@
+/*
+ * Tema "periodico" en un teléfono en vertical (ancho de hasta 700 px). Las tres paletas y las dos composiciones
+ * (estándar y El Diario) comparten esto: una sola columna que se desplaza hacia abajo, sin colores propios.
+ * En la tablet (más ancha) no cambia nada. Ver docs/modificaciones.md, bloque 7.
+ *
+ * El prefijo `:root[data-theme^="periodico"]` sube un poco la especificidad para ganar a las reglas de
+ * periodico-composicion.css, que también llevan :not([data-layout]). Este archivo se carga después (orden alfabético).
+ */
+@media (max-width: 700px) {
+  /* --- Marco: la vista se desplaza en vertical en lugar de ajustarse a la altura de la pantalla --- */
+  :root[data-theme^="periodico"] .app { padding: 0.5rem 0.75rem 0.75rem; gap: 0.5rem; }
+  :root[data-theme^="periodico"] .vista { display: block; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  :root[data-theme^="periodico"] .vista::-webkit-scrollbar { display: none; }
+  /* Los ajustes de zoom: en el teléfono se puede ampliar el texto con dos dedos */
+  :root[data-theme^="periodico"] :is(body, .app) { touch-action: pan-y pinch-zoom; }
+
+  /* --- Barra superior: LED, flechas y selector comparten el ancho; "Nuevo" queda como botón de icono --- */
+  :root[data-theme^="periodico"] .topbar { gap: 0.5rem; }
+  :root[data-theme^="periodico"] .topbar__izq { flex: 1; gap: 0.5rem; }
+  :root[data-theme^="periodico"] .topbar__nav { flex: 1; min-width: 0; }
+  :root[data-theme^="periodico"] .topbar__selector { flex: 1; min-width: 0; padding: 0 0.5rem; }
+  :root[data-theme^="periodico"] .topbar__derecha { gap: 0.25rem; }
+  :root[data-theme^="periodico"] .topbar__accion { min-width: 44px; padding: 0; justify-content: center; gap: 0; font-size: 0; letter-spacing: 0; }
+
+  /* --- Marco de página (El Diario): título y lema en columna, el pie al final de la lectura --- */
+  :root[data-theme^="periodico"] .pp__cuerpo { padding-top: 0.5rem; }
+  :root[data-theme^="periodico"] .pp__cab { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  :root[data-theme^="periodico"] .pp__titulo { white-space: normal; font-size: clamp(2.5rem, 13vw, 3.5rem); }
+  :root[data-theme^="periodico"] .pp__lema { max-width: none; text-align: left; font-size: 0.9375rem; }
+  :root[data-theme^="periodico"] .pp--banda .pp__cab { margin: 0 -0.75rem; padding: 0.375rem 0.75rem 0.5rem; align-items: flex-start; }
+  :root[data-theme^="periodico"] .pp--banda .pp__lema { font-size: 1.0625rem; }
+  :root[data-theme^="periodico"] .pp--casillas .pp__titulo { flex-wrap: wrap; row-gap: 0; }
+  :root[data-theme^="periodico"] .pp__casilla { width: 2rem; height: 2rem; font-size: 1.375rem; }
+  :root[data-theme^="periodico"] .pp__pie { margin-top: 0.75rem; padding: 0.25rem 0; min-height: 3.25rem; font-size: 0.9375rem; }
+  :root[data-theme^="periodico"] .pp__donde { display: none; }
+  :root[data-theme^="periodico"] .pp__enlace { flex: 1; min-width: 0; font-size: 0.9375rem; line-height: 1.15; text-align: left; }
+  :root[data-theme^="periodico"] .pp__enlace:last-child { justify-content: flex-end; text-align: right; }
+
+  /* --- Portada (El Diario): el nombre arriba, el tiempo y la cita debajo, y las columnas una tras otra --- */
+  :root[data-theme^="periodico"] .pd { display: block; }
+  :root[data-theme^="periodico"] .pd__cab { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; min-height: 0; padding-bottom: 0.5rem; }
+  :root[data-theme^="periodico"] .pd__nombre { grid-column: 1 / -1; grid-row: 1; }
+  :root[data-theme^="periodico"] .pd__logo { font-size: clamp(2.75rem, 17vw, 4.25rem); }
+  :root[data-theme^="periodico"] .pd__cols { display: block; padding-top: 0.5rem; }
+  :root[data-theme^="periodico"] .pd__regla { display: none; }
+  :root[data-theme^="periodico"] .pd__titular, :root[data-theme^="periodico"] .pd__col { margin-bottom: 1rem; overflow: visible; }
+  /* El reloj (carrusel de caras) toma su alto de la columna; sin ella se colapsaría */
+  :root[data-theme^="periodico"] .pd__titular { height: 21rem; }
+  :root[data-theme^="periodico"] .pd__hora { font-size: clamp(4.5rem, 27vw, 6.5rem); }
+  :root[data-theme^="periodico"] .pd__texto { column-count: 1; }
+
+  /* --- Programación: la lista por días sustituye a la parrilla de siete columnas --- */
+  :root[data-theme^="periodico"] .ps { display: block; }
+  :root[data-theme^="periodico"] .ps__parrilla { display: none; }
+  :root[data-theme^="periodico"] .ps__lista { display: block; }
+  :root[data-theme^="periodico"] .ps__lado { width: auto; margin-top: 1rem; overflow: visible; }
+
+  /* --- Composición estándar: Hoy y Semana apilados --- */
+  :root[data-theme^="periodico"] .hoy { display: block; }
+  :root[data-theme^="periodico"] .hoy > * + * { margin-top: 0.75rem; }
+  :root[data-theme^="periodico"] :is(.hoy__sup, .hoy__inf) { height: auto; flex-direction: column; gap: 0.75rem; }
+  :root[data-theme^="periodico"] .clima { width: auto; }
+  :root[data-theme^="periodico"] .hoy__agenda { width: auto; max-width: none; }
+  :root[data-theme^="periodico"] .reloj__texto { font-size: clamp(5rem, 28vw, 7.5rem); gap: 0.75rem; }
+  :root[data-theme^="periodico"] .reloj__texto small { font-size: clamp(2rem, 11vw, 3rem); }
+  :root[data-theme^="periodico"] .clima__texto { font-size: 4.5rem; }
+  :root[data-theme^="periodico"] .reloj__cuerpo { padding: 0.875rem 0.75rem 0.5rem; }
+  /* Carteleras: las columnas fijas se estrechan y la del calendario se quita (el título del evento manda) */
+  :root[data-theme^="periodico"] .board__fila > [style*="0 0 "] { flex: 0 0 5rem !important; }
+  :root[data-theme^="periodico"] .hoy__agenda .board__fila > :nth-child(3) { display: none; }
+  :root[data-theme^="periodico"] .board__cabecera { height: auto; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+  :root[data-theme^="periodico"] .board__celda { padding: 0 0.5rem; }
+  :root[data-theme^="periodico"] .board__col-cab { padding: 0 0.5rem; }
+  :root[data-theme^="periodico"] .sem { display: block; }
+  :root[data-theme^="periodico"] .sem__cab { flex-wrap: wrap; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
+  :root[data-theme^="periodico"] .sem__dias { display: flex; flex-direction: column; gap: 0.5rem; }
+  :root[data-theme^="periodico"] .sem__dia { padding: 0.5rem 0.75rem; border-left: 0; border-top: 3px solid var(--text); }
+  :root[data-theme^="periodico"] .sem__dia-cab { padding-bottom: 0.5rem; margin-bottom: 0.375rem; }
+  :root[data-theme^="periodico"] .sem__lista { overflow: visible; }
+
+  /* --- Cartas y Clasificados (El Diario): columnas de periódico a una sola --- */
+  :root[data-layout="periodico"] .cr__lista { padding-left: 0; border-left: 0; }
+  :root[data-layout="periodico"] :is(.rd__items, .rd__busquedas, .rd__items--post) { column-count: 1; }
+
+  /* --- Ajustes y diálogos: casi a todo el ancho --- */
+  :root[data-theme^="periodico"] .sheet { padding: 2vh 0.75rem 0.75rem; }
+  :root[data-theme^="periodico"] .sheet__panel { padding: 1rem; }
+  :root[data-theme^="periodico"] .aj__lista--cols { grid-template-columns: minmax(0, 1fr); }
+  :root[data-theme^="periodico"] .aj__lista--cols > .aj__fila:nth-child(2) { border-top: var(--border-w) solid var(--edge); }
+  :root[data-theme^="periodico"] .aj__panel { max-height: calc(100dvh - 15rem); }
+}

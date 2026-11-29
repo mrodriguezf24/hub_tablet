@@ -40,7 +40,7 @@ function cargar() {
 }
 
 const idNuevo = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
-const claveMinuto = (d) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())} ${dos(d.getHours())}:${dos(d.getMinutes())}`
+export const claveMinuto = (d) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())} ${dos(d.getHours())}:${dos(d.getMinutes())}`
 
 /** Texto de los días de una alarma: "Una vez", "Cada día", "Lun a vie", "Lun, mié" */
 export function diasTexto(dias) {
@@ -106,7 +106,7 @@ export function useRelojes({ vibracion = true } = {}) {
 
   const avisar = useCallback((aviso) => {
     if (sonandoRef.current.some((a) => a.id === aviso.id)) return
-    paradores.current.set(aviso.id, sonar(aviso.tipo))
+    paradores.current.set(aviso.id, aviso.silencioso ? () => {} : sonar(aviso.tipo))
     if (vibracionRef.current) vibrar([300, 150, 300, 150, 600])
     sonandoRef.current = [...sonandoRef.current, aviso]
     setSonando(sonandoRef.current)
@@ -135,13 +135,13 @@ export function useRelojes({ vibracion = true } = {}) {
         if (a.hora !== `${dos(f.getHours())}:${dos(f.getMinutes())}`) return
         if (a.dias.length && !a.dias.includes(f.getDay())) return
         alarmas = alarmas.map((x) => (x.id === a.id ? { ...x, ultima: clave, activa: a.dias.length > 0 } : x))
-        avisar({ id: 'alarma-' + a.id, alarmaId: a.id, tipo: 'alarma', titulo: a.etiqueta || 'Alarma', detalle: a.hora })
+        avisar({ id: 'alarma-' + a.id, alarmaId: a.id, tipo: 'alarma', titulo: a.etiqueta || 'Alarma', detalle: a.hora, silencioso: a.avisoMin > 0 })
       })
       // Aplazadas
       pospuestas.current = pospuestas.current.filter((p) => {
         if (ahora < p.vuelveEn) return true
         const a = st.alarmas.find((x) => x.id === p.alarmaId)
-        if (a) avisar({ id: 'alarma-' + a.id, alarmaId: a.id, tipo: 'alarma', titulo: a.etiqueta || 'Alarma', detalle: a.hora })
+        if (a) avisar({ id: 'alarma-' + a.id, alarmaId: a.id, tipo: 'alarma', titulo: a.etiqueta || 'Alarma', detalle: a.hora, silencioso: a.avisoMin > 0 })
         return false
       })
 

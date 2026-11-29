@@ -10,12 +10,15 @@ import { diasTexto, proximaVez } from '../useRelojes.js'
 // Lunes primero; la letra es la inicial del día (X = miércoles, para no confundirla con M)
 const SEMANA = [{ d: 1, l: 'L' }, { d: 2, l: 'M' }, { d: 3, l: 'X' }, { d: 4, l: 'J' }, { d: 5, l: 'V' }, { d: 6, l: 'S' }, { d: 0, l: 'D' }]
 
+const AVISOS = [0, 5, 10, 15, 30]
+
 function Editor({ inicial, onGuardar, onBorrar, onCerrar }) {
   const [h0, m0] = inicial.hora.split(':').map(Number)
   const [h, setH] = useState(h0)
   const [m, setM] = useState(m0)
   const [dias, setDias] = useState(inicial.dias)
   const [etiqueta, setEtiqueta] = useState(inicial.etiqueta)
+  const [aviso, setAviso] = useState(inicial.avisoMin ?? 0)
   const alternar = (d) => setDias((a) => (a.includes(d) ? a.filter((x) => x !== d) : [...a, d]))
 
   return (
@@ -37,6 +40,18 @@ function Editor({ inicial, onGuardar, onBorrar, onCerrar }) {
       </div>
 
       <div className="sheet__grupo">
+        <span className="sheet__etiqueta">AVISO PREVIO</span>
+        <div className="sheet__chips" role="radiogroup" aria-label="Aviso previo">
+          {AVISOS.map((min) => (
+            <button key={min} type="button" role="radio" aria-checked={aviso === min} className="sheet__chip" onClick={() => setAviso(min)}>
+              {min === 0 ? 'Sin aviso' : `${min} min`}
+            </button>
+          ))}
+        </div>
+        <p className="sheet__nota">{aviso === 0 ? 'Solo suena a su hora.' : `Sale la pantalla de alarma ${aviso} min antes y sube de nivel hasta la hora.`}</p>
+      </div>
+
+      <div className="sheet__grupo">
         <label className="sheet__etiqueta" htmlFor="alarma-etiqueta">NOMBRE (OPCIONAL)</label>
         <input id="alarma-etiqueta" className="sheet__campo" value={etiqueta} maxLength={40} placeholder="Despertar" onChange={(e) => setEtiqueta(e.target.value)} />
       </div>
@@ -44,7 +59,7 @@ function Editor({ inicial, onGuardar, onBorrar, onCerrar }) {
       <div className="sheet__acciones">
         {inicial.id && <button type="button" className="sheet__boton sheet__boton--peligro" onClick={onBorrar}>Eliminar</button>}
         <button type="button" className="sheet__boton sheet__boton--sec" onClick={onCerrar}>Cancelar</button>
-        <button type="button" className="sheet__boton sheet__boton--pri" onClick={() => onGuardar({ ...inicial, hora: `${dos(h)}:${dos(m)}`, dias, etiqueta: etiqueta.trim(), activa: true })}>
+        <button type="button" className="sheet__boton sheet__boton--pri" onClick={() => onGuardar({ ...inicial, hora: `${dos(h)}:${dos(m)}`, dias, etiqueta: etiqueta.trim(), avisoMin: aviso, activa: true })}>
           Guardar
         </button>
       </div>
@@ -89,7 +104,7 @@ export default function Alarma({ relojes, ahora, kanji, nombre }) {
             <li key={x.id} className={'rm__alarma' + (x.activa ? '' : ' is-off')}>
               <button type="button" className="rm__alarma-cuerpo" onClick={() => setEditando(x)} aria-label={`Editar alarma de las ${x.hora}`}>
                 <span className="rm__alarma-hora">{x.hora}</span>
-                <span className="rm__alarma-txt">{x.etiqueta ? `${x.etiqueta} · ` : ''}{diasTexto(x.dias)}</span>
+                <span className="rm__alarma-txt">{x.etiqueta ? `${x.etiqueta} · ` : ''}{diasTexto(x.dias)}{x.avisoMin > 0 ? ` · aviso ${x.avisoMin} min` : ''}</span>
               </button>
               <button type="button" role="switch" aria-checked={x.activa} aria-label={`Alarma de las ${x.hora}`} className="rm__interruptor" onClick={() => a.alternar(x.id)}>
                 <span className="rm__perilla" aria-hidden="true" />
