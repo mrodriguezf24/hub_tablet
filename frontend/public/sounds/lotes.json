@@ -1,0 +1,47 @@
+{
+  "respaldo": "base",
+  "roles": [
+    "alarma-reposo", "alarma-aviso", "alarma-urgente", "alarma-critico", "aviso-previo",
+    "reloj-tic", "reloj-flip",
+    "ui-clic", "ui-toggle-on", "ui-toggle-off", "ui-deslizar", "ui-hecho", "ui-error"
+  ],
+  "bucle": ["alarma-urgente", "alarma-critico"],
+  "lotes": [
+    {
+      "id": "base",
+      "nombre": "Base",
+      "descripcion": "Campanas suaves y bips limpios. Sirve con cualquier tema.",
+      "tema_sugerido": null,
+      "origen": "propio"
+    },
+    {
+      "id": "neon",
+      "nombre": "Neón",
+      "descripcion": "Cyberpunk futurista: sintetizador, FM, ecos y sonido digital áspero.",
+      "tema_sugerido": "yoru",
+      "origen": "propio"
+    },
+    {
+      "id": "minimal",
+      "nombre": "Minimal",
+      "descripcion": "Notas sueltas de tono puro, cortas y discretas.",
+      "tema_sugerido": "e-ink",
+      "origen": "propio"
+    },
+    {
+      "id": "periodico",
+      "nombre": "Periódico",
+      "descripcion": "Máquina de escribir, campanilla, papel y telégrafo (la alarma crítica es un SOS).",
+      "tema_sugerido": "periodico",
+      "origen": "propio"
+    },
+    {
+      "id": "descargados",
+      "nombre": "Mis descargados",
+      "descripcion": "Sonidos elegidos por Mike (Pixabay). Solo cubre algunos papeles; el resto cae en Base.",
+      "tema_sugerido": null,
+      "origen": "terceros",
+      "extras": ["despertador", "alarma-timbre-antiguo"]
+    }
+  ]
+}
