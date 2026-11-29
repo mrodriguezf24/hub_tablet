@@ -23,6 +23,8 @@ function CaraReloj({ ahora }) {
         <div className="reloj__digitos">
           <SegmentDisplay value={hhmm} size="10.625rem" split label={`${hhmm}, ${fechaLarga(ahora)}`} />
           <SegmentDisplay value={dos(ahora.getSeconds())} size="5rem" gap={0.1} label={`${ahora.getSeconds()} segundos`} />
+          {/* Titular en texto: solo lo muestran los temas tipográficos (periodico); el resto usa los siete segmentos */}
+          <span className="reloj__texto" aria-hidden="true">{hhmm}<small>{dos(ahora.getSeconds())}</small></span>
         </div>
 
         <BarraDia fraccion={pct} className="reloj__dia" />

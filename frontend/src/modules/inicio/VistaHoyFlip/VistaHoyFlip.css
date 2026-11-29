@@ -1,0 +1,131 @@
+/* Hoy con reloj flip. Solo variables del tema; las tallas se adaptan a la altura de la pantalla. */
+.fl {
+  --fl-reloj: min(18rem, 36vh, 16vw);
+  --fl-cuenta: min(7.25rem, 14vh);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Carcasa: la base de todas las tarjetas grandes */
+.fl__reloj, .fl__card {
+  box-sizing: border-box;
+  background: var(--panel);
+  border: var(--border-w) solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--flip-brillo), 0 1.375rem 2.5rem -1.75rem var(--shadow);
+}
+
+/* --- Reloj --- */
+.fl__reloj { flex: none; height: clamp(15rem, 45vh, 21.25rem); border-radius: 1.75rem; display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; padding: 1.5rem 2.25rem; }
+.fl__reloj-cara { min-width: 0; min-height: 0; display: flex; padding-right: 1.5rem; }
+.fl__reloj-cara > * { flex: 1; min-height: 0; }
+.fl__cara { height: 100%; display: flex; align-items: center; justify-content: center; gap: 0.875rem; }
+.fl__puntos { display: flex; flex-direction: column; gap: calc(var(--fl-reloj) * 0.16); padding: 0 0.25rem; }
+.fl__puntos i { width: calc(var(--fl-reloj) * 0.07); min-width: 0.75rem; aspect-ratio: 1; border-radius: 0.25rem; background: var(--text); }
+
+.fl__lado { border-left: var(--border-w) solid var(--edge); padding-left: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.fl__fecha { display: flex; gap: 0.5rem; }
+.fl__clima { display: flex; align-items: center; gap: 0.875rem; color: var(--text); }
+.fl__temp { font: 700 2.125rem/1.1 var(--font-ui); }
+.fl__desc { font: 400 1rem/1.2 var(--font-ui); color: var(--muted); }
+.fl__seg { height: 0.375rem; border-radius: 0.1875rem; background: var(--bar-empty); overflow: hidden; }
+.fl__seg i { display: block; height: 100%; background: var(--accent); transition: width 1s linear; }
+.fl__seg-t { margin-top: 0.375rem; font: 400 0.875rem/1.2 var(--font-ui); color: var(--muted); }
+
+/* Fichas de una pieza (fecha y horas): tarjeta partida con bisagra, sin giro */
+.fl-ficha {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 4rem;
+  min-width: 3.875rem;
+  padding: 0 0.5rem;
+  border-radius: 0.4375rem;
+  background: linear-gradient(var(--flip-card) 50%, var(--flip-card2) 50%);
+  color: var(--flip-num);
+  font: 800 2.25rem/1 var(--font-led);
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 var(--flip-brillo);
+}
+.fl-ficha::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--flip-hinge); }
+.fl-ficha > span { position: relative; z-index: 1; }
+.fl-ficha--l { min-width: 5.75rem; }
+.fl-ficha--h { height: 2.375rem; min-width: 4.875rem; font-size: 1.625rem; }
+.fl-ficha--h.is-sig { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* --- Tres columnas --- */
+.fl__cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+.fl__card { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 1.25rem; border-radius: 1.25rem; overflow-y: auto; scrollbar-width: none; }
+.fl__h2 { margin: 0; font: 700 1.625rem/1.1 var(--font-ui); color: var(--text); text-wrap: balance; }
+.fl__sub { margin: 0.125rem 0 0.5rem; font: 400 1rem/1.3 var(--font-ui); color: var(--muted); }
+.fl__vacio { margin: 0.5rem 0 0; padding: 0.75rem 0; border-top: var(--border-w) solid var(--edge); font: 400 1.0625rem/1.3 var(--font-ui); color: var(--muted); }
+.fl__vacio--error { color: var(--led-high); }
+.fl__lista { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+
+/* Próximo evento: los niveles cambian la cara de las tarjetas (--flip-card* y --flip-num salen del nivel) */
+.fl__cuenta { margin-top: 0.875rem; display: flex; align-items: flex-end; gap: 0.5rem; color: var(--text); }
+.fl__ud { padding-bottom: 0.375rem; font: 600 1.125rem/1 var(--font-ui); color: var(--muted); }
+.fl__min { margin-left: 0.375rem; }
+.fl__niveles { list-style: none; margin: auto 0 0; padding: 0.75rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.fl__nivel {
+  min-height: 4.625rem;
+  padding: 0.5rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  background: var(--flip-chip);
+  color: var(--text);
+  font: 700 1rem/1.1 var(--font-ui);
+  text-align: center;
+}
+.fl__nivel small { font: 500 0.8125rem/1.15 var(--font-ui); color: var(--muted); }
+.fl__nivel.is-on { border-color: var(--text); }
+.fl__punto { width: 1.375rem; height: 1.375rem; box-sizing: border-box; border-radius: 50%; background: var(--n-cara); border: 4px solid var(--n-num); }
+.fl__nota { margin: 0.625rem 0 0; font: 400 0.875rem/1.3 var(--font-ui); color: var(--muted); }
+
+/* Agenda */
+.fl__fila, .fl__tarea {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0;
+  border: 0;
+  border-top: var(--border-w) solid var(--edge);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fl__fila:active, .fl__tarea:active { transform: scale(0.97); }
+.fl__fila:focus-visible, .fl__tarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fl__fila:disabled, .fl__tarea:disabled { cursor: default; }
+.fl__fila { min-height: 3.5rem; }
+.fl__fila.is-dim .fl-ficha { filter: saturate(0.4); }
+.fl__fila.is-dim .fl__fila-t { color: var(--muted); }
+.fl__fila-t { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.fl__fila-titulo { font-size: 1.125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl__fila-sub { font-size: 0.875rem; color: var(--muted); }
+.fl__fila.is-hot .fl__fila-sub { color: var(--accent); font-weight: 700; }
+
+/* Pendientes */
+.fl__tarea { min-height: 3.5rem; font: 400 1.125rem/1.2 var(--font-ui); }
+.fl__caja { flex: none; width: 1.875rem; height: 1.875rem; box-sizing: border-box; border-radius: 0.4375rem; border: 2px solid var(--muted); }
+.fl__tarea-t { flex: 1; min-width: 0; }
+.fl__tarde { flex: none; font: 600 0.875rem/1 var(--font-ui); color: var(--led-high); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl__fila, .fl__tarea { transition: none; }
+  .fl__seg i { transition: none; }
+}

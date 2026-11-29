@@ -1,0 +1,215 @@
+/*
+ * Tema "periodico" (El Diario): cada página del hub se lee como una sección de periódico.
+ * Dos composiciones (ver layout en index.js) y tres paletas con la misma estructura:
+ *   periodico         = papel prensa (portada), tinta casi negra y rojo de cabecera
+ *   periodico-sepia   = papel amarillento de clasificados
+ *   periodico-noche   = edición nocturna, fondo carbón
+ * Lo común (tipografía y forma) va en el primer bloque; cada paleta solo define color.
+ * Fuentes: Newsreader (texto), Barlow Condensed (cifras y filas), Gloock (sellos). Ver src/fonts.js.
+ */
+
+/* --- Común a las tres paletas --- */
+[data-theme^="periodico"] {
+  /* Tipografía */
+  --font-ui: "Newsreader", "Noto Serif JP", serif;
+  --font-jp: "Noto Serif JP", serif;
+  --font-led: "Barlow Condensed", "Noto Sans JP", sans-serif;
+  --font-stamp: "Gloock", "Noto Serif JP", serif;
+  --font-mincho: "Noto Serif JP", serif;
+  --font-masthead: "UnifrakturMaguntia", "Gloock", serif;
+  --led-weight: 600;
+
+  /* Forma: esquinas rectas, filete fino, cifras rectas */
+  --radius: 0;
+  --radius-sm: 0;
+  --border-w: 1px;
+  --seg-skew: 0deg;
+  --seg-stretch: 0.8;
+  --seg-filter: none;
+
+  /* Sin brillos ni líneas de barrido: es papel, no pantalla */
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --led-glow: transparent;
+  --scanline: transparent;
+  --board-scanline: transparent;
+  --alarm-glow: transparent;
+}
+
+/* Controles nativos (teclado, fecha, hora) en claro. Más específico que `:root` de base.css. */
+:root[data-theme="periodico"],
+:root[data-theme="periodico-estandar"],
+:root[data-theme="periodico-sepia"],
+:root[data-theme="periodico-estandar-sepia"] { color-scheme: light; }
+
+/* ===================== Papel prensa ===================== */
+[data-theme="periodico"],
+[data-theme="periodico-estandar"] {
+  --bg: #ecebe6;
+  --panel: #f5f4ef;
+  --edge: #b9b6ad;
+  --text: #17181c;
+  --muted: #55524c;
+
+  --seg-on: #17181c;
+  --seg-off: rgba(23, 24, 28, 0.09);
+  --split-a: #b3202a;
+  --split-b: #17181c;
+
+  --accent: #b3202a;
+  --accent-solid: #b3202a;
+  --on-accent: #ffffff;
+  --kanji: #b3202a;
+  --ok: #1f6b3a;
+
+  --led-text: #17181c;
+  --led-row-bg: #e3e2db;
+  --led-dim: #55524c;
+  --led-dim-bg: #dedcd4;
+  --led-hot-fg: #ecebe6;
+  --led-hot-bg: #17181c;
+  --led-high: #b3202a;
+  --board-bg: #f5f4ef;
+  --board-edge: #17181c;
+
+  --hazard-a: #b3202a;
+  --hazard-b: #ecebe6;
+  --screw: #b9b6ad;
+  --screw-edge: #8f8c82;
+  --bar-empty: #d3d1c8;
+  --shadow: rgba(23, 24, 28, 0.15);
+
+  --alarm-core: #b3202a;
+  --alarm-off: rgba(179, 32, 42, 0.1);
+  --alarm-title: #17181c;
+  --alarm-frame-a: #b3202a;
+  --alarm-frame-b: #ecebe6;
+  --level-off-bg: #dedcd4;
+  --level-off-text: #4a4740;
+  --level-idle-border: #b9b6ad;
+  --btn-secondary: #17181c;
+  --stamp-bg: #b3202a;
+  --stamp-fg: #ffffff;
+
+  /* Rutinas y Finanzas: normal, última hora, urgente, extra */
+  --nivel-0: #1f6b3a;
+  --nivel-1: #7d6200;
+  --nivel-2: #a4520f;
+  --nivel-3: #b3202a;
+
+  --portada-filtro: grayscale(1) contrast(1.1);
+}
+
+/* ===================== Sepia (clasificados) ===================== */
+[data-theme="periodico-sepia"],
+[data-theme="periodico-estandar-sepia"] {
+  --bg: #f1e9bf;
+  --panel: #f7f1d2;
+  --edge: #bdb27a;
+  --text: #2a2312;
+  --muted: #5e5333;
+
+  --seg-on: #2a2312;
+  --seg-off: rgba(42, 35, 18, 0.1);
+  --split-a: #b3202a;
+  --split-b: #2a2312;
+
+  --accent: #b3202a;
+  --accent-solid: #b3202a;
+  --on-accent: #ffffff;
+  --kanji: #b3202a;
+  --ok: #4d6b2f;
+
+  --led-text: #2a2312;
+  --led-row-bg: #ebe2a8;
+  --led-dim: #5e5333;
+  --led-dim-bg: #e3d98f;
+  --led-hot-fg: #f1e9bf;
+  --led-hot-bg: #2a2312;
+  --led-high: #b3202a;
+  --board-bg: #f7f1d2;
+  --board-edge: #2a2312;
+
+  --hazard-a: #b3202a;
+  --hazard-b: #f1e9bf;
+  --screw: #bdb27a;
+  --screw-edge: #968c58;
+  --bar-empty: #ddd29a;
+  --shadow: rgba(42, 35, 18, 0.16);
+
+  --alarm-core: #b3202a;
+  --alarm-off: rgba(179, 32, 42, 0.1);
+  --alarm-title: #2a2312;
+  --alarm-frame-a: #b3202a;
+  --alarm-frame-b: #f1e9bf;
+  --level-off-bg: #e3d98f;
+  --level-off-text: #4a3f22;
+  --level-idle-border: #bdb27a;
+  --btn-secondary: #2a2312;
+  --stamp-bg: #b3202a;
+  --stamp-fg: #ffffff;
+
+  --nivel-0: #4d6b2f;
+  --nivel-1: #7d6200;
+  --nivel-2: #a4520f;
+  --nivel-3: #b3202a;
+
+  --portada-filtro: sepia(1) contrast(1.05);
+}
+
+/* ===================== Noche ===================== */
+[data-theme="periodico-noche"],
+[data-theme="periodico-estandar-noche"] {
+  --bg: #15161a;
+  --panel: #1e1f25;
+  --edge: #43444b;
+  --text: #ebe8df;
+  --muted: #a8a496;
+
+  --seg-on: #ebe8df;
+  --seg-off: rgba(235, 232, 223, 0.1);
+  --split-a: #ff7a70;
+  --split-b: #ebe8df;
+
+  --accent: #ff7a70;
+  --accent-solid: #ff7a70;
+  --on-accent: #15161a;
+  --kanji: #ff7a70;
+  --ok: #7bd389;
+
+  --led-text: #ebe8df;
+  --led-row-bg: #1c1d23;
+  --led-dim: #a8a496;
+  --led-dim-bg: #26272e;
+  --led-hot-fg: #15161a;
+  --led-hot-bg: #ebe8df;
+  --led-high: #ff8a80;
+  --board-bg: #1e1f25;
+  --board-edge: #ebe8df;
+
+  --hazard-a: #ff7a70;
+  --hazard-b: #15161a;
+  --screw: #30303a;
+  --screw-edge: #43444b;
+  --bar-empty: #2f3037;
+  --shadow: rgba(0, 0, 0, 0.45);
+
+  --alarm-core: #ff7a70;
+  --alarm-off: rgba(255, 122, 112, 0.12);
+  --alarm-title: #ebe8df;
+  --alarm-frame-a: #ff7a70;
+  --alarm-frame-b: #15161a;
+  --level-off-bg: #26272e;
+  --level-off-text: #c9c5b6;
+  --level-idle-border: #43444b;
+  --btn-secondary: #ebe8df;
+  --stamp-bg: #ff7a70;
+  --stamp-fg: #15161a;
+
+  --nivel-0: #7bd389;
+  --nivel-1: #e6c35a;
+  --nivel-2: #ff9f5e;
+  --nivel-3: #ff7a70;
+
+  --portada-filtro: grayscale(1) brightness(0.9) contrast(1.1);
+}

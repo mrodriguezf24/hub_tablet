@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hoy con reloj flip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,border-color 160ms ease}
+button:active{transform:scale(.97)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.root *::selection{background:var(--accent);color:#fff}
+.fc{position:relative;display:inline-block;width:.64em;height:.92em;perspective:3.6em;flex:none}
+.fc .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden}
+.fc .top{top:0;border-radius:.07em .07em 0 0;background:var(--card);box-shadow:inset 0 .012em 0 rgba(255,255,255,.08)}
+.fc .bot{top:50%;border-radius:0 0 .07em .07em;background:var(--card2);box-shadow:inset 0 -.012em 0 rgba(0,0,0,.35)}
+.fc .n{position:absolute;left:0;right:0;height:.92em;line-height:.92em;text-align:center;font-family:'Big Shoulders Display','Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:1em;color:var(--num);font-variant-numeric:tabular-nums}
+.fc .top .n{top:0}
+.fc .bot .n{top:-.46em}
+.fc .ft{z-index:3;transform-origin:50% 100%;animation-duration:.3s;animation-timing-function:cubic-bezier(.55,0,1,.45);animation-fill-mode:both}
+.fc .fb{z-index:3;transform-origin:50% 0;animation-duration:.3s;animation-delay:.3s;animation-timing-function:cubic-bezier(0,.55,.45,1);animation-fill-mode:both}
+.fc .hinge{position:absolute;left:0;right:0;top:50%;height:.014em;min-height:2px;margin-top:-.007em;background:var(--hinge);z-index:5}
+.fc::before,.fc::after{content:"";position:absolute;top:50%;width:.022em;height:.07em;margin-top:-.035em;background:var(--hinge);z-index:6;border-radius:.01em}
+.fc::before{left:-.012em}.fc::after{right:-.012em}
+@keyframes ftA{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes ftB{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes fbA{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+@keyframes fbB{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.sc{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--card) 50%,var(--card2) 50%);color:var(--num);font-family:'Big Shoulders Display','Barlow Condensed',Impact,sans-serif;font-weight:800;border-radius:7px;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.sc::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--hinge)}
+.sc>span{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.fc .ft{display:none}.fc .fb{animation:none!important}button{transition:none}}
+</style>
+</helmet>
+<div class="root" style="{{vars}}width:1280px;height:800px;position:relative;overflow:hidden;box-sizing:border-box;padding:32px 48px;display:flex;flex-direction:column;gap:20px;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif">
+
+<section aria-label="Reloj" style="flex:none;height:340px;box-sizing:border-box;border-radius:28px;background:var(--housing);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 22px 40px -28px rgba(0,0,0,.55);display:grid;grid-template-columns:1fr 280px;padding:28px 36px">
+<div role="img" aria-label="{{clockLabel}}" style="display:flex;align-items:center;justify-content:center;gap:14px;padding-right:28px">
+<div style="display:flex;gap:10px">
+<sc-for list="{{hh}}" as="d" hint-placeholder-count="2"><span class="fc" style="{{d.fs}}"><span class="h top"><span class="n">{{d.c}}</span></span><span class="h bot"><span class="n">{{d.p}}</span></span><span class="h top ft" style="animation-name:{{d.ft}}"><span class="n">{{d.p}}</span></span><span class="h bot fb" style="animation-name:{{d.fb}}"><span class="n">{{d.c}}</span></span><i class="hinge"></i></span></sc-for>
+</div>
+<div aria-hidden="true" style="display:flex;flex-direction:column;gap:46px;padding:0 4px"><span style="width:20px;height:20px;border-radius:4px;background:var(--text)"></span><span style="width:20px;height:20px;border-radius:4px;background:var(--text)"></span></div>
+<div style="display:flex;gap:10px">
+<sc-for list="{{mm}}" as="d" hint-placeholder-count="2"><span class="fc" style="{{d.fs}}"><span class="h top"><span class="n">{{d.c}}</span></span><span class="h bot"><span class="n">{{d.p}}</span></span><span class="h top ft" style="animation-name:{{d.ft}}"><span class="n">{{d.p}}</span></span><span class="h bot fb" style="animation-name:{{d.fb}}"><span class="n">{{d.c}}</span></span><i class="hinge"></i></span></sc-for>
+</div>
+</div>
+<div style="border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;gap:8px" role="img" aria-label="Domingo 29 de noviembre">
+<div class="sc" aria-hidden="true" style="width:92px;height:64px;font-size:36px"><span>DOM</span></div>
+<div class="sc" aria-hidden="true" style="width:62px;height:64px;font-size:36px"><span>29</span></div>
+<div class="sc" aria-hidden="true" style="width:92px;height:64px;font-size:36px"><span>NOV</span></div>
+</div>
+<div style="display:flex;align-items:center;gap:14px">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 36h20a8 8 0 0 0 .8-15.96A11 11 0 0 0 13.4 22.6 6.7 6.7 0 0 0 14 36z"/></svg>
+<div style="line-height:1.15"><div style="font-size:34px;font-weight:700">18 °C</div><div style="font-size:16px;color:var(--muted)">Nublado en Barcelona</div></div>
+</div>
+<div><div aria-hidden="true" style="height:6px;border-radius:3px;background:var(--off);overflow:hidden"><div style="height:100%;width:{{secPct}}%;background:var(--accent);transition:width 1s linear"></div></div><div style="margin-top:6px;font-size:14px;color:var(--muted)">Segundos de este minuto</div></div>
+</div>
+</section>
+
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:440px 380px 1fr;column-gap:24px">
+
+<section aria-label="Próximo evento" style="box-sizing:border-box;border-radius:20px;background:var(--housing);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;{{levelVars}}">
+<h2 style="margin:0;font-size:26px;line-height:1.1;font-weight:700;color:var(--text)">Clase de inglés</h2>
+<p style="margin:2px 0 0;font-size:16px;color:var(--muted)">Hoy a las 19:30. {{levelMsg}}</p>
+<div role="img" aria-label="{{cdLabel}}" style="margin-top:14px;display:flex;align-items:flex-end;gap:8px;color:var(--text)">
+<div style="display:flex;gap:6px"><sc-for list="{{ch}}" as="d" hint-placeholder-count="2"><span class="fc" style="{{d.fs}}"><span class="h top"><span class="n">{{d.c}}</span></span><span class="h bot"><span class="n">{{d.p}}</span></span><span class="h top ft" style="animation-name:{{d.ft}}"><span class="n">{{d.p}}</span></span><span class="h bot fb" style="animation-name:{{d.fb}}"><span class="n">{{d.c}}</span></span><i class="hinge"></i></span></sc-for></div>
+<span aria-hidden="true" style="font-size:18px;font-weight:600;padding-bottom:6px;color:var(--muted)">h</span>
+<div style="display:flex;gap:6px;margin-left:6px"><sc-for list="{{cm}}" as="d" hint-placeholder-count="2"><span class="fc" style="{{d.fs}}"><span class="h top"><span class="n">{{d.c}}</span></span><span class="h bot"><span class="n">{{d.p}}</span></span><span class="h top ft" style="animation-name:{{d.ft}}"><span class="n">{{d.p}}</span></span><span class="h bot fb" style="animation-name:{{d.fb}}"><span class="n">{{d.c}}</span></span><i class="hinge"></i></span></sc-for></div>
+<span aria-hidden="true" style="font-size:18px;font-weight:600;padding-bottom:6px;color:var(--muted)">min</span>
+</div>
+<div role="group" aria-label="Nivel de la cuenta atrás" style="margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+<sc-for list="{{lamps}}" as="l" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{l.on}}" onClick="{{l.pick}}" style="min-height:74px;padding:8px 4px;border-radius:12px;background:var(--chip);color:var(--text);font-size:16px;font-weight:700;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;{{l.box}}"><span aria-hidden="true" style="width:22px;height:22px;box-sizing:border-box;border-radius:50%;{{l.dot}}"></span>{{l.name}}<span style="font-size:13px;font-weight:500;color:var(--muted)">{{l.when}}</span></button>
+</sc-for>
+</div>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.3;color:var(--muted)">El nivel cambia solo según el tiempo que falta. Aquí puedes tocarlos para probarlos.</p>
+</section>
+
+<section aria-label="Agenda de hoy" style="box-sizing:border-box;border-radius:20px;background:var(--housing);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column">
+<h2 style="margin:0 0 8px;font-size:26px;line-height:1.1;font-weight:700">Agenda de hoy</h2>
+<sc-for list="{{agenda}}" as="a" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:14px;min-height:54px;border-top:1px solid var(--line);{{a.row}}">
+<div class="sc" aria-hidden="true" style="width:78px;height:38px;font-size:26px;flex:none;{{a.chip}}"><span>{{a.h}}</span></div>
+<div style="min-width:0;line-height:1.2"><div style="font-size:18px;font-weight:{{a.w}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{a.t}}</div><div style="font-size:14px;color:var(--muted)">{{a.s}}</div></div>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Pendientes" style="box-sizing:border-box;border-radius:20px;background:var(--housing);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column">
+<h2 style="margin:0;font-size:26px;line-height:1.1;font-weight:700">Pendientes</h2>
+<p style="margin:2px 0 8px;font-size:16px;color:var(--muted)">{{todoCount}}</p>
+<sc-for list="{{todos}}" as="t" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{t.on}}" onClick="{{t.tap}}" style="box-sizing:border-box;width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);text-align:left;font-size:18px;line-height:1.2"><span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;{{t.box}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--num)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{t.mark}}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="{{t.text}}">{{t.label}}</span></button>
+</sc-for>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paleta":{"editor":"enum","default":"marca","options":["marca","piedra","grafito","ambar"]},"ritmo":{"editor":"enum","default":"demo","options":["demo","real"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  pal() {
+    const P = {
+      marca: { bg: '#23120B', housing: '#F1F1F1', line: '#CFCBC8', text: '#23120B', muted: '#5B473D', card: '#21209C', card2: '#1B1A85', num: '#FDB827', hinge: '#0E0D45', accent: '#21209C', n0: '#F1F1F1', n1: '#FDB827', n2: '#FDB827', n3: '#23120B', off: '#DAD6D2', chip: '#E4E1DE', lv: [ { f: '#21209C', f2: '#1B1A85', n: '#F1F1F1' }, { f: '#21209C', f2: '#1B1A85', n: '#FDB827' }, { f: '#23120B', f2: '#170B06', n: '#FDB827' }, { f: '#FDB827', f2: '#E9A21A', n: '#23120B' } ] },
+      piedra: { bg: '#d4d7d1', housing: '#e6e8e3', line: '#aeb2aa', text: '#1b1d1b', muted: '#565a54', card: '#25262a', card2: '#1b1c1f', num: '#f4efe3', hinge: '#0a0a0b', accent: '#d8382a', n0: '#7fd18a', n1: '#f2c94c', n2: '#ff9a4d', n3: '#ff6a5c', off: '#c3c7bf', chip: '#dfe1db' },
+      grafito: { bg: '#121214', housing: '#1b1b1f', line: '#38383f', text: '#ece7da', muted: '#a7a295', card: '#2c2c32', card2: '#222227', num: '#f4efe3', hinge: '#070708', accent: '#ff6a5c', n0: '#7fd18a', n1: '#f2c94c', n2: '#ff9a4d', n3: '#ff6a5c', off: '#34343b', chip: '#26262b' },
+      ambar: { bg: '#1a130b', housing: '#251b10', line: '#4d3b22', text: '#f3e3c3', muted: '#c2ad88', card: '#33250f', card2: '#271c0b', num: '#ffb43a', hinge: '#0a0703', accent: '#ff8a3a', n0: '#9fd36a', n1: '#ffd24a', n2: '#ffa03a', n3: '#ff6a4a', off: '#3c2d18', chip: '#2e2212' }
+    };
+    const key = (this.props && this.props.paleta) || 'marca';
+    return P[key] || P.marca;
+  }
+  paletteVars() {
+    const pal = this.pal();
+    return Object.keys(pal).filter((k) => k !== 'lv').map((k) => '--' + k + ':' + pal[k]).join(';') + ';--num:' + pal.num + ';';
+  }
+  levels() {
+    const pal = this.pal();
+    return pal.lv || [0, 1, 2, 3].map((i) => ({ f: pal.card, f2: pal.card2, n: pal['n' + i] }));
+  }
+  pad(n) { return (n < 10 ? '0' : '') + n; }
+  chars(m) { return (this.pad(Math.floor(m / 60) % 24) + this.pad(m % 60)).split(''); }
+  fresh(m) { return this.chars(m).map((c) => ({ c: c, p: c, n: 0 })); }
+  next(prev, chars) {
+    return chars.map((ch, i) => (prev[i] && prev[i].c === ch) ? prev[i] : { c: ch, p: prev[i] ? prev[i].c : ch, n: (prev[i] ? prev[i].n : 0) + 1 });
+  }
+  card(d, fs) {
+    const odd = d.n % 2 === 1;
+    return { c: d.c, p: d.p, fs: 'font-size:' + fs + 'px', ft: d.n === 0 ? 'none' : (odd ? 'ftA' : 'ftB'), fb: d.n === 0 ? 'none' : (odd ? 'fbA' : 'fbB') };
+  }
+  isReal() { return (this.props && this.props.ritmo) === 'real' && !(this.state && this.state.demoOn); }
+  nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  startMin() { return this.isReal() ? this.nowMin() : 14 * 60 + 58; }
+  apply(m, s, extra) {
+    const st = this.state || {};
+    const diff = Math.max(0, 1170 - m);
+    const patch = Object.assign({ m: m, s: s, dg: this.next(st.dg || this.fresh(m), this.chars(m)), cd: this.next(st.cd || this.fresh(diff), this.chars(diff)) }, extra || {});
+    this.setState(patch);
+  }
+  tick() {
+    const st = this.state || {};
+    if (this.isReal()) { const d = new Date(); this.apply(d.getHours() * 60 + d.getMinutes(), d.getSeconds(), {}); return; }
+    const k = (st.k || 0) + 1;
+    const base = st.base != null ? st.base : 14 * 60 + 58;
+    this.apply(base + Math.floor(k / 3), (k % 3) * 20, { k: k });
+  }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const st = this.state || {};
+    const m = st.m != null ? st.m : this.startMin();
+    const s = st.s != null ? st.s : 0;
+    const dg = st.dg || this.fresh(m);
+    const diff = Math.max(0, 1170 - m);
+    const cd = st.cd || this.fresh(diff);
+    const lvl = diff > 180 ? 0 : (diff > 60 ? 1 : (diff > 15 ? 2 : 3));
+    const names = ['Reposo', 'Aviso', 'Urgente', 'Crítico'];
+    const msgs = ['Falta mucho, sigue con lo tuyo.', 'Ya toca ir preparándolo todo.', 'Queda menos de una hora.', 'Está a punto de empezar.'];
+    const jump = [14 * 60 + 58, 17 * 60, 18 * 60 + 45, 19 * 60 + 20];
+    const hhmm = this.chars(m);
+    const dh = this.chars(diff);
+    const L = this.levels();
+    const whens = ['más de 3 h', '1 a 3 h', '15 min a 1 h', 'menos de 15 min'];
+    const lamps = names.map((n, i) => ({
+      name: n,
+      when: whens[i],
+      on: i === lvl ? 'true' : 'false',
+      dot: 'background:' + L[i].f + ';border:4px solid ' + L[i].n,
+      box: i === lvl ? 'border:2px solid var(--text)' : 'border:2px solid transparent',
+      pick: () => this.apply(jump[i], 0, { base: jump[i], k: 0, demoOn: true })
+    }));
+    const ag = [
+      { min: 9 * 60 + 30, h: '09:30', t: 'Repaso de SQL', s: 'Ventanas y agregaciones' },
+      { min: 12 * 60 + 30, h: '12:30', t: 'Comida con una amiga', s: 'Gràcia' },
+      { min: 15 * 60 + 30, h: '15:30', t: 'Tutoría del TFM', s: 'Capítulo 3' },
+      { min: 17 * 60, h: '17:00', t: 'Gimnasio', s: 'Rutina de piernas' },
+      { min: 19 * 60 + 30, h: '19:30', t: 'Clase de inglés', s: 'Vocabulario de entrevistas' }
+    ];
+    let nextFound = false;
+    const agenda = ag.map((e) => {
+      const past = m >= e.min;
+      const isNext = !past && !nextFound;
+      if (isNext) nextFound = true;
+      return {
+        h: e.h, t: e.t, s: past ? 'Ya pasó' : e.s, w: isNext ? '700' : '500',
+        row: past ? 'opacity:.7' : '',
+        chip: isNext ? 'outline:3px solid var(--accent);outline-offset:2px' : (past ? 'filter:saturate(.4)' : '')
+      };
+    });
+    const doneMap = st.done || [false, true, false, false];
+    const labels = ['Entregar el borrador del capítulo 3', 'Renovar el abono de transporte', 'Comprar el regalo del sábado', 'Revisar el presupuesto de diciembre'];
+    const todos = labels.map((l, i) => ({
+      label: l,
+      on: doneMap[i] ? 'true' : 'false',
+      box: doneMap[i] ? 'background:var(--card);' : 'border:2px solid var(--muted);',
+      mark: doneMap[i] ? 'opacity:1' : 'opacity:0',
+      text: doneMap[i] ? 'color:var(--muted);text-decoration:line-through' : '',
+      tap: () => { const c = doneMap.slice(); c[i] = !c[i]; this.setState({ done: c }); }
+    }));
+    const nDone = doneMap.filter((x) => x).length;
+    return {
+      vars: this.paletteVars(),
+      hh: [dg[0], dg[1]].map((d) => this.card(d, 288)),
+      mm: [dg[2], dg[3]].map((d) => this.card(d, 288)),
+      ch: [cd[0], cd[1]].map((d) => this.card(d, 116)),
+      cm: [cd[2], cd[3]].map((d) => this.card(d, 116)),
+      clockLabel: 'Son las ' + hhmm[0] + hhmm[1] + ':' + hhmm[2] + hhmm[3],
+      cdLabel: diff === 0 ? 'La clase ya empezó' : 'Faltan ' + Math.floor(diff / 60) + ' horas y ' + (diff % 60) + ' minutos',
+      secPct: Math.round(s / 60 * 100),
+      levelVars: '--card:' + this.levels()[lvl].f + ';--card2:' + this.levels()[lvl].f2 + ';--num:' + this.levels()[lvl].n + ';',
+      levelMsg: msgs[lvl],
+      lamps: lamps,
+      agenda: agenda,
+      todos: todos,
+      todoCount: nDone + ' de ' + labels.length + ' hechas'
+    };
+  }
+}
+</script>
+</body>
+</html>

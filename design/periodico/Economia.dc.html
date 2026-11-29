@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Economía: finanzas del mes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+button:active{transform:scale(.97)}
+a{color:inherit;text-decoration:none}
+a.pg{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+a.pg:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.root *::selection,.root::selection{background:var(--sel);color:var(--ink)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+</style>
+</helmet>
+<div class="root" style="{{vars}}width:1280px;height:800px;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:'Newsreader',serif">
+
+<div aria-hidden="{{hid}}" style="flex:1;min-height:0;display:flex;flex-direction:column;padding:0 40px;{{contentStyle}}">
+
+<header style="flex:none;height:100px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:8px">
+<h1 style="margin:0;font-weight:800;font-size:76px;line-height:.95;letter-spacing:-1.5px">Economía</h1>
+<div class="num" style="display:flex;gap:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;border:1px solid var(--ink)">
+<div style="padding:6px 16px;border-right:1px solid var(--ink);display:flex;flex-direction:column;line-height:1.1"><span style="font-weight:500;font-size:16px;color:var(--muted)">Dólar en pesos</span><span style="display:flex;align-items:center;gap:6px">17.82<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 9H.5Z" fill="var(--up)"/></svg><span style="color:var(--up)">0.12</span></span></div>
+<div style="padding:6px 16px;border-right:1px solid var(--ink);display:flex;flex-direction:column;line-height:1.1"><span style="font-weight:500;font-size:16px;color:var(--muted)">Euro en pesos</span><span style="display:flex;align-items:center;gap:6px">19.40<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 9L9.5 1H.5Z" fill="var(--down)"/></svg><span style="color:var(--down)">0.05</span></span></div>
+<button type="button" onClick="{{lock}}" style="padding:6px 16px;border:0;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bloquear</button>
+</div>
+</header>
+<div aria-hidden="true" style="flex:none;height:7px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)"></div>
+
+<main style="flex:1;min-height:0;display:grid;grid-template-columns:400px 1px 1fr 1px 270px;column-gap:20px;padding-top:14px">
+
+<section aria-label="Titular" style="display:flex;flex-direction:column;min-width:0">
+<h2 style="margin:0;font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.5px">Noviembre cierra con $100 de margen, pero el ocio se pasa en $480</h2>
+<p style="margin:10px 0 12px;font-size:16px;line-height:1.45;text-align:justify;hyphens:auto">El gasto total fue de $20,900 frente a un presupuesto de $21,000. La comida y el ocio superaron lo previsto; el estudio y el transporte dejaron margen.</p>
+<h3 style="margin:0 0 6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px">Gasto frente al presupuesto</h3>
+<div class="num" style="display:flex;flex-direction:column;gap:7px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:500">
+<div style="display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:8px"><span>Comida</span><div style="position:relative;height:14px;background:var(--track)"><div style="width:83%;height:100%;background:var(--down)"></div><div style="position:absolute;left:76.9%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)"></div></div><span style="text-align:right">108 %</span></div>
+<div style="display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:8px"><span>Transporte</span><div style="position:relative;height:14px;background:var(--track)"><div style="width:60.8%;height:100%;background:var(--ok)"></div><div style="position:absolute;left:76.9%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)"></div></div><span style="text-align:right">79 %</span></div>
+<div style="display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:8px"><span>Vivienda</span><div style="position:relative;height:14px;background:var(--track)"><div style="width:76.9%;height:100%;background:var(--ok)"></div><div style="position:absolute;left:76.9%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)"></div></div><span style="text-align:right">100 %</span></div>
+<div style="display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:8px"><span>Ocio</span><div style="position:relative;height:14px;background:var(--track)"><div style="width:100%;height:100%;background:var(--down)"></div><div style="position:absolute;left:76.9%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)"></div></div><span style="text-align:right">132 %</span></div>
+<div style="display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:8px"><span>Estudio</span><div style="position:relative;height:14px;background:var(--track)"><div style="width:40.8%;height:100%;background:var(--ok)"></div><div style="position:absolute;left:76.9%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)"></div></div><span style="text-align:right">53 %</span></div>
+<div style="display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:8px"><span>Ahorro</span><div style="position:relative;height:14px;background:var(--track)"><div style="width:76.9%;height:100%;background:var(--ok)"></div><div style="position:absolute;left:76.9%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)"></div></div><span style="text-align:right">100 %</span></div>
+</div>
+<p style="margin:10px 0 0;font-family:'Barlow Condensed',sans-serif;font-size:15px;color:var(--muted)">La línea negra marca el 100 % del presupuesto.</p>
+</section>
+
+<div aria-hidden="true" style="background:var(--ink)"></div>
+
+<section aria-label="Balance del mes" style="min-width:0;display:flex;flex-direction:column">
+<h2 style="margin:0;padding-bottom:4px;border-bottom:2px solid var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px">Balance de noviembre</h2>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:36px;border-bottom:1px solid var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-align:right"><span style="text-align:left">Categoría</span><span>Previsto</span><span>Gastado</span><span>Diferencia</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:42px;border-bottom:1px solid var(--rule2);font-size:18px;text-align:right"><span style="text-align:left;font-weight:600">Comida</span><span>4,500</span><span>4,860</span><span style="color:var(--down);display:flex;align-items:center;justify-content:flex-end;gap:6px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 9L9.5 1H.5Z" fill="var(--down)"/></svg>−360</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:42px;border-bottom:1px solid var(--rule2);font-size:18px;text-align:right"><span style="text-align:left;font-weight:600">Transporte</span><span>1,800</span><span>1,420</span><span style="color:var(--up);display:flex;align-items:center;justify-content:flex-end;gap:6px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 9H.5Z" fill="var(--up)"/></svg>+380</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:42px;border-bottom:1px solid var(--rule2);font-size:18px;text-align:right"><span style="text-align:left;font-weight:600">Vivienda</span><span>9,000</span><span>9,000</span><span>0</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:42px;border-bottom:1px solid var(--rule2);font-size:18px;text-align:right"><span style="text-align:left;font-weight:600">Ocio</span><span>1,500</span><span>1,980</span><span style="color:var(--down);display:flex;align-items:center;justify-content:flex-end;gap:6px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 9L9.5 1H.5Z" fill="var(--down)"/></svg>−480</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:42px;border-bottom:1px solid var(--rule2);font-size:18px;text-align:right"><span style="text-align:left;font-weight:600">Estudio</span><span>1,200</span><span>640</span><span style="color:var(--up);display:flex;align-items:center;justify-content:flex-end;gap:6px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 9H.5Z" fill="var(--up)"/></svg>+560</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:42px;border-bottom:1px solid var(--ink);font-size:18px;text-align:right"><span style="text-align:left;font-weight:600">Ahorro</span><span>3,000</span><span>3,000</span><span>0</span></div>
+<div class="num" style="display:grid;grid-template-columns:1fr 84px 84px 104px;align-items:center;height:46px;border-bottom:3px double var(--ink);font-size:19px;font-weight:800;text-align:right"><span style="text-align:left">Total en pesos</span><span>21,000</span><span>20,900</span><span style="color:var(--up);display:flex;align-items:center;justify-content:flex-end;gap:6px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1L9.5 9H.5Z" fill="var(--up)"/></svg>+100</span></div>
+<p style="margin:12px 0 0;font-style:italic;font-size:16px;line-height:1.4;color:var(--muted)">Cifras en pesos mexicanos. Tus datos se guardan solo en tu equipo y no se envían a nadie.</p>
+</section>
+
+<div aria-hidden="true" style="background:var(--ink)"></div>
+
+<aside aria-label="Metas y movimientos" style="min-width:0;display:flex;flex-direction:column;gap:14px">
+<div>
+<h2 style="margin:0;padding-bottom:4px;border-bottom:2px solid var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px">Metas de ahorro</h2>
+<div class="num" style="margin-top:8px;font-size:17px;line-height:1.3"><b>Viaje a México</b><div style="display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:16px"><span>$9,300 de $15,000</span><span>62 %</span></div><div style="height:10px;background:var(--track);margin-top:3px"><div style="width:62%;height:100%;background:var(--ok)"></div></div></div>
+<div class="num" style="margin-top:12px;font-size:17px;line-height:1.3"><b>Fondo de emergencia</b><div style="display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:16px"><span>$24,000 de $60,000</span><span>40 %</span></div><div style="height:10px;background:var(--track);margin-top:3px"><div style="width:40%;height:100%;background:var(--ok)"></div></div></div>
+</div>
+<div>
+<h2 style="margin:0;padding-bottom:4px;border-bottom:2px solid var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px">Últimos movimientos</h2>
+<div class="num" style="display:flex;justify-content:space-between;align-items:baseline;min-height:40px;border-bottom:1px solid var(--rule2);font-size:17px"><span>Supermercado</span><span>−480</span></div>
+<div class="num" style="display:flex;justify-content:space-between;align-items:baseline;min-height:40px;border-bottom:1px solid var(--rule2);font-size:17px"><span>Cine</span><span>−210</span></div>
+<div class="num" style="display:flex;justify-content:space-between;align-items:baseline;min-height:40px;border-bottom:1px solid var(--rule2);font-size:17px"><span>Transporte</span><span>−55</span></div>
+<div class="num" style="display:flex;justify-content:space-between;align-items:baseline;min-height:40px;border-bottom:1px solid var(--rule2);font-size:17px"><span>Café</span><span>−38</span></div>
+</div>
+</aside>
+</main>
+
+<footer style="flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:17px;color:var(--muted)">
+<a class="pg" href="Cartas.dc.html" style="display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Página 3: Cartas</a>
+<span>El Diario: Economía. <b style="color:var(--ink)">Página 4</b>. Datos de ejemplo</span>
+<a class="pg" href="Clasificados.dc.html" style="display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:600">Página 5: Clasificados<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</footer>
+</div>
+
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Contenido protegido" style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:var(--veil)">
+<div style="width:380px;box-sizing:border-box;padding:22px 28px 26px;background:var(--paper);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;display:flex;flex-direction:column;align-items:center;gap:10px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+<h2 style="margin:0;font-weight:800;font-size:30px;line-height:1.05;text-align:center">Contenido protegido</h2>
+<p style="margin:0;font-size:17px;text-align:center">Introduce tu PIN para seguir leyendo.</p>
+<div aria-hidden="true" style="display:flex;gap:14px;margin:4px 0 6px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);{{d.fill}}"></span></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,64px);gap:8px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+<button type="button" onClick="{{k.act}}" style="height:56px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:'Newsreader',serif;font-size:{{k.size}}px;font-weight:700;{{k.vis}}">{{k.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paleta":{"editor":"enum","default":"papel","options":["sepia","papel","noche"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  paletteVars() {
+    const P = {
+      sepia: { paper: '#f1e9bf', ink: '#2a2312', muted: '#5e5333', rule2: '#bdb27a', tint: '#e3d98f', tint2: '#d9c985', today: '#ebe2a8', accent: '#b3202a', 'on-accent': '#ffffff', up: '#2c6a2f', down: '#b3202a', ok: '#4d6b2f', track: '#ddd29a', field: '#f7f1d2', veil: 'rgba(241,233,191,.78)', sel: '#e3b9a8' },
+      papel: { paper: '#ecebe6', ink: '#17181c', muted: '#55524c', rule2: '#b9b6ad', tint: '#dedcd4', tint2: '#cdd3d6', today: '#e3e2db', accent: '#b3202a', 'on-accent': '#ffffff', up: '#1f6b3a', down: '#b3202a', ok: '#2f7a4a', track: '#d3d1c8', field: '#f5f4ef', veil: 'rgba(236,235,230,.78)', sel: '#f0c9c4' },
+      noche: { paper: '#15161a', ink: '#ebe8df', muted: '#a8a496', rule2: '#43444b', tint: '#26272e', tint2: '#30303a', today: '#1c1d23', accent: '#ff7a70', 'on-accent': '#15161a', up: '#7bd389', down: '#ff8a80', ok: '#5fb374', track: '#2f3037', field: '#1e1f25', veil: 'rgba(21,22,26,.8)', sel: '#5a3a38' }
+    };
+    const key = (this.props && this.props.paleta) || 'papel';
+    const pal = P[key] || P.papel;
+    return Object.keys(pal).map((k) => '--' + k + ':' + pal[k]).join(';') + ';';
+  }
+  renderVals() {
+    const st = this.state || {};
+    const locked = !!st.locked;
+    const pin = st.pin || '';
+    const press = (d) => () => {
+      const next = pin + d;
+      if (next.length >= 4) this.setState({ pin: '', locked: false });
+      else this.setState({ pin: next });
+    };
+    const keys = ['1','2','3','4','5','6','7','8','9'].map((d) => ({ label: d, size: 24, vis: '', act: press(d) }));
+    keys.push({ label: 'Borrar', size: 16, vis: '', act: () => this.setState({ pin: pin.slice(0, -1) }) });
+    keys.push({ label: '0', size: 24, vis: '', act: press('0') });
+    keys.push({ label: '', size: 16, vis: 'visibility:hidden', act: () => {} });
+    return {
+      vars: this.paletteVars(),
+      locked,
+      hid: locked ? 'true' : 'false',
+      contentStyle: locked ? 'filter:blur(7px);pointer-events:none;user-select:none' : '',
+      lock: () => this.setState({ locked: true, pin: '' }),
+      keys,
+      dots: [0, 1, 2, 3].map((i) => ({ fill: i < pin.length ? 'background:var(--ink)' : 'background:transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

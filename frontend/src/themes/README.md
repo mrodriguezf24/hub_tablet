@@ -72,7 +72,8 @@ Notas:
 
 ## Opcional: composición y ajustes finos
 
-- **`layout`** en `themes/index.js`: `'estandar'` (por defecto) o `'terminal'`. Con `'terminal'` la vista Hoy usa la
+- **`layout`** en `themes/index.js`: `'estandar'` (por defecto), `'terminal'`, `'flip'` o `'periodico'` (`flip` y `periodico` traen su propia Hoy; `flip` también su modo ambiente, y `periodico`, cabecera y pie por página).
+  Con `'terminal'` la vista Hoy usa la
   composición de consola (reloj/cuenta atrás grande, cuatro niveles de urgencia y módulos laterales). Los temas
   `nerv-neon` y `e-ink` la usan; es la única diferencia con los demás, el resto de variables funciona igual.
 - Variables opcionales (si faltan, el comportamiento no cambia):
@@ -88,3 +89,15 @@ Notas:
 | `--portada-filtro` | Filtro de las portadas de la página Música y de la tarjeta "Sonando" del modo ambiente (un tema monocromo las pasa a grises). Sin definirlo no se filtran | `grayscale(1) contrast(1.15)` |
 
 - Las fuentes nuevas (Oswald, Share Tech Mono, Noto Serif JP) se cargan en `src/fonts.js`.
+
+## Temas claros y `color-scheme`
+
+`styles/base.css` fija `:root { color-scheme: dark }` para que los controles nativos salgan oscuros. Un tema claro
+debe sobrescribirlo con un selector más específico (el orden de carga no ayuda, `base.css` se importa después):
+
+```css
+:root[data-theme="<id>"] { color-scheme: light; }
+```
+
+`periodico.css` es un ejemplo: un solo archivo con tres paletas (`periodico`, `periodico-sepia`, `periodico-noche`),
+lo común en un bloque compartido y solo el color en cada paleta. Cada paleta lleva su línea en `index.js`.

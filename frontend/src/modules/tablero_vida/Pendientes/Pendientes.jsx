@@ -60,7 +60,7 @@ export default function Pendientes({ tareas, ahora, error, visibleRows, classNam
     <DeparturesBoard
       className={className}
       title="PENDIENTES"
-      subtitle={`作業 · ${paraHoy} PARA HOY`}
+      subtitle={<><span className="jp">作業 · </span>{`${paraHoy} PARA HOY`}</>}
       columns={COLUMNAS}
       rows={rows}
       visibleRows={visibleRows}

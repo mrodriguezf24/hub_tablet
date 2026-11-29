@@ -1,0 +1,149 @@
+/*
+ * Composición del tema "flip" para las páginas que no son Hoy (Hoy y el modo ambiente tienen su propia vista).
+ * Cada página es una carcasa grande sobre el fondo; lo de dentro son tarjetas más tenues, y las cifras de siete
+ * segmentos pasan a fichas partidas con bisagra, como el reloj. Solo variables del tema (ver flip.css).
+ */
+
+/* --- Lo que es de otro mundo (kanji, tornillos, franjas) se retira --- */
+[data-layout="flip"] :is(
+  .jp, .topbar__jp, .reloj__kanji, .reloj__kanji-fecha, .clima__jp, .sem__jp, .fz__pin-jp, .fz__tit-jp,
+  .mu__jp, .mu__kanji, .ru__nivel-jp, .rueda-v__jp, .rueda-v__centro-jp, .rm__kanji, .rm__fase-jp, .hb-kanji,
+  .panel__hazard, .panel__screw
+) { display: none; }
+
+[data-layout="flip"] * { scrollbar-color: var(--edge) transparent; }
+
+/* --- Barra superior: sobre el fondo, así que usa los colores de fondo --- */
+[data-layout="flip"] .topbar { color: var(--flip-on-bg-muted); }
+[data-layout="flip"] .topbar__punto { background: var(--flip-ok-bg); box-shadow: none; }
+[data-layout="flip"] .topbar__punto.is-error { background: var(--flip-accent-bg); }
+[data-layout="flip"] :is(.topbar__flecha, .topbar__accion, .tmenu__btn) { color: var(--flip-on-bg); border-color: var(--flip-on-bg-line); border-radius: var(--radius-sm); }
+[data-layout="flip"] .tmenu__btn { border-color: transparent; }
+[data-layout="flip"] .tmenu__btn:is(:hover, .is-open) { border-color: var(--flip-on-bg-line); }
+[data-layout="flip"] .topbar__accion { font: 600 1rem/1 var(--font-ui); letter-spacing: 0; text-transform: none; }
+[data-layout="flip"] .topbar__selector {
+  min-width: 10rem;
+  color: var(--flip-num);
+  background: var(--flip-card);
+  border-color: var(--flip-hinge);
+  border-radius: var(--radius-sm);
+  font: 700 1.0625rem/1 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* --- Cada página es una carcasa; las tarjetas de dentro son más tenues --- */
+[data-layout="flip"] .vista:not(.vista--hoy) {
+  --panel: var(--flip-chip);
+  --board-bg: var(--flip-chip);
+  --led-row-bg: var(--flip-housing);
+  --bg: var(--flip-housing);
+  box-sizing: border-box;
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--flip-housing);
+  border: var(--border-w) solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--flip-brillo), 0 1.375rem 2.5rem -1.75rem var(--shadow);
+}
+[data-layout="flip"] :is(.panel, .board, .cr__lista, .cr__lector, .hb__lienzo, .hb__panel, .ru__w, .fz__panel, .rd__scroll, .mu__panel) {
+  border: var(--border-w) solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+/* --- Fichas: las cifras de siete segmentos se pintan como tarjetas partidas con bisagra --- */
+[data-layout="flip"] .sd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--sd-h);
+  padding: 0 calc(var(--sd-h) * 0.2);
+  border-radius: calc(var(--sd-h) * 0.12);
+  background: linear-gradient(var(--flip-card) 50%, var(--flip-card2) 50%);
+  color: var(--flip-num);
+  box-shadow: inset 0 1px 0 var(--flip-brillo);
+}
+[data-layout="flip"] .sd__layer { display: none; }
+[data-layout="flip"] .sd::before {
+  content: attr(data-valor);
+  position: relative;
+  z-index: 1;
+  font: 800 calc(var(--sd-h) * 0.8) / 1 var(--font-led);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+[data-layout="flip"] .sd::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--flip-hinge); }
+/* El nivel de una rutina cambia la cara de su ficha, como en la cuenta atrás de Hoy */
+[data-layout="flip"] .nv-0 .sd { --flip-card: var(--nivel-0-cara); --flip-card2: var(--nivel-0-cara2); --flip-num: var(--nivel-0-num); }
+[data-layout="flip"] .nv-1 .sd { --flip-card: var(--nivel-1-cara); --flip-card2: var(--nivel-1-cara2); --flip-num: var(--nivel-1-num); }
+[data-layout="flip"] .nv-2 .sd { --flip-card: var(--nivel-2-cara); --flip-card2: var(--nivel-2-cara2); --flip-num: var(--nivel-2-num); }
+[data-layout="flip"] .nv-3 .sd { --flip-card: var(--nivel-3-cara); --flip-card2: var(--nivel-3-cara2); --flip-num: var(--nivel-3-num); }
+
+/* --- Cartelera (Agenda y Pendientes): filas con filete, la de "ahora" es una ficha azul --- */
+[data-layout="flip"] .board__cuerpo { padding: 0.5rem 0.75rem; }
+[data-layout="flip"] .board__cabecera { height: auto; padding: 0.25rem 0.5rem 0.5rem; margin-bottom: 0.25rem; border-bottom: 0; }
+[data-layout="flip"] .board__titulo { font: 700 1.625rem/1.1 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--text); }
+[data-layout="flip"] .board__subtitulo { font: 400 1rem/1.2 var(--font-ui); letter-spacing: 0; color: var(--muted); }
+[data-layout="flip"] .board__col-cab { font: 500 0.875rem/1 var(--font-ui); letter-spacing: 0; color: var(--muted); }
+[data-layout="flip"] .board__fila { gap: 0; margin-bottom: 0; border-top: var(--border-w) solid var(--edge); }
+[data-layout="flip"] .board__fila--cab { border-top: 0; }
+[data-layout="flip"] .board__celda { background: transparent; height: 3.25rem; font: 500 1.125rem/3.25rem var(--font-ui); letter-spacing: 0; color: var(--text); }
+[data-layout="flip"] .board__celda:first-child { font: 800 1.5rem/3.25rem var(--font-led); font-variant-numeric: tabular-nums; }
+[data-layout="flip"] .board__fila--dim .board__celda { background: transparent; color: var(--led-dim); }
+[data-layout="flip"] .board__fila--vacia .board__celda { background: transparent; }
+[data-layout="flip"] .board__fila--hot { border-radius: var(--radius-sm); border-top-color: transparent; }
+[data-layout="flip"] .board__fila--hot .board__celda { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+[data-layout="flip"] .board__fila--hot .board__celda:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+[data-layout="flip"] .board__fila--hot .board__celda:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+[data-layout="flip"] .board__celda--high { color: var(--led-high); font-weight: 700; }
+[data-layout="flip"] .board__fila--tocable:active .board__celda { filter: none; background: var(--flip-chip); }
+
+/* --- Semana: una carcasa por día; hoy lleva el contorno de acento --- */
+[data-layout="flip"] .sem__titulo { font: 700 1.625rem/1.1 var(--font-ui); letter-spacing: 0; color: var(--text); }
+[data-layout="flip"] .sem__rango { font: 500 1rem/1.2 var(--font-ui); letter-spacing: 0; color: var(--muted); }
+[data-layout="flip"] .sem__dias { gap: 0.5rem; }
+[data-layout="flip"] .sem__dia--hoy { box-shadow: inset 0 0 0 2px var(--accent); }
+[data-layout="flip"] .sem__etiqueta { font: 600 0.9375rem/1 var(--font-ui); letter-spacing: 0; }
+[data-layout="flip"] .sem__ev { background: var(--flip-housing); border-radius: var(--radius-sm); }
+[data-layout="flip"] .sem__ev--dim { background: transparent; }
+[data-layout="flip"] .sem__ev--hot { background: var(--led-hot-bg); }
+[data-layout="flip"] .sem__hora { font: 800 1rem/1.2 var(--font-led); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+
+/* --- Botones y pestañas: el activo es una ficha azul con numeral ámbar (ya lo hacen led-hot-*) --- */
+[data-layout="flip"] :is(.cr__chip, .cr__modo, .rd__seccion, .rd__chip, .rd__interruptor, .hb__rama, .sheet__chip, .fz__sec, .fz__nav, .fz__pri, .ru__btn, .ru__nueva, .ru__plantilla, .mu__boton, .rd__portal, .rd__nueva, .rd__aplicar, .cr__abrir, .cr__volver, .sheet__boton) {
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: var(--radius-sm);
+}
+[data-layout="flip"] :is(.cr__item, .rd__item, .rd__bus, .rd__post) { border-radius: var(--radius-sm); }
+
+/* --- Cartas, Radar, Rutinas, Finanzas, Música, Habilidades: títulos de tarjeta en Barlow --- */
+[data-layout="flip"] :is(.cr__titulo, .mu__titulo, .ru__nombre, .fz__tit, .fz__mes-nombre, .sheet__titulo) { font: 700 1.5rem/1.15 var(--font-ui); letter-spacing: 0; text-transform: none; }
+[data-layout="flip"] .cr__titulo { font-size: 1.875rem; }
+[data-layout="flip"] .mu__titulo { font-size: clamp(2rem, 4.6vw, 3.5rem); }
+[data-layout="flip"] :is(.cr__etiqueta, .ru__resumen, .fz__etq, .mu__cab, .sheet__etiqueta, .mu__artistas) { letter-spacing: 0; text-transform: none; }
+[data-layout="flip"] .hb-centro__pct { font-family: var(--font-led); }
+[data-layout="flip"] :is(.mu__celda, .ru__celdas i, .fz__celdas i) { border-radius: 0.125rem; }
+[data-layout="flip"] .ru__hazard { height: 0.375rem; border-radius: 0.1875rem; background: var(--nv); }
+
+/* --- Pantalla de alarma: va a pantalla completa sobre el fondo, así que usa los colores de fondo --- */
+[data-layout="flip"] .alarm {
+  --text: var(--flip-on-bg);
+  --muted: var(--flip-on-bg-muted);
+  --edge: var(--flip-on-bg-line);
+  --accent: var(--flip-accent-bg);
+  --on-accent: var(--nivel-3-num);
+  --alarm-title: var(--flip-on-bg);
+  --level-off-text: var(--flip-on-bg-muted);
+  --level-off-bg: var(--flip-on-bg-line);
+  --level-idle-border: var(--flip-on-bg-line);
+  --btn-secondary: var(--flip-on-bg);
+}
+[data-layout="flip"] :is(.alarm__jp, .alarm__nivel-jp) { display: none; }
+[data-layout="flip"] :is(.alarm__activa, .alarm__rotulo, .alarm__nivel-txt, .alarm__btn--sec, .alarm__btn--pri) { letter-spacing: 0; text-transform: none; }
+
+/* --- Diálogos --- */
+[data-layout="flip"] .sheet__panel { border: var(--border-w) solid var(--edge); border-radius: 1.75rem; }
+
+@media (prefers-reduced-motion: reduce) { [data-layout="flip"] * { scroll-behavior: auto; } }

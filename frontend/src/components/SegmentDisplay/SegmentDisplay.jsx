@@ -94,6 +94,8 @@ function Capa({ value, ghost, className }) {
  * @param gap    separación entre dígitos como fracción de la altura
  * @param glow   true = halo con el color encendido
  * @param label  texto accesible (aria-label); por defecto, el propio valor
+ *
+ * `data-valor` deja que un tema (flip) pinte la cifra como texto en lugar de siete segmentos.
  */
 function SegmentDisplay({ value, size = '10rem', split = false, on, off, gap = 0.08, glow = false, label, className = '' }) {
   const estilo = { '--sd-h': size, '--sd-gap': gap }
@@ -105,6 +107,7 @@ function SegmentDisplay({ value, size = '10rem', split = false, on, off, gap = 0
       style={estilo}
       role="img"
       aria-label={label ?? String(value)}
+      data-valor={value}
     >
       {split && <Capa value={value} ghost className="sd__layer--a" />}
       {split && <Capa value={value} ghost className="sd__layer--b" />}

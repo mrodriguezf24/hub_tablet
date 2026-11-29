@@ -1,0 +1,48 @@
+/* Tarjetas que giran. Todo se dimensiona con el font-size del contenedor (.fd). Solo variables del tema. */
+.fd { display: inline-flex; align-items: center; }
+
+.fd__c { position: relative; display: inline-block; flex: none; width: 0.64em; height: 0.92em; perspective: 3.6em; }
+.fd__h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+.fd__arriba { top: 0; border-radius: 0.07em 0.07em 0 0; background: var(--flip-card); box-shadow: inset 0 0.012em 0 var(--flip-brillo); }
+.fd__abajo { top: 50%; border-radius: 0 0 0.07em 0.07em; background: var(--flip-card2); box-shadow: inset 0 -0.012em 0 var(--shadow); }
+
+.fd__n {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.92em;
+  line-height: 0.92em;
+  text-align: center;
+  font: 800 1em/0.92em var(--font-led);
+  color: var(--flip-num);
+  font-variant-numeric: tabular-nums;
+}
+.fd__arriba .fd__n { top: 0; }
+.fd__abajo .fd__n { top: -0.46em; }
+
+/* Hojas que caen y suben: 0,3 s cada una, la de abajo con 0,3 s de retraso */
+.fd__cae { z-index: 3; transform-origin: 50% 100%; animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); animation-fill-mode: both; }
+.fd__sube { z-index: 3; transform-origin: 50% 0; animation-duration: 0.3s; animation-delay: 0.3s; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); animation-fill-mode: both; }
+.fd__cae--A { animation-name: fd-caeA; }
+.fd__cae--B { animation-name: fd-caeB; }
+.fd__sube--A { animation-name: fd-subeA; }
+.fd__sube--B { animation-name: fd-subeB; }
+.fd__cae--none, .fd__sube--none { animation: none; }
+/* Sin giro en curso las hojas no se ven: la sube parte plegada y vuelve a su sitio sobre la mitad fija */
+.fd__cae--none { display: none; }
+
+.fd__bisagra { position: absolute; left: 0; right: 0; top: 50%; height: 0.014em; min-height: 2px; margin-top: -0.007em; background: var(--flip-hinge); z-index: 5; }
+.fd__c::before, .fd__c::after { content: ''; position: absolute; top: 50%; width: 0.022em; height: 0.07em; margin-top: -0.035em; background: var(--flip-hinge); z-index: 6; border-radius: 0.01em; }
+.fd__c::before { left: -0.012em; }
+.fd__c::after { right: -0.012em; }
+
+@keyframes fd-caeA { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
+@keyframes fd-caeB { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
+@keyframes fd-subeA { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+@keyframes fd-subeB { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+
+/* Con "reducir movimiento" no hay giro: el valor nuevo aparece sin animación */
+@media (prefers-reduced-motion: reduce) {
+  .fd__cae { display: none; }
+  .fd__sube { animation: none; }
+}

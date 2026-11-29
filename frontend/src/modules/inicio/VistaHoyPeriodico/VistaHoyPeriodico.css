@@ -1,0 +1,101 @@
+/* Portada del layout "periodico". Solo variables del tema; las tallas se adaptan a la altura de la pantalla. */
+.pd { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* --- Cabecera: el tiempo, el nombre del periódico, la próxima cita --- */
+.pd__cab {
+  flex: none;
+  display: grid;
+  grid-template-columns: 14.5rem 1fr 14.5rem;
+  column-gap: 1.5rem;
+  align-items: center;
+  min-height: min(8.25rem, 15vh);
+}
+.pd__caja { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; padding: 0.5rem 0.75rem; border: var(--border-w) solid var(--text); font: 400 1rem/1.25 var(--font-ui); }
+.pd__temp { font: 400 clamp(2rem, 5.5vh, 2.75rem)/1 var(--font-stamp); }
+.pd__caja-t { font-weight: 600; }
+.pd__caja-t--fuerte { font: 700 1.125rem/1.2 var(--font-led); }
+.pd__caja-s { font: 500 0.9375rem/1.25 var(--font-led); color: var(--muted); }
+.pd__nombre { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.pd__logo { font: 400 clamp(3.25rem, 11.5vh, 6.5rem)/1 var(--font-masthead); white-space: nowrap; }
+.pd__fecha { font: 500 1rem/1 var(--font-led); color: var(--muted); }
+
+/* Filete doble bajo la cabecera */
+.pd__filete { flex: none; height: 0.4375rem; border-top: 3px solid var(--text); border-bottom: var(--border-w) solid var(--text); }
+
+/* Banda de aviso: aparece solo si el próximo evento está cerca */
+.pd__banda { flex: none; margin-top: 0.5rem; min-height: 2.5rem; display: flex; align-items: center; justify-content: center; padding: 0 1rem; font: 400 clamp(1.25rem, 3vh, 1.5rem)/1.2 var(--font-stamp); text-align: center; }
+.pd__banda--1 { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+.pd__banda--2, .pd__banda--3 { background: var(--accent-solid); color: var(--on-accent); }
+
+/* --- Tres columnas: titular, agenda, índice --- */
+.pd__cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px 18.75rem 1px 15.5rem;
+  column-gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+.pd__regla { background: var(--text); }
+.pd__titular, .pd__col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.pd__col { overflow-y: auto; scrollbar-width: thin; }
+.pd__titular > * { flex: 1; min-height: 0; }
+
+/* Titular: «Son las» y la hora como cabecera de portada */
+.pd__cara { display: flex; flex-direction: column; min-width: 0; }
+.pd__son { font: italic 400 clamp(1.5rem, 4vh, 1.875rem)/1 var(--font-ui); }
+.pd__hora { margin: 0; display: flex; align-items: baseline; gap: 0.5rem; font: 400 min(11rem, 23vh)/0.92 var(--font-stamp); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pd__hora small { font: 600 clamp(1.5rem, 4.5vh, 2.5rem)/1 var(--font-led); color: var(--accent); letter-spacing: 0; }
+.pd__bajada { margin: 0.625rem 0 0.75rem; padding-bottom: 0.625rem; border-bottom: var(--border-w) solid var(--text); font: 500 clamp(1.25rem, 3.3vh, 1.5625rem)/1.2 var(--font-ui); text-wrap: balance; }
+.pd__texto { margin: 0; column-count: 2; column-gap: 1.5rem; font: 400 1.0625rem/1.5 var(--font-ui); text-align: justify; hyphens: auto; }
+.pd__texto::first-letter { float: left; margin: 0.125rem 0.375rem 0 0; font: 400 3.25rem/0.85 var(--font-stamp); }
+
+/* Columnas laterales: títulos de sección con filete grueso */
+.pd__h2 { margin: 0; padding-bottom: 0.25rem; border-bottom: 2px solid var(--text); font: 700 1.5rem/1.1 var(--font-led); }
+.pd__h2--aparte, .pd__col .pd__h2:not(:first-child) { margin-top: 0.75rem; }
+.pd__lista { list-style: none; margin: 0; padding: 0; }
+.pd__vacio { margin: 0; padding: 0.625rem 0; border-bottom: var(--border-w) solid var(--edge); font: italic 400 1.0625rem/1.3 var(--font-ui); color: var(--muted); }
+.pd__vacio--error { color: var(--accent); font-style: normal; }
+
+/* Citas: la hora en Gloock y el título en negrita */
+.pd__cita, .pd__tarea, .pd__idx {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.16s ease;
+}
+.pd__cita:active, .pd__tarea:active, .pd__idx:active { transform: scale(0.97); }
+.pd__cita:disabled, .pd__tarea:disabled { cursor: default; }
+.pd__cita:focus-visible, .pd__tarea:focus-visible, .pd__idx:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.pd__cita { min-height: 3.5rem; display: flex; gap: 0.75rem; align-items: baseline; padding: 0.625rem 0.25rem; border-bottom: var(--border-w) solid var(--edge); }
+.pd__cita-hora { font: 400 1.5rem/1 var(--font-stamp); font-variant-numeric: tabular-nums; }
+.pd__cita-datos { display: flex; flex-direction: column; min-width: 0; }
+.pd__cita-titulo { font: 700 1.125rem/1.2 var(--font-ui); }
+.pd__cita-estado { font: italic 400 0.9375rem/1.3 var(--font-ui); color: var(--muted); }
+/* La cita que ocurre ahora es el titular de última hora: la única fila entintada */
+.pd__cita.is-hot { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+.pd__cita.is-hot .pd__cita-estado { color: var(--led-hot-fg); }
+.pd__cita.is-dim { color: var(--muted); }
+.pd__cita.is-dim .pd__cita-titulo { font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.pd__tarea { min-height: 2.75rem; display: flex; align-items: center; gap: 0.625rem; padding: 0.25rem; border-bottom: var(--border-w) solid var(--edge); font: 400 1.125rem/1.2 var(--font-ui); }
+.pd__casilla { flex: none; width: 1.25rem; height: 1.25rem; border: 2px solid var(--text); background: var(--panel); }
+.pd__tarea-t { flex: 1; min-width: 0; }
+.pd__tarea-tarde { font: italic 600 0.9375rem/1 var(--font-ui); color: var(--accent); }
+
+/* Índice con puntos guía */
+.pd__idx { min-height: clamp(2rem, 5.4vh, 2.625rem); display: flex; align-items: baseline; padding: 0.5rem 0.25rem 0; font: 400 1.125rem/1.2 var(--font-ui); }
+.pd__idx.is-aqui { font-weight: 700; }
+.pd__puntos { flex: 1; margin: 0 0.375rem; border-bottom: 1px dotted var(--text); }
+
+/* Tipo de titular: solo marca el nivel actual */
+.pd__tipos { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
+.pd__tipo { min-height: 2.5rem; display: grid; place-items: center; border: var(--border-w) solid var(--text); font: 500 1.125rem/1 var(--font-led); }
+.pd__tipo.is-on { background: var(--text); color: var(--bg); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { .pd__cita, .pd__tarea, .pd__idx { transition: none; } }

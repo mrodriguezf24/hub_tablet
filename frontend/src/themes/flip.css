@@ -1,0 +1,189 @@
+/*
+ * Tema "flip" (reloj de sobremesa): el reloj de tarjetas que giran manda y el resto es discreto.
+ * Dos paletas con la misma estructura (colores de la marca de Mike):
+ *   flip        = normal: fondo marrón y carcasas gris claro
+ *   flip-noche  = noche: carcasas marrón oscuro, texto claro
+ * Lo común (tipografía y forma) va en el primer bloque; cada paleta solo define color.
+ * Fuentes: Big Shoulders Display (cifras) y Barlow (texto). Ver src/fonts.js y design/tema-flip.md.
+ *
+ * Contextos de color: las variables base (--text, --panel, ...) son las de la CARCASA (lo que va dentro de una tarjeta).
+ * Lo que queda directamente sobre el fondo (la barra superior, el modo ambiente) usa --flip-on-bg*.
+ */
+
+/* --- Común a las dos paletas --- */
+[data-theme^="flip"] {
+  --font-ui: "Barlow", "Noto Sans JP", sans-serif;
+  --font-jp: "Barlow", "Noto Sans JP", sans-serif;
+  --font-led: "Big Shoulders Display", "Barlow Condensed", Impact, sans-serif;
+  --font-stamp: "Barlow", "Noto Sans JP", sans-serif;
+  --font-mincho: "Barlow", "Noto Sans JP", sans-serif;
+  --led-weight: 800;
+
+  /* Forma: carcasas con esquinas muy redondeadas, filete fino, cifras rectas */
+  --radius: 1.25rem;
+  --radius-sm: 0.75rem;
+  --border-w: 1px;
+  --seg-skew: 0deg;
+  --seg-stretch: 0.8;
+  --seg-filter: none;
+
+  /* Sin brillos de pantalla: es un objeto, no una luz */
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --led-glow: transparent;
+  --scanline: transparent;
+  --board-scanline: transparent;
+  --alarm-glow: transparent;
+}
+
+/* Controles nativos (teclado, fecha, hora): claros en la carcasa clara, oscuros en la noche. */
+:root[data-theme="flip"] { color-scheme: light; }
+:root[data-theme="flip-noche"] { color-scheme: dark; }
+
+/* ===================== Normal (marca) ===================== */
+[data-theme="flip"] {
+  --bg: #23120b;
+  --panel: #f1f1f1;
+  --edge: #cfcbc8;
+  --text: #23120b;
+  --muted: #5b473d;
+
+  --seg-on: #23120b;
+  --seg-off: rgba(35, 18, 11, 0.09);
+  --split-a: #21209c;
+  --split-b: #23120b;
+
+  --accent: #21209c;
+  --accent-solid: #21209c;
+  --on-accent: #f1f1f1;
+  --kanji: #21209c;
+  --ok: #1f6b3a;
+
+  --led-text: #23120b;
+  --led-row-bg: #e4e1de;
+  --led-dim: #5b473d;
+  --led-dim-bg: #dad6d2;
+  --led-hot-fg: #fdb827;
+  --led-hot-bg: #21209c;
+  --led-high: #b3261e;
+  --board-bg: #f1f1f1;
+  --board-edge: #cfcbc8;
+
+  --hazard-a: #21209c;
+  --hazard-b: #f1f1f1;
+  --screw: #cfcbc8;
+  --screw-edge: #b0aaa6;
+  --bar-empty: #dad6d2;
+  --shadow: rgba(35, 18, 11, 0.4);
+
+  --alarm-core: #21209c;
+  --alarm-off: rgba(33, 32, 156, 0.1);
+  --alarm-title: #23120b;
+  --alarm-frame-a: #fdb827;
+  --alarm-frame-b: #23120b;
+  --level-off-bg: #dad6d2;
+  --level-off-text: #4a372e;
+  --level-idle-border: #cfcbc8;
+  --btn-secondary: #23120b;
+  --stamp-bg: #21209c;
+  --stamp-fg: #f1f1f1;
+
+  /* La tarjeta que gira */
+  --flip-card: #21209c;
+  --flip-card2: #1b1a85;
+  --flip-num: #fdb827;
+  --flip-hinge: #0e0d45;
+  --flip-chip: #e4e1de;
+  --flip-housing: #f1f1f1;
+  --flip-brillo: rgba(255, 255, 255, 0.45);
+
+  /* Sobre el fondo (fuera de las carcasas) */
+  --flip-on-bg: #f1f1f1;
+  --flip-on-bg-muted: #cdbfb7;
+  --flip-on-bg-line: #5a463c;
+  --flip-ok-bg: #5fd08a;
+  --flip-accent-bg: #fdb827;
+
+  /* Niveles de urgencia: reposo, aviso, urgente, crítico. Cara de la tarjeta, su sombra y el numeral */
+  --nivel-0-cara: #21209c; --nivel-0-cara2: #1b1a85; --nivel-0-num: #f1f1f1;
+  --nivel-1-cara: #21209c; --nivel-1-cara2: #1b1a85; --nivel-1-num: #fdb827;
+  --nivel-2-cara: #23120b; --nivel-2-cara2: #170b06; --nivel-2-num: #fdb827;
+  --nivel-3-cara: #fdb827; --nivel-3-cara2: #e9a21a; --nivel-3-num: #23120b;
+  /* El mismo nivel como color de texto o barra sobre la carcasa */
+  --nivel-0: #21209c;
+  --nivel-1: #6e5a00;
+  --nivel-2: #a14a00;
+  --nivel-3: #b3261e;
+}
+
+/* ===================== Noche ===================== */
+[data-theme="flip-noche"] {
+  --bg: #140a06;
+  --panel: #23120b;
+  --edge: #4a342a;
+  --text: #f1f1f1;
+  --muted: #cdbfb7;
+
+  --seg-on: #f1f1f1;
+  --seg-off: rgba(241, 241, 241, 0.1);
+  --split-a: #fdb827;
+  --split-b: #f1f1f1;
+
+  --accent: #fdb827;
+  --accent-solid: #fdb827;
+  --on-accent: #23120b;
+  --kanji: #fdb827;
+  --ok: #7bd389;
+
+  --led-text: #f1f1f1;
+  --led-row-bg: #2e1a12;
+  --led-dim: #cdbfb7;
+  --led-dim-bg: #382318;
+  --led-hot-fg: #23120b;
+  --led-hot-bg: #fdb827;
+  --led-high: #ff8a7a;
+  --board-bg: #23120b;
+  --board-edge: #4a342a;
+
+  --hazard-a: #fdb827;
+  --hazard-b: #23120b;
+  --screw: #4a342a;
+  --screw-edge: #5a463c;
+  --bar-empty: #3a261c;
+  --shadow: rgba(0, 0, 0, 0.55);
+
+  --alarm-core: #fdb827;
+  --alarm-off: rgba(253, 184, 39, 0.12);
+  --alarm-title: #f1f1f1;
+  --alarm-frame-a: #fdb827;
+  --alarm-frame-b: #23120b;
+  --level-off-bg: #382318;
+  --level-off-text: #e4dad3;
+  --level-idle-border: #4a342a;
+  --btn-secondary: #f1f1f1;
+  --stamp-bg: #fdb827;
+  --stamp-fg: #23120b;
+
+  --flip-card: #2e2db0;
+  --flip-card2: #25249a;
+  --flip-num: #fdb827;
+  --flip-hinge: #0e0d45;
+  --flip-chip: #2e1a12;
+  --flip-housing: #23120b;
+  --flip-brillo: rgba(255, 255, 255, 0.12);
+
+  --flip-on-bg: #f1f1f1;
+  --flip-on-bg-muted: #cdbfb7;
+  --flip-on-bg-line: #4a342a;
+  --flip-ok-bg: #7bd389;
+  --flip-accent-bg: #fdb827;
+
+  --nivel-0-cara: #2e2db0; --nivel-0-cara2: #25249a; --nivel-0-num: #f1f1f1;
+  --nivel-1-cara: #2e2db0; --nivel-1-cara2: #25249a; --nivel-1-num: #fdb827;
+  --nivel-2-cara: #6b3a22; --nivel-2-cara2: #552e1b; --nivel-2-num: #fdb827;
+  --nivel-3-cara: #fdb827; --nivel-3-cara2: #e9a21a; --nivel-3-num: #23120b;
+  --nivel-0: #a9a8ff;
+  --nivel-1: #f0d060;
+  --nivel-2: #ffa05e;
+  --nivel-3: #ff8a7a;
+}

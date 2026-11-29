@@ -32,7 +32,7 @@ export default function Agenda({ eventos, ahora, error, visibleRows, className, 
     <DeparturesBoard
       className={className}
       title="AGENDA"
-      subtitle={`予定 · ${fechaCorta(ahora)}`}
+      subtitle={<><span className="jp">予定 · </span>{fechaCorta(ahora)}</>}
       columns={COLUMNAS}
       rows={rows}
       visibleRows={visibleRows}

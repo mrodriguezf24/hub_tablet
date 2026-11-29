@@ -1,0 +1,111 @@
+/* Parrilla semanal del layout "periodico". Solo variables del tema. */
+.ps { flex: 1; min-height: 0; display: flex; gap: 1.5rem; }
+.ps__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ps__parrilla { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.ps__error { margin: 0 0 0.5rem; color: var(--accent); font: italic 400 1rem/1.3 var(--font-ui); }
+
+.ps__fila { display: grid; grid-template-columns: 3.5rem repeat(7, minmax(0, 1fr)); }
+
+/* Cabecera de días: hoy va entintado */
+.ps__dias { flex: none; min-height: 3.25rem; }
+.ps__dia { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--panel); border-left: var(--border-w) solid var(--bg); font: 500 1.0625rem/1.05 var(--font-led); }
+.ps__dia b { font: 700 1.625rem/1.05 var(--font-led); font-variant-numeric: tabular-nums; }
+.ps__dia.is-hoy { background: var(--text); color: var(--bg); }
+
+/* Franja de lo que no tiene hora */
+.ps__franja { flex: none; align-items: stretch; border-bottom: var(--border-w) solid var(--text); }
+.ps__franja-t { align-self: center; font: italic 400 0.875rem/1.1 var(--font-ui); color: var(--muted); }
+.ps__sinhora { list-style: none; margin: 0; padding: 0.25rem 0.125rem; min-height: 2rem; display: flex; flex-direction: column; gap: 0.1875rem; border-left: var(--border-w) solid var(--edge); }
+.ps__chip { width: 100%; min-height: 1.75rem; padding: 0.125rem 0.375rem; text-align: left; font: 500 0.9375rem/1.15 var(--font-led); color: var(--text); background: var(--panel); border: var(--border-w) solid var(--text); border-radius: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps__chip--tarea { background: var(--bg); border-style: dashed; }
+.ps__chip--tarea.is-alta { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.ps__chip:disabled { cursor: default; }
+
+/* Cuerpo: líneas de hora y una columna por día */
+.ps__cuerpo { flex: 1; min-height: 0; position: relative; }
+.ps__horas { position: relative; font: 600 0.875rem/1 var(--font-led); color: var(--muted); }
+.ps__horas span { position: absolute; left: 0; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.ps__horas span:first-child { transform: none; top: 0.125rem !important; }
+.ps__col {
+  position: relative;
+  border-left: var(--border-w) solid var(--edge);
+  background-image: linear-gradient(var(--edge) 1px, transparent 1px);
+  background-size: 100% calc(100% / var(--horas));
+}
+.ps__col.is-hoy { background-color: var(--panel); }
+.ps__ahora { position: absolute; left: 0; right: 0; height: 2px; background: var(--accent); z-index: 2; pointer-events: none; }
+
+/* Citas: bloque con filete de tinta; la que está en curso va entintada */
+.ps__cita {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.125rem 0.375rem;
+  overflow: hidden;
+  text-align: left;
+  font: 500 0.9375rem/1.1 var(--font-led);
+  color: var(--text);
+  background: var(--panel);
+  border: var(--border-w) solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ps__cita b { font: 700 0.875rem/1.1 var(--font-led); font-variant-numeric: tabular-nums; }
+.ps__cita:active { transform: scale(0.97); }
+.ps__cita:disabled { cursor: default; }
+.ps__cita:focus-visible, .ps__chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ps__cita.is-hot { background: var(--led-hot-bg); color: var(--led-hot-fg); border-width: 2px; }
+.ps__cita.is-dim { background: var(--bg); color: var(--muted); border-color: var(--edge); }
+
+/* Columna derecha */
+.ps__lado { flex: none; width: 15.5rem; display: flex; flex-direction: column; gap: 0.875rem; overflow-y: auto; scrollbar-width: thin; }
+.ps__h2 { margin: 0; padding-bottom: 0.25rem; border-bottom: 3px solid var(--text); font: 700 1.5rem/1.1 var(--font-led); }
+.ps__nota { margin: 0.5rem 0 0; font: italic 400 1.1875rem/1.3 var(--font-ui); text-wrap: pretty; }
+.ps__leyenda { list-style: none; margin: 0.625rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; font: 400 1.0625rem/1.2 var(--font-ui); }
+.ps__leyenda li { display: flex; align-items: center; gap: 0.625rem; }
+.ps__muestra { flex: none; width: 2.125rem; height: 1.375rem; border: var(--border-w) solid var(--text); background: var(--panel); }
+.ps__muestra--ahora { background: var(--text); border-width: 2px; }
+.ps__muestra--tarea { background: var(--bg); border-style: dashed; }
+.ps__muestra--linea { height: 0; border: 0; border-top: 2px solid var(--accent); }
+
+/* Lista por días: solo se ve en el teléfono (periodico-movil.css la muestra) */
+.ps__lista { display: none; }
+.ps__d { border-top: 3px solid var(--text); padding-top: 0.25rem; }
+.ps__d.is-hoy { background: var(--panel); }
+.ps__d-cab { margin: 0; padding: 0.25rem 0.25rem 0.375rem; display: flex; align-items: baseline; gap: 0.5rem; font: 700 1.375rem/1.1 var(--font-led); }
+.ps__d-cab b { font-weight: 500; color: var(--muted); }
+.ps__d.is-hoy .ps__d-cab { color: var(--accent); }
+.ps__d-vacio { margin: 0; padding: 0 0.25rem 0.625rem; font: italic 400 1rem/1.3 var(--font-ui); color: var(--muted); }
+.ps__d-items { list-style: none; margin: 0; padding: 0; }
+.ps__it {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0.25rem;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-top: 1px dotted var(--edge);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ps__it:active { transform: scale(0.97); }
+.ps__it:disabled { cursor: default; }
+.ps__it:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.ps__it-h { flex: none; min-width: 3.5rem; font: 600 1.125rem/1.2 var(--font-led); font-variant-numeric: tabular-nums; }
+.ps__it-t { min-width: 0; font: 500 1.0625rem/1.25 var(--font-ui); overflow-wrap: anywhere; }
+.ps__it--tarea .ps__it-t { font-style: italic; }
+.ps__it--tarea.is-alta .ps__it-t { color: var(--accent); font-weight: 700; }
+.ps__it.is-hot { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+.ps__it.is-dim { color: var(--muted); }
+.ps__it.is-dim .ps__it-t { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+@media (prefers-reduced-motion: reduce) { .ps__cita, .ps__it { transition: none; } }

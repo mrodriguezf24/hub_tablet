@@ -1,0 +1,262 @@
+/*
+ * Composición del tema "periodico" (las tres paletas: papel, sepia y noche).
+ * Los colores están en periodico.css; aquí solo hay forma y maquetación, y todo sale de variables del tema.
+ * Sin kanji, tornillos ni franjas de peligro: filetes de tinta, cabeceras de sección en Gloock y cifras en
+ * Barlow Condensed. Ver design/tema-periodico.md.
+ */
+
+/* --- Lo que es de otro mundo (kanji, tornillos, franjas) se retira --- */
+[data-theme^="periodico"] :is(
+  .jp, .topbar__jp, .reloj__kanji, .reloj__kanji-fecha, .clima__jp, .sem__jp, .fz__pin-jp, .fz__tit-jp,
+  .mu__jp, .mu__kanji, .ru__nivel-jp, .rueda-v__jp, .rueda-v__centro-jp, .rm__kanji, .rm__fase-jp, .hb-kanji,
+  .panel__hazard, .panel__screw, .topbar__rueda
+) { display: none; }
+
+/* Barras de desplazamiento con la paleta */
+[data-theme^="periodico"] * { scrollbar-color: var(--edge) transparent; }
+
+/* --- Barra superior (composición estándar): la cabecera del periódico, con filete doble --- */
+[data-theme^="periodico"]:not([data-layout="periodico"]) .topbar { padding-bottom: 0.625rem; border-bottom: 4px double var(--text); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .topbar__selector { min-width: 10rem; font: 400 1.25rem/1 var(--font-stamp); letter-spacing: 0.01em; text-transform: none; }
+
+/* --- Barra superior (El Diario): una tira fina de controles; el nombre de la página lo pone la cabecera de cada sección --- */
+[data-layout="periodico"] .topbar { padding-bottom: 0.375rem; border-bottom: var(--border-w) solid var(--text); }
+[data-theme^="periodico"] .topbar__punto { box-shadow: none; }
+[data-layout="periodico"] .topbar__selector {
+  min-width: 9rem;
+  color: var(--text);
+  background: transparent;
+  border-color: var(--text);
+  font: 600 1.0625rem/1 var(--font-led);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+[data-theme^="periodico"] .topbar__accion {
+  font: 600 1rem/1 var(--font-ui);
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+/* --- Marcos: columna de periódico, filete grueso arriba y fino abajo --- */
+[data-theme^="periodico"] :is(.panel, .board, .cr__lista, .cr__lector, .hb__lienzo, .hb__panel, .ru__w, .fz__panel, .rd__scroll) {
+  border: 0;
+  border-top: 3px solid var(--text);
+  border-bottom: var(--border-w) solid var(--edge);
+  box-shadow: none;
+}
+
+/* --- Cartelera (Agenda y Pendientes): filas con filete punteado en lugar de celdas LED --- */
+[data-theme^="periodico"] .board__cuerpo { padding: 0.5rem 0.25rem; }
+[data-theme^="periodico"] .board__cabecera {
+  height: auto;
+  padding: 0.25rem 0.5rem 0.625rem;
+  margin-bottom: 0.375rem;
+  border-bottom: var(--border-w) solid var(--text);
+}
+[data-theme^="periodico"] .board__titulo { font: 400 1.875rem/1 var(--font-stamp); letter-spacing: 0; color: var(--text); }
+[data-theme^="periodico"] .board__subtitulo { font: italic 400 1.0625rem/1 var(--font-ui); letter-spacing: 0; color: var(--accent); }
+[data-theme^="periodico"] .board__col-cab { font: italic 400 0.9375rem/1 var(--font-ui); letter-spacing: 0.02em; color: var(--muted); }
+[data-theme^="periodico"] .board__fila { gap: 0; margin-bottom: 0; border-bottom: 1px dotted var(--edge); }
+[data-theme^="periodico"] .board__fila--cab { margin-bottom: 0.125rem; border-bottom: 0; }
+[data-theme^="periodico"] .board__celda {
+  background: transparent;
+  height: 2.625rem;
+  font: 600 1.375rem/2.625rem var(--font-led);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme^="periodico"] .board__fila--dim .board__celda { background: transparent; color: var(--led-dim); font-style: italic; font-weight: 500; }
+[data-theme^="periodico"] .board__fila--vacia .board__celda { background: transparent; }
+/* "Ahora" es la única fila entintada: el titular de última hora */
+[data-theme^="periodico"] .board__fila--hot { border-bottom-color: var(--led-hot-bg); }
+[data-theme^="periodico"] .board__fila--hot .board__celda { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+[data-theme^="periodico"] .board__celda--high { color: var(--accent); font-weight: 700; }
+[data-theme^="periodico"] .board__fila--tocable:active .board__celda { filter: none; background: var(--edge); }
+
+/* --- Portada: el reloj es el titular --- */
+[data-theme^="periodico"] .reloj__cabecera {
+  font: italic 400 1rem/1 var(--font-ui);
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+  border-bottom: var(--border-w) solid var(--text);
+}
+[data-theme^="periodico"] .reloj__fecha { margin-right: 0; letter-spacing: 0.02em; font-style: italic; }
+[data-theme^="periodico"] .reloj__digitos .sd { display: none; }
+[data-theme^="periodico"] .reloj__digitos { margin-top: 0.25rem; }
+[data-theme^="periodico"] .reloj__texto {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  font: 700 10.5rem/0.95 var(--font-led);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+[data-theme^="periodico"] .reloj__texto small { font: 600 4.5rem/1 var(--font-led); color: var(--accent); letter-spacing: 0; }
+[data-theme^="periodico"] .reloj__dia { margin-right: 0; margin-top: 0.25rem; }
+[data-theme^="periodico"] .barradia__celda { height: 0.375rem; }
+[data-theme^="periodico"] .barradia__barra { gap: 2px; }
+[data-theme^="periodico"] .barradia__texto { font: italic 400 0.9375rem/1 var(--font-ui); letter-spacing: 0.02em; }
+
+/* --- El tiempo (Clima) --- */
+[data-theme^="periodico"] .clima__cab {
+  font: italic 400 1rem/1 var(--font-ui);
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+  border-bottom: var(--border-w) solid var(--text);
+}
+[data-theme^="periodico"] .clima__temp .sd { display: none; }
+[data-theme^="periodico"] .clima__texto { display: block; font: 700 7rem/0.9 var(--font-led); font-variant-numeric: tabular-nums; color: var(--text); }
+[data-theme^="periodico"] .clima__unidad { font: 600 2.25rem/1 var(--font-led); color: var(--accent); padding-bottom: 0.5rem; }
+[data-theme^="periodico"] .clima__desc { font: italic 400 1.5rem/1 var(--font-ui); }
+[data-theme^="periodico"] .clima__dia-cab { font: italic 400 0.9375rem/1 var(--font-ui); letter-spacing: 0.02em; }
+[data-theme^="periodico"] .clima__valores { font: 600 1.375rem/1 var(--font-led); font-variant-numeric: tabular-nums; }
+
+/* --- Semana: siete columnas separadas por filetes --- */
+[data-theme^="periodico"] .sem__titulo { font: 400 1.875rem/1 var(--font-stamp); letter-spacing: 0; color: var(--text); }
+[data-theme^="periodico"] .sem__rango { font: italic 400 1.0625rem/1 var(--font-ui); letter-spacing: 0; color: var(--accent); }
+[data-theme^="periodico"] .sem__dias { gap: 0; }
+[data-theme^="periodico"] .sem__dia { background: transparent; border-left: var(--border-w) solid var(--edge); }
+[data-theme^="periodico"] .sem__dia:first-child { border-left: 0; }
+[data-theme^="periodico"] .sem__dia--hoy { background: var(--panel); border-top-color: var(--accent); }
+[data-theme^="periodico"] .sem__etiqueta { font: italic 400 1rem/1 var(--font-ui); letter-spacing: 0.02em; }
+[data-theme^="periodico"] .sem__dia--hoy .sem__etiqueta { color: var(--accent); font-weight: 600; }
+[data-theme^="periodico"] .sem__ev { background: transparent; border-bottom: 1px dotted var(--edge); }
+[data-theme^="periodico"] .sem__ev--dim { background: transparent; }
+[data-theme^="periodico"] .sem__ev--hot { background: var(--led-hot-bg); }
+[data-theme^="periodico"] .sem__hora { font: 600 0.9375rem/1.2 var(--font-led); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+/* --- Botones y pestañas: rectos y de tinta; el activo se entinta (ya lo hacen led-hot-*) --- */
+[data-theme^="periodico"] :is(.cr__chip, .cr__modo, .rd__seccion, .rd__chip, .rd__interruptor, .hb__rama, .sheet__chip, .fz__sec, .fz__nav, .fz__pri, .ru__btn, .ru__nueva, .ru__plantilla, .mu__boton, .rd__portal, .rd__nueva, .rd__aplicar, .cr__abrir, .cr__volver, .sheet__boton) {
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+/* --- Cartas y Clasificados (composición estándar): la misma lista y lector de siempre, con marcos de periódico --- */
+[data-theme^="periodico"]:not([data-layout="periodico"]) :is(.cr__lista, .cr__lector) { background: var(--panel); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__items { gap: 0; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__item { background: transparent; border: 0; border-bottom: 1px dotted var(--edge); box-shadow: none; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__item.is-sin-leer { background: transparent; color: var(--text); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__item.is-sin-leer .cr__marca { background: var(--accent); box-shadow: none; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__item.is-abierto { background: var(--led-hot-bg); color: var(--led-hot-fg); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__item.is-abierto .cr__marca { background: var(--led-hot-fg); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__titulo { font: 400 1.875rem/1.15 var(--font-stamp); letter-spacing: 0; text-wrap: balance; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__remite { font-style: italic; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__texto { max-width: 68ch; font-size: 1.125rem; line-height: 1.6; hyphens: auto; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .cr__texto::first-letter { float: left; margin: 0.125rem 0.5rem 0 0; font: 400 3.5rem/0.85 var(--font-stamp); color: var(--accent); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) :is(.rd__item, .rd__bus, .rd__post) { background: var(--panel); color: var(--text); border: var(--border-w) solid var(--text); box-shadow: none; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .rd__post-meta { color: var(--muted); }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .rd__item-titulo { font-weight: 700; }
+[data-theme^="periodico"]:not([data-layout="periodico"]) .rd__scroll { background: transparent; }
+
+/* --- Cartas (Correo): la carta abierta ocupa el centro y la bandeja es la columna de la derecha --- */
+[data-layout="periodico"] :is(.cr__lista, .cr__lector) { background: transparent; box-shadow: none; }
+[data-layout="periodico"] .cr__lector { border: 0; }
+[data-layout="periodico"] .cr__lista { border: 0; border-left: var(--border-w) solid var(--text); padding: 0 0 0 1.25rem; }
+@media (min-aspect-ratio: 1/1) {
+  [data-layout="periodico"] .cr__cuerpo { grid-template-columns: minmax(0, 1fr) minmax(22rem, 27.5rem); gap: 1.5rem; }
+  [data-layout="periodico"] .cr__lector { order: 1; padding-right: 0.5rem; }
+  [data-layout="periodico"] .cr__lista { order: 2; }
+}
+/* Cuentas: pestañas de texto con subrayado, no botones */
+[data-layout="periodico"] .cr__chips { gap: 0; }
+[data-layout="periodico"] .cr__chip,
+[data-layout="periodico"] .cr__chip[aria-checked='true'] {
+  min-height: 44px;
+  padding: 0 0.875rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--text);
+  font: 400 1.125rem/1 var(--font-ui);
+  letter-spacing: 0;
+}
+[data-layout="periodico"] .cr__chip[aria-checked='true'] { border-bottom-color: var(--text); font-weight: 700; }
+[data-layout="periodico"] .cr__chip[aria-checked='true'] .cr__n { background: var(--text); color: var(--bg); }
+[data-layout="periodico"] .cr__items { gap: 0; }
+[data-layout="periodico"] .cr__item { background: transparent; border: 0; border-bottom: var(--border-w) solid var(--edge); box-shadow: none; }
+[data-layout="periodico"] .cr__item.is-sin-leer { background: transparent; color: var(--text); }
+[data-layout="periodico"] .cr__item.is-sin-leer .cr__marca { background: var(--accent); box-shadow: none; border-radius: 50%; }
+[data-layout="periodico"] .cr__item.is-abierto { background: var(--panel); color: var(--text); box-shadow: inset 0 0 0 var(--border-w) var(--text); }
+[data-layout="periodico"] .cr__asunto { font-weight: 600; }
+[data-layout="periodico"] .cr__titulo { font: 400 clamp(1.875rem, 5.4vh, 2.625rem)/1.1 var(--font-stamp); letter-spacing: 0; text-wrap: balance; }
+[data-layout="periodico"] .cr__remite { font-style: italic; }
+[data-layout="periodico"] .cr__remite-nombre { color: var(--accent); }
+[data-layout="periodico"] .cr__texto { max-width: 62ch; font-size: 1.125rem; line-height: 1.6; hyphens: auto; }
+[data-layout="periodico"] .cr__texto::first-letter {
+  float: left;
+  margin: 0.125rem 0.5rem 0 0;
+  font: 400 3.75rem/0.85 var(--font-stamp);
+  color: var(--text);
+}
+[data-layout="periodico"] .cr__nota { border-top: 0; font-style: italic; letter-spacing: 0; }
+
+/* --- Clasificados (Radar): anuncios en columnas con filete, cada uno en su caja --- */
+[data-layout="periodico"] .rd__scroll { background: transparent; border: 0; padding: 0.5rem 0.25rem 0; }
+[data-layout="periodico"] :is(.rd__items, .rd__busquedas) { display: block; column-count: 3; column-gap: 1.5rem; column-rule: var(--border-w) solid var(--text); }
+[data-layout="periodico"] .rd__busquedas { column-count: 2; }
+[data-layout="periodico"] .rd__items--post { column-count: 2; }
+[data-layout="periodico"] :is(.rd__fila, .rd__bus, .rd__post) { break-inside: avoid; margin: 0 0 0.75rem; }
+[data-layout="periodico"] :is(.rd__item, .rd__bus, .rd__post) {
+  background: var(--panel);
+  color: var(--text);
+  border: var(--border-w) solid var(--text);
+  box-shadow: none;
+}
+[data-layout="periodico"] .rd__bus { flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 0.625rem 0.75rem; }
+[data-layout="periodico"] .rd__bus-portales { flex-wrap: wrap; }
+[data-layout="periodico"] .rd__bus-texto { font: 700 1.125rem/1.25 var(--font-ui); letter-spacing: 0; }
+[data-layout="periodico"] .rd__item-titulo { font-weight: 700; }
+[data-layout="periodico"] .rd__item:active, [data-layout="periodico"] .rd__post-main:active { background: var(--edge); color: var(--text); }
+[data-layout="periodico"] .rd__item-meta, [data-layout="periodico"] .rd__post-meta { color: var(--muted); }
+[data-layout="periodico"] .rd__post { color: var(--text); }
+/* Secciones: pestañas de texto con subrayado, como en Cartas */
+[data-layout="periodico"] .rd__secciones { gap: 0; }
+[data-layout="periodico"] .rd__seccion,
+[data-layout="periodico"] .rd__seccion.is-on {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--text);
+  font: 400 1.125rem/1 var(--font-ui);
+  letter-spacing: 0;
+}
+[data-layout="periodico"] .rd__seccion.is-on { border-bottom-color: var(--text); font-weight: 700; }
+[data-layout="periodico"] .rd__seccion.is-on .rd__n { background: var(--text); color: var(--bg); }
+
+/* --- Ciencia y saber (Habilidades) --- */
+[data-theme^="periodico"] .hb-centro__pct { font-family: var(--font-led); }
+
+/* --- Cultura (Música) --- */
+[data-theme^="periodico"] .mu__titulo { font: 400 clamp(2rem, 4.6vw, 3.5rem)/1.05 var(--font-stamp); letter-spacing: 0; }
+[data-theme^="periodico"] .mu__artistas { font-style: italic; letter-spacing: 0; }
+[data-theme^="periodico"] .mu__cab { font: italic 400 1rem/1 var(--font-ui); letter-spacing: 0.02em; }
+[data-theme^="periodico"] .mu__celda { height: 0.375rem; }
+[data-theme^="periodico"] .mu__celdas { gap: 2px; }
+[data-theme^="periodico"] .mu__panel { border-top: 0; }
+[data-theme^="periodico"] .mu__marco { border-color: var(--text); }
+
+/* --- Pasatiempos (Rutinas): cada día es un casillero de crucigrama --- */
+[data-theme^="periodico"] .ru__w { background: var(--panel); }
+[data-theme^="periodico"] .ru__w:is(.nv-2, .nv-3) { border-top-color: var(--nv); }
+[data-theme^="periodico"] .ru__nombre { font: 400 1.375rem/1.2 var(--font-stamp); letter-spacing: 0; }
+[data-theme^="periodico"] .ru__celdas { gap: 0; height: 1.75rem; }
+[data-theme^="periodico"] .ru__celdas i { border: var(--border-w) solid var(--text); margin-left: -1px; background: var(--panel); }
+[data-theme^="periodico"] .ru__celdas i:first-child { margin-left: 0; }
+[data-theme^="periodico"] .ru__celdas i.is-on { background: var(--nv); }
+[data-theme^="periodico"] .ru__hazard { height: 0.375rem; background: var(--nv); }
+[data-theme^="periodico"] .ru__resumen { font-style: italic; letter-spacing: 0.02em; }
+
+/* --- Economía (Finanzas) --- */
+[data-theme^="periodico"] .fz__tit { font: 400 1.5rem/1 var(--font-stamp); letter-spacing: 0; }
+[data-theme^="periodico"] .fz__mes-nombre { font: 400 1.5rem/1 var(--font-stamp); letter-spacing: 0; }
+[data-theme^="periodico"] .fz__etq { font: italic 400 0.9375rem/1 var(--font-ui); letter-spacing: 0.02em; }
+[data-theme^="periodico"] .fz__celdas { gap: 2px; height: 0.625rem; }
+[data-theme^="periodico"] :is(.fz__totales dd, .fz__fila-monto, .fz__pct) { font-variant-numeric: tabular-nums; }
+
+/* --- Diálogos --- */
+[data-theme^="periodico"] .sheet__panel { border: 0; border-top: 3px solid var(--text); }
+[data-theme^="periodico"] .sheet__titulo { font: 400 1.75rem/1.1 var(--font-stamp); letter-spacing: 0; color: var(--text); }
+[data-theme^="periodico"] .sheet__etiqueta { font: italic 400 1rem/1 var(--font-ui); letter-spacing: 0.02em; }

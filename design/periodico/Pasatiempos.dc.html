@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pasatiempos: tus rutinas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,border-color 160ms ease}
+button:active{transform:scale(.97)}
+a{color:inherit;text-decoration:none}
+a.pg{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+a.pg:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.root *::selection,.root::selection{background:var(--sel);color:var(--ink)}
+.cell{box-sizing:border-box;width:52px;height:52px;padding:0;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.chk{display:block;width:11px;height:22px;border-right:4px solid var(--paper);border-bottom:4px solid var(--paper);margin-top:-5px;transition:transform 160ms cubic-bezier(.23,1,.32,1),opacity 160ms ease}
+@media (prefers-reduced-motion:reduce){button,a.pg,.chk{transition:none}}
+</style>
+</helmet>
+<div class="root" style="{{vars}}width:1280px;height:800px;position:relative;overflow:hidden;box-sizing:border-box;padding:0 56px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:'Barlow',sans-serif">
+
+<header style="flex:none;height:112px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--ink)">
+<h1 aria-label="Pasatiempos" style="margin:0;display:flex;padding-left:2px"><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">P</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">A</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">S</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">A</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">T</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">I</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">E</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">M</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">P</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">O</span><span style="box-sizing:border-box;width:60px;height:60px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;margin-left:-2px;background:var(--field)">S</span></h1>
+<p style="margin:0;max-width:380px;font-size:17px;line-height:1.4;color:var(--muted);text-align:right">Tus rutinas hechas pasatiempo. Rellena un cuadro por cada día cumplido.</p>
+</header>
+<div aria-hidden="true" style="flex:none;height:4px;border-bottom:1px solid var(--ink)"></div>
+
+<main style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1px 360px;column-gap:32px;padding-top:18px">
+
+<section aria-label="Cuadrícula de la semana" style="min-width:0;display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:262px repeat(7,52px) 1fr;column-gap:4px;align-items:end;padding-bottom:8px">
+<span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px">Semana del 23 al 29 de noviembre</span>
+<span style="text-align:center;font-weight:600;font-size:16px;line-height:1.1">L<br><span style="font-weight:400;color:var(--muted)">23</span></span>
+<span style="text-align:center;font-weight:600;font-size:16px;line-height:1.1">M<br><span style="font-weight:400;color:var(--muted)">24</span></span>
+<span style="text-align:center;font-weight:600;font-size:16px;line-height:1.1">X<br><span style="font-weight:400;color:var(--muted)">25</span></span>
+<span style="text-align:center;font-weight:600;font-size:16px;line-height:1.1">J<br><span style="font-weight:400;color:var(--muted)">26</span></span>
+<span style="text-align:center;font-weight:600;font-size:16px;line-height:1.1">V<br><span style="font-weight:400;color:var(--muted)">27</span></span>
+<span style="text-align:center;font-weight:600;font-size:16px;line-height:1.1">S<br><span style="font-weight:400;color:var(--muted)">28</span></span>
+<span style="text-align:center;font-weight:700;font-size:16px;line-height:1.1;color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:2px">D<br>29</span>
+<span></span>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:262px repeat(7,52px) 1fr;column-gap:4px;align-items:center;margin-bottom:8px">
+<p style="margin:0;display:flex;gap:8px;align-items:baseline;font-size:17px;line-height:1.2;padding-right:10px"><b style="font-family:'Barlow Condensed',sans-serif;font-size:24px;min-width:16px">{{r.n}}</b><span>{{r.t}}</span></p>
+<button type="button" class="cell" aria-pressed="{{r.c0.on}}" aria-label="{{r.c0.label}}" onClick="{{r.c0.tap}}" style="{{r.c0.style}}"><span class="chk" style="{{r.c0.mark}}"></span></button>
+<button type="button" class="cell" aria-pressed="{{r.c1.on}}" aria-label="{{r.c1.label}}" onClick="{{r.c1.tap}}" style="{{r.c1.style}}"><span class="chk" style="{{r.c1.mark}}"></span></button>
+<button type="button" class="cell" aria-pressed="{{r.c2.on}}" aria-label="{{r.c2.label}}" onClick="{{r.c2.tap}}" style="{{r.c2.style}}"><span class="chk" style="{{r.c2.mark}}"></span></button>
+<button type="button" class="cell" aria-pressed="{{r.c3.on}}" aria-label="{{r.c3.label}}" onClick="{{r.c3.tap}}" style="{{r.c3.style}}"><span class="chk" style="{{r.c3.mark}}"></span></button>
+<button type="button" class="cell" aria-pressed="{{r.c4.on}}" aria-label="{{r.c4.label}}" onClick="{{r.c4.tap}}" style="{{r.c4.style}}"><span class="chk" style="{{r.c4.mark}}"></span></button>
+<button type="button" class="cell" aria-pressed="{{r.c5.on}}" aria-label="{{r.c5.label}}" onClick="{{r.c5.tap}}" style="{{r.c5.style}}"><span class="chk" style="{{r.c5.mark}}"></span></button>
+<button type="button" class="cell" aria-pressed="{{r.c6.on}}" aria-label="{{r.c6.label}}" onClick="{{r.c6.tap}}" style="{{r.c6.style}}"><span class="chk" style="{{r.c6.mark}}"></span></button>
+<span style="padding-left:10px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;color:var(--muted)">{{r.count}}</span>
+</div>
+</sc-for>
+<p style="margin:2px 0 0;font-size:15px;font-style:italic;color:var(--muted)">Toca un cuadro para marcarlo o desmarcarlo. Los datos son de ejemplo.</p>
+
+<div style="margin-top:auto;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;column-gap:24px;border-top:2px solid var(--ink);padding:14px 0 12px">
+<div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1">{{filled}}<span style="font-size:24px;font-weight:500;color:var(--muted)"> de 42</span></div><div style="font-size:16px;color:var(--muted)">cuadros rellenados</div></div>
+<div aria-hidden="true" style="background:var(--rule2)"></div>
+<div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1">{{streak}}<span style="font-size:24px;font-weight:500;color:var(--muted)"> días</span></div><div style="font-size:16px;color:var(--muted)">racha más larga de la semana</div></div>
+<div aria-hidden="true" style="background:var(--rule2)"></div>
+<div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:44px;line-height:1">{{complete}}<span style="font-size:24px;font-weight:500;color:var(--muted)"> de 6</span></div><div style="font-size:16px;color:var(--muted)">rutinas con la semana completa</div></div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background:var(--ink)"></div>
+
+<aside style="min-width:0;display:flex;flex-direction:column;gap:12px">
+<section aria-label="Para hoy" style="border:2px solid var(--ink);padding:14px 16px 10px;background:var(--field)">
+<h2 style="margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1">Para hoy, domingo 29</h2>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{ true }}">
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{pending}}" as="p" hint-placeholder-count="3">
+<li style="display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule2);font-size:17px;line-height:1.25"><b style="font-family:'Barlow Condensed',sans-serif;font-size:22px;min-width:16px">{{p.n}}</b><span>{{p.t}}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{noPending}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:10px 0;border-top:1px solid var(--rule2);font-size:17px;color:var(--ok);font-weight:600">Hoy ya está todo cumplido.</p>
+</sc-if>
+</section>
+
+<section aria-label="Acertijo del día" style="border:2px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column">
+<h2 style="margin:0 0 10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1">Acertijo del día</h2>
+<p style="margin:0;font-size:20px;line-height:1.45">Cuanto más me repites, menos me cuestas. Si me abandonas unos días, cuesta retomarme. ¿Qué soy?</p>
+<button type="button" aria-expanded="{{reveal}}" onClick="{{toggleReveal}}" style="margin-top:14px;align-self:flex-start;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-size:16px;font-weight:600">{{revealLabel}}</button>
+<sc-if value="{{reveal}}" hint-placeholder-val="{{ false }}">
+<p style="margin:14px 0 0;font-size:20px;font-weight:600;color:var(--accent)">Un hábito.</p>
+</sc-if>
+</section>
+
+<section aria-label="Meta de la semana" style="border:2px solid var(--ink);padding:14px 16px 16px">
+<h2 style="margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1">Meta de la semana</h2>
+<p style="margin:0 0 10px;font-size:17px;line-height:1.35">{{goalText}}</p>
+<div role="progressbar" aria-label="Avance hacia la meta de 30 cuadros" aria-valuemin="0" aria-valuemax="30" aria-valuenow="{{goalNow}}" style="height:12px;border:2px solid var(--ink);background:var(--field)"><div style="height:100%;{{goalFill}};background:var(--ink)"></div></div>
+</section>
+</aside>
+</main>
+
+<footer style="flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);font-size:15px;color:var(--muted);font-family:'Barlow',sans-serif">
+<a class="pg" href="Clasificados.dc.html" style="display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Página 5: Clasificados</a>
+<span>El Diario: Pasatiempos. <b style="color:var(--ink)">Página 6</b>. Rutinas de ejemplo</span>
+<a class="pg" href="Ciencia.dc.html" style="display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:600">Página 7: Ciencia y saber<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paleta":{"editor":"enum","default":"papel","options":["sepia","papel","noche"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  paletteVars() {
+    const P = {
+      sepia: { paper: '#f1e9bf', ink: '#2a2312', muted: '#5e5333', rule2: '#bdb27a', tint: '#e3d98f', tint2: '#d9c985', today: '#ebe2a8', accent: '#b3202a', 'on-accent': '#ffffff', up: '#2c6a2f', down: '#b3202a', ok: '#4d6b2f', track: '#ddd29a', field: '#f7f1d2', veil: 'rgba(241,233,191,.78)', sel: '#e3b9a8' },
+      papel: { paper: '#ecebe6', ink: '#17181c', muted: '#55524c', rule2: '#b9b6ad', tint: '#dedcd4', tint2: '#cdd3d6', today: '#e3e2db', accent: '#b3202a', 'on-accent': '#ffffff', up: '#1f6b3a', down: '#b3202a', ok: '#2f7a4a', track: '#d3d1c8', field: '#f5f4ef', veil: 'rgba(236,235,230,.78)', sel: '#f0c9c4' },
+      noche: { paper: '#15161a', ink: '#ebe8df', muted: '#a8a496', rule2: '#43444b', tint: '#26272e', tint2: '#30303a', today: '#1c1d23', accent: '#ff7a70', 'on-accent': '#15161a', up: '#7bd389', down: '#ff8a80', ok: '#5fb374', track: '#2f3037', field: '#1e1f25', veil: 'rgba(21,22,26,.8)', sel: '#5a3a38' }
+    };
+    const key = (this.props && this.props.paleta) || 'papel';
+    const pal = P[key] || P.papel;
+    return Object.keys(pal).map((k) => '--' + k + ':' + pal[k]).join(';') + ';';
+  }
+  base() {
+    return [
+      [1,1,1,1,0,1,0],
+      [1,0,1,1,1,0,0],
+      [0,1,0,1,0,1,1],
+      [1,1,1,1,1,1,0],
+      [1,1,0,1,1,0,1],
+      [0,0,1,0,0,0,0]
+    ];
+  }
+  renderVals() {
+    const names = ['Estudiar para el TFM durante una hora','Practicar inglés, treinta minutos','Hacer ejercicio al aire libre','Leer veinte minutos antes de dormir','Acostarse antes de medianoche','Revisar el presupuesto de la semana'];
+    const days = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+    const done = (this.state && this.state.done) || this.base().map((r) => r.map((v) => v === 1));
+    const reveal = !!(this.state && this.state.reveal);
+    let filled = 0, streak = 0, complete = 0;
+    const rows = done.map((row, i) => {
+      let run = 0;
+      row.forEach((v) => { if (v) { filled += 1; run += 1; if (run > streak) streak = run; } else { run = 0; } });
+      if (row.every((v) => v)) complete += 1;
+      const row2 = { n: i + 1, t: names[i], count: row.filter((v) => v).length + ' de 7' };
+      row.forEach((v, d) => {
+        row2['c' + d] = {
+          on: v ? 'true' : 'false',
+          label: names[i] + ', ' + days[d] + (v ? ': hecho' : ': pendiente'),
+          style: (v ? 'background:var(--ink);' : 'background:var(--field);') + (d === 6 ? 'border-color:var(--accent);' : ''),
+          mark: v ? 'opacity:1;transform:rotate(45deg) scale(1)' : 'opacity:0;transform:rotate(45deg) scale(.5)',
+          tap: () => {
+            const next = done.map((r) => r.slice());
+            next[i][d] = !next[i][d];
+            this.setState({ done: next });
+          }
+        };
+      });
+      return row2;
+    });
+    const pending = done.map((row, i) => ({ n: i + 1, t: names[i], p: !row[6] })).filter((x) => x.p);
+    return {
+      vars: this.paletteVars(),
+      rows: rows,
+      filled: filled,
+      streak: streak,
+      complete: complete,
+      pending: pending,
+      hasPending: pending.length > 0,
+      noPending: pending.length === 0,
+      goalNow: Math.min(filled, 30),
+      goalFill: 'width:' + Math.min(100, Math.round(filled / 30 * 100)) + '%',
+      goalText: filled >= 30 ? 'Meta cumplida: llegaste a 30 cuadros.' : 'Faltan ' + (30 - filled) + ' cuadros para llegar a 30.',
+      reveal: reveal,
+      revealLabel: reveal ? 'Ocultar respuesta' : 'Ver respuesta',
+      toggleReveal: () => this.setState({ reveal: !reveal })
+    };
+  }
+}
+</script>
+</body>
+</html>

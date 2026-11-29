@@ -1,0 +1,37 @@
+/* Modo ambiente del tema flip: sobre el fondo, no sobre una carcasa, así que usa los colores --flip-on-bg*. */
+.af {
+  --text: var(--flip-on-bg);
+  --muted: var(--flip-on-bg-muted);
+  --edge: var(--flip-on-bg-line);
+  --accent: var(--flip-accent-bg);
+  --af-reloj: min(25rem, 50vh, 22vw);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.af:focus-visible { outline: 3px solid var(--accent); outline-offset: -6px; }
+.af__contenido { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 1.75rem 4.75rem 2rem; }
+
+.af__cab { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; }
+.af__fecha { margin: 0; font: 600 1.625rem/1.2 var(--font-ui); }
+.af__der { display: flex; align-items: center; gap: 1.375rem; }
+.af__clima { font: 400 1.375rem/1.2 var(--font-ui); color: var(--muted); }
+.af__salir { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.25rem; border: 2px solid var(--edge); border-radius: 1.5rem; font: 600 1.125rem/1 var(--font-ui); }
+
+.af__reloj { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.af__puntos { display: flex; flex-direction: column; gap: calc(var(--af-reloj) * 0.16); padding: 0 0.25rem; }
+.af__puntos i { width: calc(var(--af-reloj) * 0.06); min-width: 1rem; aspect-ratio: 1; border-radius: 0.3125rem; background: var(--text); }
+
+.af__pie { flex: none; }
+.af__seg { height: 0.3125rem; border-radius: 0.1875rem; background: var(--edge); overflow: hidden; }
+.af__seg i { display: block; height: 100%; background: var(--accent); transition: width 1s linear; }
+.af__evento { margin: 0.875rem 0 0; display: flex; justify-content: space-between; gap: 1rem; font: 400 1.5rem/1.2 var(--font-ui); }
+.af__evento b { font-weight: 700; }
+.af__falta { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { .af__seg i { transition: none; } }

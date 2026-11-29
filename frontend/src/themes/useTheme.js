@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { DEFAULT_THEME, isTheme } from './index.js'
+import { DEFAULT_THEME, isTheme, layoutDe } from './index.js'
 
 const KEY = 'hub.theme'
 
@@ -7,7 +7,11 @@ const leer = () => {
   try { return localStorage.getItem(KEY) } catch { return null }
 }
 
-const aplicar = (id) => { document.documentElement.dataset.theme = id }
+// `data-layout` deja a la hoja de estilos distinguir temas que comparten colores pero no composición
+const aplicar = (id) => {
+  document.documentElement.dataset.theme = id
+  document.documentElement.dataset.layout = layoutDe(id)
+}
 
 // Se llama antes del primer render para evitar un parpadeo con el tema equivocado
 export function aplicarTemaGuardado() {

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Clasificados: ofertas y postulaciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font-family:inherit}
+button{cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+button:active{transform:scale(.97)}
+a{color:inherit}
+a.pg{text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+a.pg:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.root *::selection,.root::selection{background:var(--sel);color:var(--ink)}
+.ad{break-inside:avoid;margin:0 0 14px;font-size:14px;line-height:1.35}
+.ad b.lead{font-weight:900;font-size:15px}
+.ad a.ver{display:inline-block;padding:10px 0;font-weight:700}
+</style>
+</helmet>
+<div class="root" style="{{vars}}width:1280px;height:800px;position:relative;overflow:hidden;box-sizing:border-box;padding:0 40px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:'Libre Franklin',sans-serif">
+
+<header style="flex:none;height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--ink)">
+<h1 style="margin:0;font-weight:900;font-size:62px;line-height:1;letter-spacing:-2px">Clasificados</h1>
+<p style="margin:0;max-width:380px;text-align:right;font-size:16px;line-height:1.35">Ofertas de empleo de tus portales, noticias del sector y el control de tus postulaciones.</p>
+</header>
+
+<form onSubmit="{{noop}}" style="flex:none;display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ink)">
+<label style="flex:1;display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 12px;border:2px solid var(--ink);background:var(--field);font-size:16px">
+<span style="font-weight:700;white-space:nowrap">Anuncio por palabras:</span>
+<input type="text" placeholder="puesto, ciudad o palabra clave" style="flex:1;border:0;background:transparent;font-size:16px;color:var(--ink);outline-offset:6px">
+</label>
+<button type="button" style="height:44px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-size:16px;font-weight:700">Buscar</button>
+<button type="button" aria-pressed="true" style="height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--tint);font-size:15px;font-weight:700">Solo remoto</button>
+<button type="button" aria-pressed="false" style="height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;font-size:15px;font-weight:500">Barcelona</button>
+<button type="button" aria-pressed="false" style="height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;font-size:15px;font-weight:500">México</button>
+</form>
+
+<main style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1px 280px;column-gap:20px;padding-top:12px">
+
+<section aria-label="Ofertas" style="column-count:4;column-gap:18px;column-rule:1px solid var(--ink);min-width:0">
+<div class="ad"><b class="lead">Analista de datos junior.</b> Estudio Marea busca analista para su equipo de producto. Barcelona, híbrido: dos días en la oficina. SQL, Python y Power BI. Contrato indefinido. <span style="color:var(--muted)">Portal Uno, hace 2 días.</span><br><a class="ver" href="#oferta1">Ver oferta</a></div>
+<div class="ad" style="border:2px solid var(--ink);padding:0"><div style="background:var(--ink);color:var(--paper);padding:4px 8px;font-weight:900;font-size:15px">Remoto, 100 %</div><div style="padding:8px"><b class="lead">Científico de datos.</b> Cooperativa Datos del Sur. Desde cualquier punto de España. Modelos de predicción y MLOps básico. Inglés B2. <span style="color:var(--muted)">Portal Dos, hoy.</span><br><a class="ver" href="#oferta2">Ver oferta</a></div></div>
+<div class="ad"><b class="lead">Analista de comercio exterior.</b> Naviera Boreal, Barcelona. Documentación aduanera y coordinación de envíos marítimos. Español e inglés. <span style="color:var(--muted)">Portal Uno, hace 3 días.</span><br><a class="ver" href="#oferta3">Ver oferta</a></div>
+<div class="ad"><b class="lead">Ingeniero de datos.</b> Logística Norte, Zaragoza, remoto parcial. Airflow y dbt. Dos años de experiencia. <span style="color:var(--muted)">Portal Dos, hace 4 días.</span><br><a class="ver" href="#oferta4">Ver oferta</a></div>
+<div class="ad" style="border:2px solid var(--ink);padding:0"><div style="background:var(--ink);color:var(--paper);padding:4px 8px;font-weight:900;font-size:15px">Beca de prácticas</div><div style="padding:8px"><b class="lead">Ciencia de datos aplicada.</b> Instituto Costa Brava. Seis meses, con ayuda al estudio. Proyecto sobre series temporales. <span style="color:var(--muted)">Portal Tres, hace 1 día.</span><br><a class="ver" href="#oferta5">Ver oferta</a></div></div>
+<div class="ad"><b class="lead">Consultor de inteligencia de negocio.</b> Despacho Faro, Madrid o remoto. Cuadros de mando y modelado de datos. <span style="color:var(--muted)">Portal Uno, hace 5 días.</span><br><a class="ver" href="#oferta6">Ver oferta</a></div>
+<div class="ad"><b class="lead">Técnico de operaciones logísticas.</b> Puerto Seco, Barcelona. Turnos rotativos. Experiencia en aeropuerto o puerto. <span style="color:var(--muted)">Portal Dos, hace 6 días.</span><br><a class="ver" href="#oferta7">Ver oferta</a></div>
+<div class="ad"><b class="lead">Data analyst, América Latina.</b> Plataforma Camino, remoto desde México. Pago en pesos o dólares. Inglés avanzado. <span style="color:var(--muted)">Portal Tres, hace 1 semana.</span><br><a class="ver" href="#oferta8">Ver oferta</a></div>
+<div class="ad"><b class="lead">Analista de operaciones.</b> Tienda Plana, Barcelona. Optimización de procesos y hojas de cálculo avanzadas. <span style="color:var(--muted)">Portal Uno, hace 1 semana.</span><br><a class="ver" href="#oferta9">Ver oferta</a></div>
+<div class="ad"><b class="lead">Desarrollador de paneles.</b> Agencia Tinta, remoto. React y Python. Proyectos de visualización para clientes. <span style="color:var(--muted)">Portal Dos, hace 1 semana.</span><br><a class="ver" href="#oferta10">Ver oferta</a></div>
+</section>
+
+<div aria-hidden="true" style="background:var(--ink)"></div>
+
+<aside aria-label="Mis postulaciones" style="min-width:0;display:flex;flex-direction:column">
+<h2 style="margin:0;padding:4px 8px;background:var(--ink);color:var(--paper);font-weight:900;font-size:19px">Mis postulaciones</h2>
+<div style="padding:8px 0;border-bottom:1px solid var(--ink)"><div style="font-weight:700;font-size:15px;line-height:1.25">Analista de datos junior</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:14px"><span style="color:var(--muted)">Estudio Marea, 24 nov</span><span style="padding:2px 8px;background:var(--ink);color:var(--paper);font-weight:700">Entrevista</span></div></div>
+<div style="padding:8px 0;border-bottom:1px solid var(--ink)"><div style="font-weight:700;font-size:15px;line-height:1.25">Científico de datos</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:14px"><span style="color:var(--muted)">Cooperativa Datos del Sur, 27 nov</span><span style="padding:2px 8px;border:2px solid var(--ink);font-weight:700">Enviada</span></div></div>
+<div style="padding:8px 0;border-bottom:1px solid var(--ink)"><div style="font-weight:700;font-size:15px;line-height:1.25">Analista de comercio exterior</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:14px"><span style="color:var(--muted)">Naviera Boreal, 20 nov</span><span style="padding:2px 8px;border:2px dashed var(--ink);font-weight:500">Sin respuesta</span></div></div>
+<div style="padding:8px 0;border-bottom:1px solid var(--ink)"><div style="font-weight:700;font-size:15px;line-height:1.25">Ingeniero de datos</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:14px"><span style="color:var(--muted)">Logística Norte, 18 nov</span><span style="padding:2px 8px;border:2px solid var(--accent);color:var(--accent);font-weight:700">Rechazada</span></div></div>
+<p style="margin:10px 0 0;font-style:italic;font-size:14px;line-height:1.35;color:var(--muted)">La entrevista del miércoles aparece en la parrilla de la página 2.</p>
+</aside>
+</main>
+
+<section aria-label="Noticias del sector" style="flex:none;padding:8px 0 10px;border-top:4px solid var(--ink);display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));column-gap:22px;align-items:start">
+<h2 style="margin:0;font-weight:900;font-size:19px;line-height:1.15">Noticias del sector</h2>
+<div><div style="font-weight:700;font-size:16px;line-height:1.25">La demanda de analistas de datos sube en el sur de Europa</div><div style="font-size:14px;color:var(--muted);margin-top:2px">Fuente de ejemplo, hace 3 h</div></div>
+<div><div style="font-weight:700;font-size:16px;line-height:1.25">Qué piden las empresas en una entrevista técnica de SQL</div><div style="font-size:14px;color:var(--muted);margin-top:2px">Fuente de ejemplo, hace 8 h</div></div>
+<div><div style="font-weight:700;font-size:16px;line-height:1.25">El trabajo remoto en España: lo que dicen las cifras de otoño</div><div style="font-size:14px;color:var(--muted);margin-top:2px">Fuente de ejemplo, ayer</div></div>
+</section>
+
+<footer style="flex:none;height:46px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);font-weight:500;font-size:15px;color:var(--muted)">
+<a class="pg" href="Economia.dc.html" style="display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Página 4: Economía</a>
+<span>El Diario: Clasificados. <b style="color:var(--ink)">Página 5</b>. Ofertas de ejemplo</span>
+<a class="pg" href="Pasatiempos.dc.html" style="display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:700">Página 6: Pasatiempos<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"paleta":{"editor":"enum","default":"sepia","options":["sepia","papel","noche"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  paletteVars() {
+    const P = {
+      sepia: { paper: '#f1e9bf', ink: '#2a2312', muted: '#5e5333', rule2: '#bdb27a', tint: '#e3d98f', tint2: '#d9c985', today: '#ebe2a8', accent: '#b3202a', 'on-accent': '#ffffff', up: '#2c6a2f', down: '#b3202a', ok: '#4d6b2f', track: '#ddd29a', field: '#f7f1d2', veil: 'rgba(241,233,191,.78)', sel: '#e3b9a8' },
+      papel: { paper: '#ecebe6', ink: '#17181c', muted: '#55524c', rule2: '#b9b6ad', tint: '#dedcd4', tint2: '#cdd3d6', today: '#e3e2db', accent: '#b3202a', 'on-accent': '#ffffff', up: '#1f6b3a', down: '#b3202a', ok: '#2f7a4a', track: '#d3d1c8', field: '#f5f4ef', veil: 'rgba(236,235,230,.78)', sel: '#f0c9c4' },
+      noche: { paper: '#15161a', ink: '#ebe8df', muted: '#a8a496', rule2: '#43444b', tint: '#26272e', tint2: '#30303a', today: '#1c1d23', accent: '#ff7a70', 'on-accent': '#15161a', up: '#7bd389', down: '#ff8a80', ok: '#5fb374', track: '#2f3037', field: '#1e1f25', veil: 'rgba(21,22,26,.8)', sel: '#5a3a38' }
+    };
+    const key = (this.props && this.props.paleta) || 'sepia';
+    const pal = P[key] || P.sepia;
+    return Object.keys(pal).map((k) => '--' + k + ':' + pal[k]).join(';') + ';';
+  }
+  renderVals() { return { vars: this.paletteVars(), noop: (e) => { if (e && e.preventDefault) e.preventDefault(); } }; }
+}
+</script>
+</body>
+</html>

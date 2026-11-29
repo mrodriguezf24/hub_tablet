@@ -17,6 +17,7 @@ export default function Clima({ clima, error }) {
         <>
           <div className="clima__temp">
             <SegmentDisplay value={String(Math.round(actual.temperatura))} size="7.5rem" gap={0.092} label={`${Math.round(actual.temperatura)} grados`} />
+            <span className="clima__texto" aria-hidden="true">{Math.round(actual.temperatura)}</span>
             <span className="clima__unidad" aria-hidden="true">°C</span>
           </div>
           <div className="clima__desc">{actual.descripcion}</div>
